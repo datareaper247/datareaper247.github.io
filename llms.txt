@@ -1,11 +1,20 @@
 # Ashwin Purohit
 
-> Senior Software Engineer in Almere, Netherlands. Builds routing, shipping and billing systems for e-commerce returns.
+> Software engineer and maker in Almere, Netherlands. Makes things that find their way: parcels, scam warnings, a sensor-fed garden and a 3D atlas.
 
-- Current: ReBound Returns (Utrecht), since September 2022. Acting tech lead in First Mile since 2025.
-- Before: Texas Instruments (Bengaluru), 2018 to 2022.
-- Core: Java 8 to 21, Spring Boot, server-side TypeScript and Node.js, AWS, event-driven systems.
-- Results: monthly billing work from 4+ weeks to under 1; 50+ carriers in 30+ countries; 6+ engineers mentored; fortnightly to daily releases.
-- Contact: https://www.linkedin.com/in/ashwinspurohit/
-- Code: https://github.com/datareaper247
-- Full profile: https://datareaper247.github.io/
+## Personal projects
+- Brahmāṇḍa: a 3D atlas of the universe as Sanskrit texts describe it. https://datareaper247.github.io/brahmanda/
+- Phone Lessons: an offline iPhone practice app for older adults.
+- Scam Advisor: checks suspicious links, messages and phone numbers.
+- An indoor hydroponic garden with sensors, and a Proxmox home lab.
+
+## Work
+- Senior Software Engineer and acting tech lead at ReBound (Utrecht), since September 2022.
+- Texas Instruments (Bengaluru), 2018 to 2022.
+- Java 8 to 21, Spring Boot, TypeScript, Node.js, AWS, event-driven systems.
+- Results: Finance's monthly billing work from 4+ weeks to under 1; 50+ carriers in 30+ countries; 6+ engineers mentored; fortnightly to daily releases at Texas Instruments.
+
+## Links
+- https://datareaper247.github.io/
+- https://www.linkedin.com/in/ashwinspurohit/
+- https://github.com/datareaper247

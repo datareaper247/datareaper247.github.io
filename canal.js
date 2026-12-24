@@ -210,6 +210,16 @@
         p.fillRect(x,y,3,3);
       }
     }
+    const winter=[11,0,1].includes(new Date().getMonth());
+    function snow(t) {
+      for(let i=0;i<120;i++){
+        const size=3+i%3;
+        const x=round((i*149.7+14*sin(t*.6+i)+t*(5+i%7))%w);
+        const y=round((i*83.3+t*(22+(i%9)*5))%h);
+        p.fillStyle='rgba(245,240,255,'+(.35+.15*(i%4)).toFixed(2)+')';
+        p.fillRect(x,y,size,size);
+      }
+    }
     // A returned parcel making its way home along the canal.
     function parcel(t) {
       const x=round((t*17+760)%(w+120))-60, y=round(792+3*sin(t*1.9));
@@ -230,7 +240,7 @@
       ripples(p,backdrop,t,0,700,w,h-700,5.7);
       lights(p,backdrop,t,glints);
       parcel(t);
-      fireflies(t);
+      if(winter) snow(t); else fireflies(t);
       if(!vessels) return;
       birds(t,1120,66,201,6,1);
       // Stagger the flocks so one is crossing the lit sky as the other leaves.
