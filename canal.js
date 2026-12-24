@@ -172,10 +172,65 @@
       p.drawImage(launch,-width/2,-height+1,width,height);
       p.restore();
     }
+    // Twinkling stars, a breathing sun, an occasional shooting star and fireflies.
+    function sky(t) {
+      for(let i=0;i<46;i++){
+        const x=round(520+(i*347.3)%1220), y=round(10+(i*83.7)%150);
+        const a=Math.max(0,sin(t*(.7+(i%5)*.23)+i*2.4))**3;
+        if(a<.05) continue;
+        p.fillStyle='rgba(255,240,214,'+a.toFixed(2)+')';
+        p.fillRect(x-1,y-4,3,11);
+        p.fillRect(x-5,y,11,3);
+      }
+      const glow=p.createRadialGradient(1067,360,70,1067,360,200+18*sin(t*.8));
+      glow.addColorStop(0,'rgba(255,170,90,.20)');
+      glow.addColorStop(1,'rgba(255,120,90,0)');
+      p.save();
+      p.globalCompositeOperation='lighter';
+      p.fillStyle=glow;
+      p.fillRect(850,150,440,280);
+      p.restore();
+      const cycle=(t+5.2)%7;
+      if(cycle<1.1){
+        const u=cycle/1.1, x=1560-u*560, y=25+u*170;
+        for(let k=0;k<22;k++){
+          p.fillStyle='rgba(255,236,205,'+((1-k/22)*(1-u)).toFixed(2)+')';
+          p.fillRect(round(x+k*9),round(y-k*2.7),k<3?6:4,k<3?6:3);
+        }
+      }
+    }
+    function fireflies(t) {
+      for(let i=0;i<22;i++){
+        const x=round((i<12?110+(i*53)%520:1460+(i*41)%290)+18*sin(t*.5+i*1.7));
+        const y=round(610+(i*29)%70-26*sin(t*.37+i*.9));
+        const a=.5+.5*sin(t*2.1+i*3.1);
+        p.fillStyle='rgba(255,214,110,'+(a*.22).toFixed(2)+')';
+        p.fillRect(x-4,y-4,11,11);
+        p.fillStyle='rgba(255,240,160,'+a.toFixed(2)+')';
+        p.fillRect(x,y,3,3);
+      }
+    }
+    // A returned parcel making its way home along the canal.
+    function parcel(t) {
+      const x=round((t*17+760)%(w+120))-60, y=round(792+3*sin(t*1.9));
+      p.fillStyle='#ffb45f55';
+      for(let i=0;i<4;i++) p.fillRect(x+round(4*sin(t*3+i)),y+30+i*7,42-i*6,3);
+      p.fillStyle='#b9713f';
+      p.fillRect(x,y,42,28);
+      p.fillStyle='#e6a366';
+      p.fillRect(x,y,42,7);
+      p.fillStyle='#ff6f3c';
+      p.fillRect(x+18,y,7,28);
+      p.fillStyle='#ffd9a355';
+      p.fillRect(x-18,y+28,78,3);
+    }
     return t=>{
+      sky(t);
       farm(p,t);
       ripples(p,backdrop,t,0,700,w,h-700,5.7);
       lights(p,backdrop,t,glints);
+      parcel(t);
+      fireflies(t);
       if(!vessels) return;
       birds(t,1120,66,201,6,1);
       // Stagger the flocks so one is crossing the lit sky as the other leaves.

@@ -1,0 +1,11 @@
+# Ashwin Purohit
+
+> Senior Software Engineer in Almere, Netherlands. Builds routing, shipping and billing systems for e-commerce returns.
+
+- Current: ReBound Returns (Utrecht), since September 2022. Acting tech lead in First Mile since 2025.
+- Before: Texas Instruments (Bengaluru), 2018 to 2022.
+- Core: Java 8 to 21, Spring Boot, server-side TypeScript and Node.js, AWS, event-driven systems.
+- Results: monthly billing work from 4+ weeks to under 1; 50+ carriers in 30+ countries; 6+ engineers mentored; fortnightly to daily releases.
+- Contact: https://www.linkedin.com/in/ashwinspurohit/
+- Code: https://github.com/datareaper247
+- Full profile: https://datareaper247.github.io/

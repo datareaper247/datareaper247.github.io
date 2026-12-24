@@ -14,11 +14,18 @@
   <meta property="profile:first_name" content="Ashwin">
   <meta property="profile:last_name" content="Purohit">
   <meta name="author" content="Ashwin Purohit">
+  <link rel="canonical" href="https://datareaper247.github.io/">
+  <meta property="og:url" content="https://datareaper247.github.io/">
+  <meta property="og:image" content="https://datareaper247.github.io/assets/canal.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ashwin Purohit", "url": "https://datareaper247.github.io/", "jobTitle": "Senior Software Engineer", "description": "Builds routing, shipping and billing systems for e-commerce returns. Java, Spring Boot, TypeScript, Node.js, AWS and technical leadership.", "address": {"@type": "PostalAddress", "addressLocality": "Almere", "addressCountry": "NL"}, "worksFor": {"@type": "Organization", "name": "ReBound Returns"}, "knowsAbout": ["Java", "Spring Boot", "TypeScript", "Node.js", "AWS", "Event-driven architecture", "Distributed systems", "Reverse logistics", "Model Context Protocol"], "sameAs": ["https://www.linkedin.com/in/ashwinspurohit/", "https://github.com/datareaper247"]}</script>
   <link rel="icon" href="assets/ap.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
   <script defer src="canal.js"></script>
   <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="upgrade.css">
+  <script defer src="upgrade.js"></script>
 </head>
 <body id="about">
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +35,7 @@
       <a class="logo" href="#about" aria-label="Ashwin Purohit, home"><img width="51" height="27" src="assets/ap.svg" alt=""></a>
       <button id="menu" hidden aria-expanded="false" aria-label="Toggle navigation" aria-controls="sections"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
       <nav id="sections" aria-label="Main">
+        <a href="#flow">What I build</a>
         <a href="#experience">Experience</a>
         <a href="#work">Independent work</a>
         <a href="#projects">Code</a>
@@ -46,20 +54,45 @@
       <div class="wrap intro">
         <div class="location"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Almere, Netherlands<span class="since">8+ years <span class="domains">in logistics &amp; commerce</span><span class="brief">in software</span></span></div>
         <h1 id="name">Ashwin Purohit<span class="period"></span></h1>
-        <p class="role">Senior Software Engineer <span>Technical leadership · Java · TypeScript/Node.js · AWS · Agentic engineering</span></p>
-        <p class="summary">I design and build billing, routing and shipping systems for e-commerce returns at <a href="#rebound">ReBound</a>, and mentor the people building them with me. At <a href="#texas">Texas Instruments</a>, I automated tests so we could deploy daily instead of every two weeks.</p>
+        <p class="role">Senior Software Engineer <span>Java · TypeScript/Node.js · AWS · Technical leadership · Agentic engineering</span></p>
+        <p class="pitch">I build the systems that decide how online returns are <em>routed, shipped and billed</em>.</p>
+        <p class="summary">At <a href="#rebound">ReBound</a> I’m acting tech lead for a squad I helped set up, taking loosely defined business problems through to production. At <a href="#texas">Texas Instruments</a>, I helped a global online store move from fortnightly to daily releases.</p>
         <p class="scope">
           <span><svg aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges"><path fill="#9c8bdf" d="M2 5h4v5H2zm12 0h4v5h-4zM1 12h2v-1h3v5H0v-3h1zm13-1h3v1h2v1h1v3h-6z"/><path fill="#ffc599" d="M8 3h4v1h1v4h-1v1H8V8H7V4h1z"/><path fill="#ffa071" d="M11 5h2v3h-1v1h-2V8h1z"/><path fill="#d6b7ff" d="M8 10h4v1h2v2h1v5H5v-5h1v-2h2z"/><path fill="#8264b5" d="M12 12h2v1h1v5H9v-1h3z"/><path fill="#fff0de" d="M9 10h2v3H9z"/></svg><strong>6+</strong> <b class="metric-label">engineers mentored</b></span>
           <span><svg aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges"><path fill="#ffdb9a" d="M7 2h6v1h3v1h2v1h1v10h-2v1h-2v1h-3v1H8v-1H5v-1H3v-1H1V5h1V4h2V3h3z"/><path fill="#ff9663" d="M1 6h3v1h3v1h3v10H8v-1H5v-1H3v-1H1z"/><path fill="#db5942" d="M10 8h3V7h3V6h3v9h-2v1h-2v1h-3v1h-2z"/><path fill="#bf633d" d="M5 3h3v1h3v1h3v1h2v5h-2v1h-1V7h-2V6H8V5H5z"/><path fill="#fff3c9" d="M3 10h3v1h1v2H5v-1H3z"/></svg><strong>50+</strong> <b class="metric-label">carriers</b></span>
           <span><svg aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges"><path fill="#829fe9" d="M7 1h6v1h3v2h2v3h1v6h-1v3h-2v2h-3v1H7v-1H4v-2H2v-3H1V7h1V4h2V2h3z"/><path fill="#485dab" d="M17 7h2v6h-1v3h-2v2h-3v1H7v-1H5v-1h6v-1h3v-2h2v-3h1z"/><path fill="#90efd4" d="M4 3h4V2h4v2h-2v2H8v2H6v3H4V9H2V7h1V5h1zm8 4h3V6h2v4h-3v1h-1v2h-2v-2H9V8h3zm-7 5h4v1h2v2H9v2H7v-2H6v-1H5z"/><path fill="#f3f8ff" d="M5 4h2v1H5v2H4V5h1z"/></svg><strong>30+</strong> <b class="metric-label">countries</b></span>
+          <span><svg aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges"><path fill="#90efd4" d="M11 1h4l-3 6h4L7 19l2-8H5z"/></svg><strong>&lt;1</strong> <b class="metric-label">week of billing work, was 4+</b></span>
         </p>
-        <div class="work-link">
-          <a href="#experience">Experience <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+        <div class="actions">
+          <a class="button primary" href="https://www.linkedin.com/in/ashwinspurohit/">Connect on LinkedIn <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="button" href="#flow">See what I build <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
         </div>
+        <p class="offclock">Off the clock: <a href="#garden">a sensor-fed garden</a>, a home lab and <a href="#brahmanda">a 3D atlas of Sanskrit cosmology</a>.</p>
         <p class="print-only"><a href="https://www.linkedin.com/in/ashwinspurohit/">linkedin.com/in/ashwinspurohit</a> &nbsp; · &nbsp; <a href="https://github.com/datareaper247">github.com/datareaper247</a></p>
       </div>
     </section>
     <div class="wrap resume">
+      <section id="flow" aria-labelledby="flow-title">
+        <div class="section-title"><h2 id="flow-title">How a return moves<span class="period"></span></h2><p class="hint">The parts I work on. Pick one for the story.</p></div>
+        <div class="track"><span class="parcel" aria-hidden="true"></span><ol>
+          <li><a href="#routing"><span class="node"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19a3 3 0 1 0 0-.01M18 5a3 3 0 1 0 0-.01M9 19h8.500a3.500 3.500 0 0 0 0-7h-11a3.500 3.500 0 0 1 0-7H15"/></svg></span><h3>Route</h3><p>Rules that Operations can change without a release. I’m leading the design.</p><small>Java · PostGIS · GraphQL</small></a></li>
+          <li><a href="#labels"><span class="node"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h9l9 9-7 7-9-9zM7.500 9.500h.01"/></svg></span><h3>Label</h3><p>Carrier integrations for 50+ carriers in 30+ countries.</p><small>TypeScript · Node.js · Java</small></a></li>
+          <li><a href="#infrastructure"><span class="node"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Track</h3><p>Shipment, carrier and billing events streamed to BI and operations.</p><small>Kinesis · Athena</small></a></li>
+          <li><a href="#billing"><span class="node"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></svg></span><h3>Bill</h3><p>Event-driven parcel billing. Monthly finance work went from 4+ weeks to under 1.</p><small>Lambda · SQS · EventBridge</small></a></li>
+          <li><a href="#reconciliation"><span class="node"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></span><h3>Guard</h3><p>Duplicate charges blocked, errors caught by alerts.</p><small>DynamoDB · Prometheus</small></a></li>
+        </ol></div>
+      </section>
+      <section id="journey" aria-labelledby="journey-title">
+        <h2 class="sr" id="journey-title">Journey from Bengaluru to the Netherlands</h2>
+        <ol class="journey">
+          <li><time>2015</time><strong>Bengaluru</strong><span>Master of Computer Applications</span></li>
+          <li><time>2018</time><strong>Texas Instruments</strong><span>Intern, then application developer</span></li>
+          <li><time>2020</time><strong>Global commerce</strong><span>TI’s B2B and B2C online store</span></li>
+          <li><time>2022</time><strong>Netherlands</strong><span>Joined ReBound Returns</span></li>
+          <li><time>2025</time><strong>First Mile</strong><span>Technical leadership</span></li>
+          <li><time>2026</time><strong>Atlas</strong><span>Leading an agent tooling MVP</span></li>
+        </ol>
+      </section>
       <section id="experience">
         <div class="section-title">
           <h2><svg aria-hidden="true" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M5 1h6v3h4v1h1v9h-1v1H1v-1H0V5h1V4h4Zm1.5 1.5V4h3V2.5ZM1.5 5.5V8H7V7h2v1h5.5V5.5Zm0 4V13.5h13v-4H9V11H7V9.5Z"/></svg>Experience</h2>
