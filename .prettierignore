@@ -1,0 +1,7 @@
+# Hand-aligned markup, styles and data stay as written.
+*.html
+css/
+assets/
+llms.txt
+sitemap.xml
+README.md

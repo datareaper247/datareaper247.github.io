@@ -1,0 +1,74 @@
+/* Design tokens: the only place a colour, typeface, size or space is defined. */
+
+@font-face { font-family: "Big Shoulders"; src: url("../assets/fonts/town/BigShoulders-Bold.woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../assets/fonts/town/InstrumentSans-Regular.woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../assets/fonts/town/InstrumentSans-Bold.woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../assets/fonts/town/InstrumentSans-Italic.woff2"); font-style: italic; font-display: swap; }
+/* Until the sign face arrives, a narrowed system face holds its room, so the header never wraps. */
+@font-face { font-family: "Sign fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Neue Bold"), local("Roboto Bold"), local("DejaVu Sans Bold"); font-weight: 700; size-adjust: 68%; }
+
+:root {
+  /* Night ground, top to bottom */
+  --sky: #0f0b31;
+  --night: #120c2c;
+  --deep: #070926;
+  --ink: #17122b;
+
+  /* Interface colours */
+  --blue: #1d4fa8;      /* enamel: signs, bars, buttons */
+  --white: #f6f3ea;     /* enamel: text, frames */
+  --lamp: #ffc45c;      /* figures, the marked phrase, link underlines and the main button */
+  --muted: #bdb6d6;     /* the one lavender for secondary text */
+  --rule: #c3bdd840;
+
+  --sign: "Big Shoulders", "Sign fallback", "Arial Narrow", sans-serif;
+  --read: "Instrument Sans", "Segoe UI", sans-serif;
+  --enamel-edge: #4f7fd8; /* the thin outline of a tag */
+
+  /* Contrast of size does the work: huge signs, calm small text. */
+  --size-name: min(168px, 11.6vw, 19vh);
+  --size-display: clamp(64px, 7.3vw, 104px);  /* section titles */
+  --size-title: clamp(48px, 4.3vw, 60px);     /* places and employers */
+  --size-item: clamp(30px, 2.4vw, 34px);      /* exhibits, stories, entries */
+  --size-figure: clamp(72px, 6.3vw, 92px);
+  --size-statement: 56px;                      /* a few words that stand where a figure would */
+  --size-lead: 24px;
+  --size-body: 18px;
+  --size-small: 15px;
+  --size-control: 20px;                        /* links and buttons in the sign face */
+  --tight: .92;                                /* line height of large type */
+  --leading: 1.6;
+
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+  --s6: 80px;
+  --s7: 128px;
+
+  /* The grid: 12 columns inside 1272px */
+  --measure: 1272px;
+  --gap: 32px;
+  --gutter: 32px;
+  --masthead: 72px;
+
+  --ease: 150ms cubic-bezier(.3, .7, .4, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --size-display: 60px;
+    --size-title: 44px;
+    --size-item: 28px;
+    --size-figure: 64px;
+    --size-statement: 44px;
+    --size-lead: 20px;
+    --size-body: 17px;
+    --leading: 1.5;
+    --gutter: 22px;
+    --s7: 64px;
+    --s6: 56px;
+    --s5: 32px;
+  }
+}

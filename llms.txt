@@ -1,0 +1,29 @@
+# Ashwin Purohit
+
+> Senior Software Engineer and acting tech lead at ReBound. Java, TypeScript and AWS. Almere, Netherlands. Has gone from soldering circuits to designing cloud systems and still does both.
+
+## Interests and background
+- Electronics and IoT: B.Sc. in Electronics (Jain University); Arduino, Raspberry Pi, sensors, ICs, circuit boards, soldering.
+- Physics, quantum physics and the fundamental sciences.
+- Agentic engineering and robotics: GitHub Certified: Agentic AI Developer (July 2026); built Atlas, a work prototype that helps coding agents find service docs and recovery steps, then asked to lead the MVP.
+- Also holds a Master of Computer Applications (R. V. College of Engineering).
+
+## Personal projects
+- Brahmāṇḍa, a universe you can walk through, drawn from Sanskrit texts. https://datareaper247.github.io/brahmanda/
+- Phone Lessons: an offline iPhone practice app for older adults.
+- Scam Advisor: checks suspicious links, messages and phone numbers.
+- An indoor hydroponic garden: pH, temperature, nutrient and water-level sensors, a Python service and a Django dashboard.
+- A Proxmox home lab with a multi-agent setup.
+- Code: sensor-replay, settlement-diff, pg-restore-check, agent-worker-recovery, vendor-link and independent-ci-verification under https://github.com/datareaper247
+
+## Work
+- Senior Software Engineer at ReBound (Utrecht) since September 2022, joined as Full Stack Engineer; acting tech lead of the First Mile squad.
+- Texas Instruments (Bengaluru), January 2018 to August 2022.
+- Java 8 to 21, Spring Boot, TypeScript, Node.js, AWS, event-driven systems.
+- Results: Finance's monthly billing work from 4+ weeks to under 1 week; 50+ carriers in 30+ countries; 6+ engineers mentored; fortnightly to daily releases at Texas Instruments.
+
+## Links
+- Home: https://datareaper247.github.io/
+- Every work story and the full toolbox: https://datareaper247.github.io/work/
+- https://www.linkedin.com/in/ashwinspurohit/
+- https://github.com/datareaper247
