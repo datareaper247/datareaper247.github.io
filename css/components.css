@@ -51,10 +51,10 @@
   .masthead-row { align-content: flex-start; column-gap: var(--s1); padding-block: 14px; }
   #sections { order: 2; flex-wrap: wrap; width: 100%; gap: 0 var(--s3); }
 }
-@media (max-width: 999px) and (scripting: enabled) {
-  #menu { display: inline-flex; }
-  #sections { display: none; }
-  #sections.visible {
+@media (max-width: 999px) {
+  .menu-ready #menu { display: inline-flex; }
+  .menu-ready #sections { display: none; }
+  .menu-ready #sections.visible {
     display: grid;
     gap: 0;
     max-height: calc(100dvh - var(--masthead));
@@ -64,7 +64,7 @@
   }
 }
 @media (max-width: 480px) {
-  /* mark, name, menu and "Say hello" on one line */
+  /* mark, name, menu and LinkedIn on one line */
   .logo { gap: var(--s1); font-size: 22px; }
   .logo img { width: 34px; height: auto; }
   .masthead .say-hello { padding-inline: 10px; font-size: 18px; }
@@ -79,8 +79,8 @@
   .masthead .say-hello .icon { display: none; }
 }
 /* Without JavaScript a phone shows every link, so the bar should scroll away. */
-@media (max-width: 999px) and (scripting: none) {
-  .masthead { position: static; }
+@media (max-width: 999px) {
+  .masthead:not(.menu-ready) { position: static; }
 }
 
 /* ---------- Buttons: one shape, one height, two colours ---------- */
@@ -112,7 +112,7 @@
 }
 .button .icon { width: 14px; height: 14px; margin: -3px 0 0; }
 
-/* The pause button: in the footer, and on the home page also in the hero. */
+/* The pause button: in the footer, hero and work introduction. */
 .motion-toggle { flex-shrink: 0; width: 44px; padding: 0; }
 .motion-toggle .icon { width: 20px; height: 20px; margin: 0; }
 .motion-toggle .icon:last-child, .motion-toggle[aria-pressed="true"] .icon:first-child { display: none; }
@@ -217,18 +217,10 @@
 .quote blockquote::after { content: "”"; }
 .quote figcaption { margin-top: 4px; }
 
-/* Scripts are about to run: hold the room their controls and lists will take,
-   so that nothing moves when they arrive. */
-@media (scripting: enabled) {
-  .bar .controls[hidden] { display: flex !important; visibility: hidden; }
-  .shots { display: none; }
-}
-/* No scripts: no line may ask for a button that is not there. */
-@media (scripting: none) {
-  /* a bar that only reports on buttons has nothing to say without them */
-  .bar:has(.say[role="status"]) { display: none; }
-  .js-only { display: none; }
-}
+/* Keep the static pictures and links until each enhancement has handlers. */
+.bar:has(.say[role="status"]):has(.controls[hidden]), .toy:has(.controls[hidden]) .js-only { display: none; }
+.bar.project-actions { flex-flow: row wrap; align-items: center; justify-content: flex-start; gap: var(--s1); }
+.project-actions > .button { padding-inline: 10px; font-size: 17px; }
 
 /* ---------- Night footer: the city rises out of the ground ---------- */
 .nightfall { position: relative; background: #070722; }

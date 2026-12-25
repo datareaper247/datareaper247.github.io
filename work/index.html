@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/work.css">
   <link rel="stylesheet" href="../css/print.css" media="print">
+  <link rel="preload" href="../js/menu.js" as="script">
   <script type="module" src="../js/main.js"></script>
 </head>
 <body id="about" data-page="work">
@@ -41,20 +42,26 @@
       </button>
       <nav id="sections" aria-label="Main">
         <a href="../#build">What I build</a>
-        <a href="../work/" aria-current="page">My day job</a>
+        <a href="../#work">My day job</a>
         <a href="../#code">Code</a>
         <a href="../#compass">How I work</a>
         <a href="../#road">The road here</a>
         <a href="https://github.com/datareaper247">GitHub<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a>
       </nav>
-      <a class="button button-main say-hello" href="https://www.linkedin.com/in/ashwinspurohit/">Say hello<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a>
+      <a class="button button-main say-hello" href="https://www.linkedin.com/in/ashwinspurohit/">LinkedIn<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a>
     </div>
   </header>
+  <script src="../js/menu.js"></script>
   <main id="main">
     <header class="page-head wrap">
+      <p class="print-only">Ashwin Purohit</p>
       <h1>My day job</h1>
+      <button type="button" class="button motion-toggle" aria-pressed="false" aria-label="Pause animations" hidden>
+        <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#pause"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#play"/></svg>
+      </button>
       <p class="lead">Eight years of taking loosely defined problems to production in logistics and e-commerce, and looking after them once they’re live.</p>
-      <p>Every role and project in detail. The short version is on <a href="https://www.linkedin.com/in/ashwinspurohit/">LinkedIn<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a>. There is also <a href="#skills">the toolbox</a>.</p>
+      <p>Looking for the short version? See my <a href="../#work">work highlights</a>, <a href="#try-it">try the parcel demo</a> or explore <a href="#skills">the toolbox</a>.</p>
     </header>
 
     <!-- The phone's way around: the same stories as the two side indexes, in one line. -->
@@ -64,6 +71,7 @@
         <ul>
           <li><a href="#rebound">ReBound</a></li>
           <li><a href="#billing">Billing, from a commercial brief to production</a></li>
+          <li><a href="#try-it">Parcel demo</a></li>
           <li><a href="#reconciliation">Distributed billing where one failure stays small</a></li>
           <li><a href="#coordination">Acting tech lead of a squad I helped set up</a></li>
           <li><a href="#routing">Routing rules that change without a release</a></li>
@@ -73,7 +81,7 @@
           <li><a href="#labels">50+ carriers on one platform</a></li>
           <li><a href="#expert">Subject matter expert for AWS and logistics</a></li>
           <li><a href="#escalation">A client escalation, from first call to fix</a></li>
-          <li><a href="#atlas">Agentic engineering, from suggestion to MVP</a></li>
+          <li><a href="#atlas">Atlas, the prototype I was asked to take to MVP</a></li>
           <li><a href="#infrastructure">Lower cloud costs and shared standards</a></li>
           <li><a href="#texas">Texas Instruments</a></li>
           <li><a href="#releases">Release engineering: fortnightly to daily</a></li>
@@ -121,6 +129,7 @@
               <a href="#rebound-squad-1">First Mile squad</a>
               <ul>
                 <li><a href="#billing">Billing, from a commercial brief to production</a></li>
+                <li><a href="#try-it">Parcel demo</a></li>
                 <li><a href="#reconciliation">Distributed billing where one failure stays small</a></li>
                 <li><a href="#coordination">Acting tech lead of a squad I helped set up</a></li>
                 <li><a href="#routing">Routing rules that change without a release</a></li>
@@ -140,7 +149,7 @@
             <li>
               <a href="#rebound-squad-3">Across both squads</a>
               <ul>
-                <li><a href="#atlas">Agentic engineering, from suggestion to MVP</a></li>
+                <li><a href="#atlas">Atlas, the prototype I was asked to take to MVP</a></li>
                 <li><a href="#infrastructure">Lower cloud costs and shared standards</a></li>
               </ul>
             </li>
@@ -156,17 +165,19 @@
           <article class="story" id="billing">
             <h4>Billing, from a commercial brief to production</h4>
             <p class="lead">I led event-driven billing for all clients, from a commercial brief to production.</p>
-            <p>It replaced manual invoicing and reconciliation. Finance’s monthly billing work went from 4+ weeks to under 1 week, <mark>previously missed revenue was recovered</mark>, and the system caught tens of thousands of pounds of revenue leakage from missed billing.</p>
+            <p>It replaced manual invoicing and reconciliation. The system flagged tens of thousands of pounds in missed charges. Finance used it to <mark>recover previously missed revenue</mark>.</p>
             <ul class="facts">
               <li>I agreed billable events, exception handling and reconciliation rules with Finance, Product, Sales, BI and Operations, and wrote most of the specifications.</li>
               <li>I ran the build versus buy evaluation for invoicing and decided which steps to keep in-house.</li>
               <li>I agreed rollout priorities and helped choose pilot clients.</li>
             </ul>
             <div class="margin">
-              <p class="figure"><b class="number"><span aria-hidden="true">4+<svg class="arrow"><use href="../assets/icons.svg#to"/></svg><svg class="less"><use href="../assets/icons.svg#less"/></svg>1</span><span class="visually-hidden">From 4+ weeks to under 1 week of Finance’s billing work a month</span></b> <span class="cap" aria-hidden="true">weeks of Finance’s billing work a month</span></p>
+              <p class="figure"><b class="number">5 <span class="unit">departments</span></b> <span class="cap">agreed on what to bill and when</span></p>
             </div>
           </article>
           <article class="exhibit toy" id="try-it">
+            <h4>Parcel demo</h4>
+            <p class="challenge">One parcel, two scans. How many bills?<span class="js-only"> Break billing, scan one parcel twice, wait for it to ship, then fix billing.</span></p>
             <figure class="frame">
               <div class="view" data-toy="conveyor">
                 <img src="../assets/lab-conveyor.webp" alt="Drawing of a parcel conveyor: drop-off, label, carrier and billing." width="620" height="440" loading="lazy">
@@ -174,26 +185,25 @@
               </div>
               <figcaption class="bar">
                 <div class="readout">
-                  <p class="say" role="status">Everything is running. Send a parcel.</p>
+                  <p class="say" role="status">Billing is running. Try breaking it.</p>
                   <p class="made totals">Shipped: 0. Billed: 0. Waiting: 0. Repeats ignored: 0.</p>
                 </div>
                 <div class="controls" role="group" aria-label="Parcel conveyor" hidden>
                   <button type="button" class="button" data-act="send">Send a parcel</button>
-                  <button type="button" class="button" data-act="twice">Send the same one twice</button>
+                  <button type="button" class="button" data-act="twice">Scan one parcel twice</button>
                   <button type="button" class="button" data-act="break">Break billing</button>
                 </div>
               </figcaption>
             </figure>
-            <h4>A toy parcel line<span class="js-only">: try to break it</span></h4>
             <div class="about">
-              <p>A toy version of how I like to build: a queue that waits, a retry that’s safe and a check that nobody pays twice.</p>
+              <p>This little model keeps shipping while billing is down. When the queue drains, it checks each parcel number against the ones already billed.</p>
             </div>
-            <p class="links"><span><a href="https://github.com/datareaper247/datareaper247.github.io/blob/main/js/conveyor-state.js">The toy’s code<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a> and <a href="https://github.com/datareaper247/datareaper247.github.io/blob/main/tests/unit/conveyor.test.js">its tests<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a></span></p>
+            <p class="links"><span><a href="https://github.com/datareaper247/datareaper247.github.io/blob/main/js/conveyor-state.js">The toy’s code<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a> and <a href="https://github.com/datareaper247/datareaper247.github.io/blob/main/tests/unit/conveyor.test.js">its tests<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a></span></p>
           </article>
           <article class="story" id="reconciliation">
             <h4>Distributed billing where one failure stays small</h4>
             <p class="lead">Each billing feed has its own queue and scaling, so it can fail and be retried without affecting the others.</p>
-            <p>I designed the platform as one Spring Cloud Function codebase deployed as several AWS Lambdas, each with its own SQS queue and dead-letter queue, with EventBridge routing the events. Idempotent processing, parcel-level deduplication in DynamoDB and checks against previous invoices mean <mark>nobody is charged twice</mark>.</p>
+            <p>I designed the platform as one Spring Cloud Function codebase deployed as several AWS Lambdas, each with its own SQS queue and dead-letter queue, with EventBridge routing the events. We <mark>deduplicate repeated parcel events in DynamoDB</mark> and check previous invoices before billing.</p>
             <ul class="facts">
               <li>I settled a debate between Lambda and ECS with data on event volumes, arrival times and processing windows, and the team agreed on Lambda.</li>
               <li>I caught a CloudFormation rollback risk involving Lambda event source mappings and a retained DynamoDB table, and proposed holding events in SQS while billing was paused.</li>
@@ -219,8 +229,8 @@
           </article>
           <article class="story" id="routing">
             <h4>Routing rules that change without a release</h4>
-            <p class="lead">I lead the design of a rules-based carrier routing engine that lets Operations change rules without a release.</p>
-            <p>Carrier routing rules vary by client, route and price. I mapped how they vary, so that <mark>implementation managers and other teams can maintain them in a UI</mark>.</p>
+            <p class="lead">I designed a carrier routing engine so Operations could change rules without a software release.</p>
+            <p>Carrier routing rules vary by client, route and price. I mapped how they vary and designed a way for <mark>implementation managers to maintain them in a UI</mark>.</p>
             <ul class="facts">
               <li>I evaluated the DMN standard and several rules engines, including GoRules ZEN, Easy Rules and OpenL Tablets, and planned a phased migration with the existing engine as fallback.</li>
               <li>I built shared Java and Spring Boot services that give several applications carrier coverage and shipping options through GraphQL, using PostGIS spatial queries and the carrier catalogue.</li>
@@ -228,7 +238,7 @@
             </ul>
             <ul class="tags" aria-label="Built with"><li>Java</li><li>Spring Boot</li><li>GraphQL</li><li>PostGIS</li><li>AWS KMS</li></ul>
             <div class="margin">
-              <p class="figure"><b class="statement">Rules without a release</b> <span class="cap">Operations changes the rules itself</span></p>
+              <p class="figure"><b class="statement">Rules without a release</b> <span class="cap">Design goal for the routing engine</span></p>
             </div>
           </article>
           <article class="story" id="on-call">
@@ -320,7 +330,7 @@
             <p>Platform and AI work</p>
           </header>
           <article class="story" id="atlas">
-            <h4>Agentic engineering, from suggestion to MVP</h4>
+            <h4>Atlas, the prototype I was asked to take to MVP</h4>
             <p class="lead">I built Atlas, an MCP prototype that lets coding agents look up service docs, design decisions and recovery procedures within each engineer’s SSO permissions.</p>
             <p>It started when I suggested AI adoption in team retrospectives. I presented Atlas to the VP and senior engineers, and <mark>was asked to lead the MVP</mark> with the squad.</p>
             <ul class="facts">

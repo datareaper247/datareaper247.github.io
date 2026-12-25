@@ -21,5 +21,6 @@ jobs:
       # There is no lockfile; package.json pins exact versions of both tools.
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm run format:check
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm test
+      - run: npx playwright test --browser=webkit tests/resilience.spec.js -g "mobile smoke test"

@@ -19,7 +19,7 @@
 
 body, main, .nightfall { background: #fff; color: #17122b; }
 
-.masthead, .skip-link, .hero-art, .signs, .pin-layer, .hero-tools, .motion-toggle, .index, .index-line, .view, .bar .controls,
+.masthead, .hero-links, .skip-link, .hero-art, .signs, .pin-layer, .hero-tools, .motion-toggle, .index, .index-line, .view, .bar .controls,
 .nightfall-art, .credits a, .voyage, .shots, #gallery, .toy, .place-icon, .say-hello, .links:not(:has([href^="https"])),
 .pair .exhibit .bar, .nightfall-words p:last-child { display: none !important; }
 .print-only { display: block; }
@@ -45,7 +45,8 @@ a .icon { display: none !important; }
 .employer-head { display: flex; flex-direction: column-reverse; gap: 4pt; break-inside: avoid; }
 .employer-head .frame { display: block; container-type: normal; }
 .employer-head .say { flex: none; }
-.chapter-head { display: block; }
+.employers { display: block; margin-top: 12pt; }
+.chapter-head { display: block; margin-bottom: 0; }
 .chapter-head .frame { display: none; }
 .chapter + .chapter { margin-top: 14pt; }
 .roles { display: none; }
@@ -79,3 +80,4 @@ h1 { font-size: 30pt; }
 /* A printed page cannot be clicked, so say where the rest is. */
 [data-page="home"] #work .section-head::after { content: "Full stories: datareaper247.github.io/work/"; display: block; font-weight: 700; }
 .place-head { display: block; }
+#brahmanda h4::after { content: " (https://datareaper247.github.io/brahmanda/)"; font: 9pt var(--read); }

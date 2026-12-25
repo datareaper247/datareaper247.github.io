@@ -2,6 +2,10 @@
 
 body:has(#gallery[open]) { overflow: hidden; }
 
+/* Each half opens the phone it shows. Leave the space between them with the first. */
+.view-phones .view-open:first-of-type { right: calc(50% - var(--s2)); }
+.view-phones .view-open:nth-of-type(2) { left: calc(50% + var(--s2)); }
+
 #gallery {
   width: min(94vw, 1096px);
   max-width: none;
@@ -46,6 +50,7 @@ body:has(#gallery[open]) { overflow: hidden; }
 .chapters img { width: 40px; height: 56px; object-fit: cover; object-position: top; }
 .chapters small { color: var(--muted); font-size: var(--size-small); }
 .chapters button[aria-current] { border-color: var(--white); background: var(--blue); }
+.chapters button[aria-current] small { color: var(--white); }
 
 #screen-list {
   display: grid;
