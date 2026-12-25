@@ -1,0 +1,191 @@
+/* The day job in full: employer openings, a canal index and every story. */
+
+h1 { font-size: var(--size-display); }
+
+.employer-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--gap); align-items: start; }
+.page-head { padding-top: var(--s5); }
+.page-head > p { max-width: 66ch; margin-top: var(--s2); }
+.page-head > p a { white-space: nowrap; }
+
+/* The four results, each a way into its story */
+.highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2) var(--gap); margin-top: var(--s3); }
+.highlights a { display: block; height: 100%; padding-top: var(--s1); border-top: 2px solid var(--white); line-height: 1.5; text-decoration: none; text-wrap: wrap; }
+.highlights a:hover { border-color: var(--lamp); text-decoration: none; }
+.highlights b { display: block; color: var(--lamp); font: 700 var(--size-h4)/1.25 var(--sign); }
+
+.employer { padding-top: var(--s6); }
+.employer-head h2 { font-size: var(--size-h3); }
+.company { color: var(--muted); font-size: var(--size-small); }
+.summary { max-width: 66ch; margin-top: var(--s2); }
+.roles { margin-top: var(--s3); }
+.roles li { padding-block: 12px; border-top: 1px solid var(--rule); line-height: 1.5; }
+.roles a { display: block; padding-block: 3px; font: 700 var(--size-body)/1.3 var(--sign); }
+.roles span { display: block; color: var(--muted); font-size: var(--size-small); }
+
+/* Index in columns 1 to 3, content in columns 4 to 12 */
+.with-index { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--gap); align-items: start; margin-top: var(--s5); }
+.with-index > :first-child { grid-column: 1 / 4; }
+.with-index > :last-child { grid-column: 4 / -1; }
+
+/* ---------- The index is a canal: a quiet line, a post per story, a launch at yours ---------- */
+.index {
+  --channel: 48px; /* room for the launch and the line */
+  position: sticky;
+  top: calc(var(--masthead) + var(--s3));
+  max-height: calc(100vh - var(--masthead) - var(--s5));
+  overflow-y: auto;
+  font-size: var(--size-small);
+  line-height: 1.35;
+  scrollbar-width: thin;
+}
+.waterway { position: absolute; inset: 0 auto 0 0; width: var(--channel); pointer-events: none; }
+.waterway::after { content: ""; position: absolute; top: 0; bottom: 0; left: 40px; width: 2px; background: #5a7fd0; }
+.waterway img {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 44px;
+  height: auto;
+  filter: brightness(1.35);
+  translate: 0 calc(var(--dock, -100px) - 50%);
+  transition: translate 600ms cubic-bezier(.3, .7, .4, 1);
+}
+.index:not(:has([aria-current])) .waterway img { visibility: hidden; }
+.index > ul, .index .index-next { margin-left: var(--channel); }
+.index > ul > li + li { margin-top: var(--s2); }
+.index > ul > li > a { font: 700 var(--size-body)/1.3 var(--sign); }
+.index a { display: block; padding-block: 7px 6px; text-decoration-color: transparent; }
+.index a:focus-visible { outline-offset: -3px; }
+.index a:hover { text-decoration-color: currentColor; }
+.index a[aria-current] { color: var(--white); text-decoration-color: currentColor; }
+.index ul ul a { position: relative; color: var(--muted); }
+/* the mooring post beside each story */
+.index ul ul a::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: -11px;
+  width: 8px;
+  height: 12px;
+  border-top: 3px solid var(--muted);
+  background: linear-gradient(90deg, transparent 2px, #77709a 2px 6px, transparent 6px);
+}
+.index ul ul a:hover, .index ul ul a[aria-current] { color: var(--white); }
+.index ul ul a[aria-current]::before { border-top-color: var(--white); background: linear-gradient(90deg, transparent 2px, var(--white) 2px 6px, transparent 6px); }
+.index .index-next { margin-top: var(--s2); border-top: 1px solid var(--rule); }
+
+/* Narrower columns: a slimmer channel, so titles still fit on a line or two. */
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .index { --channel: 30px; }
+  .waterway::after { left: 22px; }
+  .waterway img { width: 18px; }
+}
+/* Short windows: tighten the rows before the list has to scroll. */
+@media (min-width: 1001px) and (max-height: 860px) {
+  .index a { padding-block: 3px 2px; }
+  .index ul ul a::before { top: 6px; }
+  .index > ul > li + li { margin-top: var(--s1); }
+}
+
+.index-line { display: none; }
+
+/* ---------- Stories: text in columns 4 to 9, figure and tools in 10 to 12 ---------- */
+.stories { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--s6) var(--gap); }
+.squad, .story { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-content: start; }
+.squad > * { grid-column: 1 / -1; }
+.story > * { grid-column: 1 / 7; }
+
+.squad-head { padding-top: var(--s2); border-top: 2px solid var(--white); }
+.squad-head p { margin-top: var(--s1); color: var(--muted); font-size: var(--size-small); }
+
+.story { grid-template-rows: repeat(3, auto) 1fr; margin-top: var(--s5); }
+.story > .story-aside { grid-column: 7 / -1; grid-row: 1 / span 4; align-self: start; }
+.story-aside > * + * { margin-top: var(--s2); }
+.result { color: var(--muted); font-size: var(--size-small); line-height: 1.5; }
+.result b { display: block; margin-bottom: var(--s1); color: var(--lamp); font: 700 var(--size-h3)/1.1 var(--sign); text-wrap: balance; }
+.hook { margin-top: var(--s1); font: 700 var(--size-body)/1.5 var(--read); }
+.lead { margin-top: var(--s2); }
+.facts { margin-top: var(--s2); }
+.facts li { position: relative; }
+.facts li + li { margin-top: var(--s1); }
+/* the marker hangs in the gutter, so every line of text starts on the column */
+.facts li::before { content: ""; position: absolute; top: .6em; left: -18px; width: 6px; height: 6px; background: #77709a; }
+
+.toy { display: flex; flex-direction: column; margin-top: var(--s5); }
+.stories .toy { grid-column: 1 / 7; }
+.toy > .made { margin-top: var(--s2); }
+/* Three long buttons and two lines of state: always stacked. */
+.toy .bar { flex-direction: column; justify-content: flex-start; align-items: stretch; gap: var(--s1); padding-block: var(--s2); }
+.toy .readout { flex: none; }
+.toy .bar .controls { justify-content: flex-start; }
+.toy > .links { margin-top: var(--s1); }
+.toy > .links span a { display: inline; min-height: 0; }
+
+/* ---------- Toolbox ---------- */
+.toolbox { padding-block: var(--s7); }
+.toolbox h2 { font-size: var(--size-h3); }
+.toolbox .with-index { margin-top: 0; }
+.toolbox dl { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap); border-bottom: 1px solid var(--rule); }
+.toolbox dl > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding-block: var(--s2); border-top: 1px solid var(--rule); }
+.toolbox dt { grid-column: 1 / 4; font: 700 var(--size-body)/1.4 var(--sign); }
+.toolbox dd { grid-column: 4 / -1; max-width: 66ch; }
+
+@media (max-width: 1000px) {
+  .with-index { grid-template-columns: minmax(0, 1fr); }
+  .with-index > :first-child, .with-index > :last-child { grid-column: 1; }
+  .index { display: none; }
+
+  /* One sticky line in place of the two indexes */
+  .index-line {
+    display: block;
+    position: sticky;
+    top: var(--masthead);
+    z-index: 15;
+    margin-top: var(--s3);
+    border-block: 2px solid var(--white);
+    background: var(--sky);
+  }
+  /* squad and story: two short lines where one is not enough */
+  .index-line summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin-inline: var(--gutter);
+    padding: 3px var(--s4) 0 0;
+    font: 700 var(--size-small)/1.2 var(--sign);
+    list-style: none;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .index-line summary::-webkit-details-marker { display: none; }
+  .index-line summary::after { content: ""; position: absolute; top: 15px; right: 4px; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+  .index-line[open] summary::after { top: 19px; rotate: 225deg; }
+  .index-line nav { max-height: calc(100dvh - var(--masthead) - 60px); overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--gutter) var(--s2); }
+  .index-line a { display: flex; align-items: center; min-height: 44px; border-top: 1px solid var(--rule); line-height: 1.35; text-decoration: none; }
+  .index-line a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+  :root { scroll-padding-top: calc(var(--masthead) + 44px + var(--s2)); }
+
+  .story > * { grid-column: 1 / -1; }
+  .story > .story-aside { grid-column: 1 / -1; grid-row: auto; margin-top: var(--s2); }
+  .story { grid-template-rows: none; }
+  .stories .toy { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .employer-head { grid-template-columns: minmax(0, 1fr); }
+  .stories { display: block; }
+  .squad + .squad { margin-top: var(--s6); }
+  .squad, .story, .toolbox dl, .toolbox dl > div { display: block; }
+  .stories .toy { display: flex; margin-top: var(--s5); }
+  .facts li::before { left: -14px; }
+
+  .toolbox h2 { margin-bottom: var(--s3); }
+  .toolbox dt { margin-bottom: 4px; }
+}
+@media (max-width: 360px) {
+  .highlights { grid-template-columns: minmax(0, 1fr); }
+}

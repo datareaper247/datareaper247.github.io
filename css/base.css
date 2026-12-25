@@ -1,0 +1,70 @@
+/* Elements and page layout. Components live in components.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+:root { color-scheme: dark; scroll-padding-top: calc(var(--masthead) + var(--s2)); }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--deep);
+  color: var(--white);
+  font: var(--size-body)/var(--leading) var(--read);
+  -webkit-font-smoothing: antialiased;
+}
+
+main { display: block; background: linear-gradient(var(--sky), var(--night) 1600px, var(--deep)); }
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+h1, h2, h3, h4 { font-family: var(--sign); font-weight: 700; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: var(--size-display); }
+h3 { font-size: var(--size-h3); }
+h4 { font-size: var(--size-h4); line-height: 1.25; }
+p, li, dd { text-wrap: pretty; }
+
+/* One text link style */
+a {
+  color: inherit;
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color var(--ease);
+}
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 3px; }
+
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+
+:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+::selection { background: var(--blue); color: var(--white); }
+
+.wrap {
+  width: min(var(--measure), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.icon { flex-shrink: 0; width: 18px; height: 18px; }
+
+/* Inline links carry the arrow as part of the last word */
+a .icon { display: inline-block; width: .85em; height: .85em; margin-left: .25em; vertical-align: -.04em; }
+
+.skip-link {
+  position: fixed;
+  z-index: 40;
+  top: -100px;
+  left: var(--s2);
+  padding: var(--s1) var(--s2);
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 700;
+}
+.skip-link:focus { top: var(--s2); }
+
+.print-only { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}

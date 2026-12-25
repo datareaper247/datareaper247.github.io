@@ -1,0 +1,24 @@
+{
+  "name": "datareaper247.github.io",
+  "private": true,
+  "description": "Ashwin Purohit's personal site: static HTML, CSS and ES modules.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.js\" && playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "prettier": "3.10.2"
+  },
+  "prettier": {
+    "printWidth": 110,
+    "singleQuote": true,
+    "bracketSpacing": false,
+    "arrowParens": "avoid"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

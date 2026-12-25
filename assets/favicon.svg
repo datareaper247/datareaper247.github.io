@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21">
+  <!-- The AP. mark on an enamel plate, so it reads on light and dark tab bars. -->
+  <path fill="#1d4fa8" d="M0 0h21v21H0z"/>
+  <path fill="#f6f3ea" fill-rule="evenodd" transform="translate(2 6)" d="M0 9V2h1V1h1V0h4v1h1v1h1v7H6V6H2v3ZM2 2v2h4V2ZM9 9V0h6v1h1v4h-1v1h-4v3Zm2-7v2h3V2Z"/>
+  <path fill="#ff956e" d="M17 13h2v2h-2z"/>
+</svg>

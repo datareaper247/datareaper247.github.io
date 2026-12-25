@@ -1,0 +1,61 @@
+/* Design tokens: the only place a colour, typeface, size or space is defined. */
+
+@font-face { font-family: "National Park"; src: url("../assets/fonts/town/NationalPark-Regular.woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "National Park"; src: url("../assets/fonts/town/NationalPark-Bold.woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("../assets/fonts/town/WorkSans-Regular.woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("../assets/fonts/town/WorkSans-Bold.woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("../assets/fonts/town/WorkSans-Italic.woff2"); font-style: italic; font-display: swap; }
+
+:root {
+  /* Night ground, top to bottom */
+  --sky: #0f0b31;
+  --night: #120c2c;
+  --deep: #070926;
+  --ink: #17122b;
+
+  /* Interface colours */
+  --blue: #1d4fa8;      /* enamel: signs, bars, buttons */
+  --white: #f6f3ea;     /* enamel: text, frames */
+  --lamp: #ffc45c;      /* results and the main button, nothing else */
+  --muted: #c3bdd8;     /* the one lavender for secondary text */
+  --rule: #c3bdd840;
+
+  --sign: "National Park", "Trebuchet MS", sans-serif;
+  --read: "Work Sans", "Segoe UI", sans-serif;
+
+  --size-display: 56px;
+  --size-h3: 32px;
+  --size-h4: 22px;
+  --size-body: 18px;
+  --size-small: 15px;
+  --leading: 1.6;
+
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+  --s6: 80px;
+  --s7: 128px;
+
+  /* The grid: 12 columns inside 1272px */
+  --measure: 1272px;
+  --gap: 32px;
+  --gutter: 32px;
+  --masthead: 72px;
+
+  --ease: 150ms cubic-bezier(.3, .7, .4, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --size-display: 40px;
+    --size-h3: 28px;
+    --size-body: 17px;
+    --leading: 1.5;
+    --gutter: 22px;
+    --s7: 64px;
+    --s6: 48px;
+    --s5: 32px;
+  }
+}

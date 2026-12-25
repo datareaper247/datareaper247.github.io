@@ -1,0 +1,94 @@
+# datareaper247.github.io
+
+Ashwin Purohit's personal site. A home page about what I build and how I work, and
+a second page with the day job in full. Static HTML, CSS and ES modules: no
+framework, no build step, no runtime dependencies, no external requests.
+
+## Structure
+
+```
+index.html          home page
+work/index.html     "My day job": every story, and the toolbox
+404.html            the town's answer to a wrong address
+css/                design tokens, base, components, one sheet per page, print
+js/main.js          entry point for every page
+js/motion.js        the one place that decides whether anything moves
+js/scenes.js        mounts the painted scenes in js/scenes/
+js/labs/            drawings painted in code: circuit, garden, double slit, workshop
+js/nav.js           phone menu, and the one spy that marks where the reader is
+js/spy.js           which section is being read, free of the DOM
+js/gallery.js       the screen viewer
+js/clock.js         Almere time, and the hero's night
+js/voyage.js        the launch on "The road here"
+js/exhibit.js       an exhibit's buttons and status line
+js/conveyor*.js     the parcel toy: rules, painting and wiring
+js/forward.js       sends the home page's old anchors to their new place
+assets/             artwork, screenshots and their thumbnails, icons and fonts
+tools/              scripts that compose the stills and the share card
+tests/              unit tests, page tests and the small server they use
+```
+
+## How the drawings work
+
+The exhibit drawings sit in a 31:22 view with a fallback image under a canvas.
+Without JavaScript the image stands on its own; print leaves the pictures out.
+
+- **Scenes** animate small parts of a painted picture (water, lamps, rain,
+  windmills) in the picture's own pixel coordinates. Phones are sent a smaller
+  copy of the hero, which is scaled back up to those coordinates.
+- **Labs and the toy** are painted in code on a 310 x 220 sheet, enlarged without
+  smoothing. Fixed scenery is painted once; each frame adds what moves.
+- **The double-slit drawing** draws each landing spot by rejection sampling from
+  the Fraunhofer intensity (`js/labs/interference.js`).
+
+## Decisions
+
+- **One hand.** The drawings painted in code share `js/labs/pixels.js`: one
+  palette sampled from the canal painting, one outline, light from the upper
+  left, dithered shadows and one label plate. A new drawing should use these
+  rather than its own colours.
+- **Pausing keeps the frame.** A drawing is paused where it is. Someone who
+  prefers reduced motion gets a composed picture instead, and the buttons still
+  work. The choice lasts for the visit, across both pages.
+- **The hero keeps Almere time.** From 21:00 to 06:00 the sunset is graded into
+  night: a crescent moon takes the sun's place, stars come out, and only the
+  lamps and windows stay warm.
+- **The toy is honest about failure.** Parcels keep shipping when billing is
+  down; their bills wait, and a repeated event bills once. Its rules are in
+  `js/conveyor-state.js`, with no DOM, so they can be read and tested.
+
+## Pictures made by script
+
+```sh
+node tools/lab-stills.js      # assets/lab-*.webp and garden.webp, after changing a drawing
+node tools/share.js           # assets/share.png (needs Pillow)
+```
+
+## Run
+
+Modules need a web server, so opening the file directly is not enough:
+
+```sh
+node tests/serve.js   # http://127.0.0.1:4173
+```
+
+## Test
+
+Needs Node 22 or later.
+
+```sh
+npm install
+npx playwright install chromium
+npm test
+```
+
+`node --test tests/unit/*.test.js` runs the unit tests alone, with nothing
+installed. The page tests cover both pages from 320 to 1728 px, their links, the
+shared header (the 404 page included), layout shift on phones, the pages without
+JavaScript, the old addresses, pausing, the phone menu, the screen viewer, the
+current section, the exhibit buttons and the parcel toy.
+
+## Credits
+
+Icons from Lucide and Simple Icons, and the National Park and Work Sans fonts.
+Their licences are in `assets/`.

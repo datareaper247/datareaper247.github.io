@@ -6,383 +6,507 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ashwin Purohit, software engineer: cloud, devices and agents</title>
-  <meta name="description" content="Senior Software Engineer and acting tech lead in Almere. I’ve gone from soldering circuits to designing cloud systems, and I still build devices and agents.">
+  <meta name="description" content="Senior Software Engineer and acting tech lead at ReBound in Almere. Java, TypeScript and AWS by day; devices, agents and a 3D atlas of Sanskrit cosmology after hours.">
+  <meta name="author" content="Ashwin Purohit">
   <meta name="theme-color" content="#0f0b31">
   <meta property="og:title" content="Ashwin Purohit, software engineer: cloud, devices and agents">
-  <meta property="og:description" content="Senior Software Engineer and acting tech lead in Almere. I’ve gone from soldering circuits to designing cloud systems, and I still build devices and agents.">
+  <meta property="og:description" content="Senior Software Engineer and acting tech lead at ReBound in Almere. Java, TypeScript and AWS by day; devices, agents and a 3D atlas of Sanskrit cosmology after hours.">
   <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://datareaper247.github.io/">
+  <meta property="og:image" content="https://datareaper247.github.io/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ashwin Purohit, Senior Software Engineer: a pixel-art canal town at sunset.">
   <meta property="profile:first_name" content="Ashwin">
   <meta property="profile:last_name" content="Purohit">
-  <meta name="author" content="Ashwin Purohit">
-  <link rel="canonical" href="https://datareaper247.github.io/">
-  <meta property="og:url" content="https://datareaper247.github.io/">
-  <meta property="og:image" content="https://datareaper247.github.io/assets/canal.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ashwin Purohit", "url": "https://datareaper247.github.io/", "jobTitle": "Senior Software Engineer", "description": "Senior software engineer and acting tech lead in Almere with an electronics first degree. Builds the routing, label and billing systems behind e-commerce returns and, outside work, electronics and IoT projects including a sensor-fed garden, agent setups, a 3D atlas from Sanskrit texts and scam and phone-practice apps.", "address": {"@type": "PostalAddress", "addressLocality": "Almere", "addressCountry": "NL"}, "worksFor": {"@type": "Organization", "name": "ReBound Returns"}, "knowsAbout": ["Java", "Spring Boot", "TypeScript", "Node.js", "AWS", "Event-driven architecture", "Distributed systems", "Reverse logistics", "Model Context Protocol", "Electronics", "Internet of Things", "Agentic engineering"], "sameAs": ["https://www.linkedin.com/in/ashwinspurohit/", "https://github.com/datareaper247"]}</script>
-  <link rel="icon" href="assets/ap.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="town.css">
-  <link rel="stylesheet" href="gallery.css">
-  <link rel="stylesheet" href="lab.css">
-  <script defer src="site.js"></script>
-  <script defer src="canal.js"></script>
-  <script defer src="town.js"></script>
-  <script defer src="try.js"></script>
-  <script defer src="lab.js"></script>
+  <link rel="canonical" href="https://datareaper247.github.io/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ashwin Purohit", "url": "https://datareaper247.github.io/", "jobTitle": "Senior Software Engineer", "description": "Senior Software Engineer and acting tech lead at ReBound, with a first degree in electronics. Builds the routing, label and billing systems behind e-commerce returns and, after hours, electronics and IoT projects, agent setups, a 3D atlas of the universe as Sanskrit texts describe it, and scam and phone-practice apps.", "address": {"@type": "PostalAddress", "addressLocality": "Almere", "addressCountry": "NL"}, "worksFor": {"@type": "Organization", "name": "ReBound Returns"}, "knowsAbout": ["Java", "Spring Boot", "TypeScript", "Node.js", "AWS", "Event-driven architecture", "Distributed systems", "Reverse logistics", "Model Context Protocol", "Electronics", "Internet of Things", "Agentic engineering"], "sameAs": ["https://www.linkedin.com/in/ashwinspurohit/", "https://github.com/datareaper247"]}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script src="js/forward.js"></script>
+  <script type="module" src="js/main.js"></script>
 </head>
-<body id="about">
-  <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <div class="wrap bar">
-      <a class="logo" href="#about" aria-label="Ashwin Purohit, home"><img width="51" height="27" src="assets/ap.svg" alt=""><span aria-hidden="true">Ashwin Purohit</span></a>
-      <button id="menu" hidden aria-expanded="false" aria-label="Toggle navigation" aria-controls="sections"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+<body id="about" data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="logo" href="./" aria-label="Ashwin Purohit, home">
+        <img src="assets/ap.svg" alt="" width="42" height="22"><span aria-hidden="true">Ashwin Purohit</span>
+      </a>
+      <button type="button" id="menu" class="button" aria-expanded="false" aria-label="Toggle navigation" aria-controls="sections">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
+      </button>
       <nav id="sections" aria-label="Main">
-        <a href="#town">What I build</a>
+        <a href="#build">What I build</a>
+        <a href="work/" data-section="work">My day job</a>
+        <a href="#code">Code</a>
         <a href="#compass">How I work</a>
         <a href="#road">The road here</a>
-        <a href="#work">My day job</a>
-        <a href="#skills">Toolbox</a>
-        <a href="https://github.com/datareaper247">GitHub</a>
+        <a href="https://github.com/datareaper247">GitHub<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
       </nav>
-      <a class="button contact" href="https://www.linkedin.com/in/ashwinspurohit/">Say hello</a>
+      <a class="button button-main say-hello" href="https://www.linkedin.com/in/ashwinspurohit/">Say hello<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
     </div>
   </header>
   <main id="main">
     <section class="hero town" aria-labelledby="name">
-      <div class="scene" data-scene="canal" aria-hidden="true">
-        <img src="assets/canal.webp" alt="" width="1774" height="887" fetchpriority="high">
+      <div class="hero-art" data-scene="canal" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 600px)" srcset="assets/canal-phone.webp" width="887" height="444">
+          <img src="assets/canal.webp" alt="" width="1774" height="887" fetchpriority="high">
+        </picture>
         <canvas width="1774" height="887"></canvas>
       </div>
-      <div class="wrap hello">
-        <h1 id="name"><span>Hi, I’m Ashwin.</span> <small>I’ve gone from soldering circuits to designing cloud systems, and I still do both.</small></h1>
-        <p class="byday"><b>By day</b> I’m a Senior Software Engineer and acting tech lead at <a href="#work">ReBound</a>. After hours I build devices, agents and a 3D atlas of the universe.</p>
-        <p class="clock" id="clock" hidden></p>
+      <div class="wrap hero-words">
+        <h1 id="name">
+          <span>Hi, I’m Ashwin.</span>
+          <small>I’ve gone from soldering circuits to designing cloud systems, and I still do both.</small>
+        </h1>
+        <p class="hero-intro">Senior Software Engineer and acting tech lead at <a href="#work">ReBound</a>. Java, TypeScript and AWS. Almere, Netherlands.</p>
+        <p class="hero-intro">After hours I build devices, agents and a 3D atlas of the universe as Sanskrit texts describe it.</p>
       </div>
-      <div class="signs" role="navigation" aria-label="Places in town">
-        <a class="sign s-garden" href="#greenhouse"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#ffd98a" d="M3 0h1v2h-1z"/><path fill="#ffd98a" d="M3 10h1v2h-1z"/><path fill="#ffd98a" d="M5 0h1v2h-1z"/><path fill="#ffd98a" d="M5 10h1v2h-1z"/><path fill="#ffd98a" d="M8 0h1v2h-1z"/><path fill="#ffd98a" d="M8 10h1v2h-1z"/><path fill="#ffd98a" d="M0 3h2v1h-2z"/><path fill="#ffd98a" d="M10 3h2v1h-2z"/><path fill="#ffd98a" d="M0 5h2v1h-2z"/><path fill="#ffd98a" d="M10 5h2v1h-2z"/><path fill="#ffd98a" d="M0 8h2v1h-2z"/><path fill="#ffd98a" d="M10 8h2v1h-2z"/><path fill="#69d38b" d="M2 2h8v8h-8z"/><path fill="#2f8f5b" d="M3 3h6v6h-6z"/><path fill="#1c1a33" d="M4 4h4v4h-4z"/><path fill="#fff3dc" d="M4 4h1v1h-1z"/></svg><b>The bench</b><span>electronics and IoT</span></a>
-        <a class="sign s-sky" href="#observatory"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#ffd98a" d="M2 0h1v1h-1z"/><path fill="#ffd98a" d="M1 1h3v1h-3z"/><path fill="#b79bff" d="M8 1h2v1h-2z"/><path fill="#ffd98a" d="M2 2h1v1h-1z"/><path fill="#b79bff" d="M6 2h3v1h-3z"/><path fill="#6f54c4" d="M9 2h1v1h-1z"/><path fill="#b79bff" d="M5 3h4v1h-4z"/><path fill="#6f54c4" d="M9 3h1v1h-1z"/><path fill="#b79bff" d="M5 4h4v1h-4z"/><path fill="#6f54c4" d="M9 4h1v1h-1z"/><path fill="#ffd98a" d="M11 4h1v1h-1z"/><path fill="#b79bff" d="M5 5h5v1h-5z"/><path fill="#6f54c4" d="M10 5h1v1h-1z"/><path fill="#ffd98a" d="M1 6h1v1h-1z"/><path fill="#b79bff" d="M6 6h5v1h-5z"/><path fill="#6f54c4" d="M11 6h1v1h-1z"/><path fill="#6f54c4" d="M7 7h4v1h-4z"/><path fill="#ffd98a" d="M11 8h1v1h-1z"/><path fill="#7fd4ff" d="M0 9h2v1h-2z"/><path fill="#7fd4ff" d="M3 9h9v1h-9z"/><path fill="#7fd4ff" d="M1 10h3v1h-3z"/><path fill="#3a6fd0" d="M4 10h3v1h-3z"/><path fill="#7fd4ff" d="M7 10h4v1h-4z"/><path fill="#7fd4ff" d="M2 11h8v1h-8z"/></svg><b>The observatory</b><span>physics and old skies</span></a>
-        <a class="sign s-shop" href="#workshop"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#b79bff" d="M1 1h10v1h-10z"/><path fill="#b79bff" d="M1 2h1v1h-1z"/><path fill="#1c1a33" d="M2 2h8v1h-8z"/><path fill="#b79bff" d="M10 2h1v1h-1z"/><path fill="#b79bff" d="M1 3h1v1h-1z"/><path fill="#1c1a33" d="M2 3h1v1h-1z"/><path fill="#69d38b" d="M3 3h1v1h-1z"/><path fill="#1c1a33" d="M4 3h6v1h-6z"/><path fill="#b79bff" d="M10 3h1v1h-1z"/><path fill="#b79bff" d="M1 4h1v1h-1z"/><path fill="#1c1a33" d="M2 4h2v1h-2z"/><path fill="#69d38b" d="M4 4h1v1h-1z"/><path fill="#1c1a33" d="M5 4h1v1h-1z"/><path fill="#ffd98a" d="M6 4h2v1h-2z"/><path fill="#1c1a33" d="M8 4h2v1h-2z"/><path fill="#b79bff" d="M10 4h1v1h-1z"/><path fill="#b79bff" d="M1 5h1v1h-1z"/><path fill="#1c1a33" d="M2 5h1v1h-1z"/><path fill="#69d38b" d="M3 5h1v1h-1z"/><path fill="#1c1a33" d="M4 5h6v1h-6z"/><path fill="#b79bff" d="M10 5h1v1h-1z"/><path fill="#b79bff" d="M1 6h1v1h-1z"/><path fill="#1c1a33" d="M2 6h8v1h-8z"/><path fill="#b79bff" d="M10 6h1v1h-1z"/><path fill="#b79bff" d="M1 7h10v1h-10z"/><path fill="#6f54c4" d="M4 8h4v1h-4z"/><path fill="#b79bff" d="M3 9h6v1h-6z"/><path fill="#6f54c4" d="M2 10h8v1h-8z"/></svg><b>The workshop</b><span>agents and robotics</span></a>
-        <a class="sign s-desk" href="#helpdesk"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#fff3dc" d="M2 1h8v1h-8z"/><path fill="#fff3dc" d="M2 2h1v1h-1z"/><path fill="#3a6fd0" d="M3 2h6v1h-6z"/><path fill="#fff3dc" d="M9 2h1v1h-1z"/><path fill="#fff3dc" d="M2 3h1v1h-1z"/><path fill="#3a6fd0" d="M3 3h1v1h-1z"/><path fill="#fff3dc" d="M4 3h4v1h-4z"/><path fill="#3a6fd0" d="M8 3h1v1h-1z"/><path fill="#fff3dc" d="M9 3h1v1h-1z"/><path fill="#fff3dc" d="M2 4h1v1h-1z"/><path fill="#3a6fd0" d="M3 4h1v1h-1z"/><path fill="#fff3dc" d="M4 4h1v1h-1z"/><path fill="#ff6f6f" d="M5 4h2v1h-2z"/><path fill="#fff3dc" d="M7 4h1v1h-1z"/><path fill="#3a6fd0" d="M8 4h1v1h-1z"/><path fill="#fff3dc" d="M9 4h1v1h-1z"/><path fill="#fff3dc" d="M2 5h1v1h-1z"/><path fill="#3a6fd0" d="M3 5h1v1h-1z"/><path fill="#fff3dc" d="M4 5h1v1h-1z"/><path fill="#ff6f6f" d="M5 5h2v1h-2z"/><path fill="#fff3dc" d="M7 5h1v1h-1z"/><path fill="#3a6fd0" d="M8 5h1v1h-1z"/><path fill="#fff3dc" d="M9 5h1v1h-1z"/><path fill="#fff3dc" d="M2 6h1v1h-1z"/><path fill="#3a6fd0" d="M3 6h1v1h-1z"/><path fill="#fff3dc" d="M4 6h4v1h-4z"/><path fill="#3a6fd0" d="M8 6h1v1h-1z"/><path fill="#fff3dc" d="M9 6h1v1h-1z"/><path fill="#fff3dc" d="M2 7h1v1h-1z"/><path fill="#3a6fd0" d="M3 7h1v1h-1z"/><path fill="#fff3dc" d="M4 7h1v1h-1z"/><path fill="#ff6f6f" d="M5 7h2v1h-2z"/><path fill="#fff3dc" d="M7 7h1v1h-1z"/><path fill="#3a6fd0" d="M8 7h1v1h-1z"/><path fill="#fff3dc" d="M9 7h1v1h-1z"/><path fill="#fff3dc" d="M2 8h1v1h-1z"/><path fill="#3a6fd0" d="M3 8h6v1h-6z"/><path fill="#fff3dc" d="M9 8h1v1h-1z"/><path fill="#fff3dc" d="M2 9h3v1h-3z"/><path fill="#1c1a33" d="M5 9h2v1h-2z"/><path fill="#fff3dc" d="M7 9h3v1h-3z"/><path fill="#fff3dc" d="M2 10h8v1h-8z"/></svg><b>The help desk</b><span>apps for worried moments</span></a>
-        <a class="sign s-route" href="#work"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#fff3dc" d="M1 2h7v1h-7z"/><path fill="#fff3dc" d="M1 3h2v1h-2z"/><path fill="#ff986f" d="M3 3h3v1h-3z"/><path fill="#fff3dc" d="M6 3h2v1h-2z"/><path fill="#7fd4ff" d="M8 3h3v1h-3z"/><path fill="#fff3dc" d="M1 4h2v1h-2z"/><path fill="#ff986f" d="M3 4h1v1h-1z"/><path fill="#ffd98a" d="M4 4h1v1h-1z"/><path fill="#ff986f" d="M5 4h1v1h-1z"/><path fill="#fff3dc" d="M6 4h2v1h-2z"/><path fill="#7fd4ff" d="M8 4h3v1h-3z"/><path fill="#fff3dc" d="M1 5h2v1h-2z"/><path fill="#ff986f" d="M3 5h3v1h-3z"/><path fill="#fff3dc" d="M6 5h6v1h-6z"/><path fill="#fff3dc" d="M1 6h10v1h-10z"/><path fill="#ffd98a" d="M11 6h1v1h-1z"/><path fill="#c55f3c" d="M1 7h11v1h-11z"/><path fill="#1c1a33" d="M2 8h3v1h-3z"/><path fill="#1c1a33" d="M8 8h3v1h-3z"/><path fill="#1c1a33" d="M2 9h1v1h-1z"/><path fill="#fff3dc" d="M3 9h1v1h-1z"/><path fill="#1c1a33" d="M4 9h1v1h-1z"/><path fill="#1c1a33" d="M8 9h1v1h-1z"/><path fill="#fff3dc" d="M9 9h1v1h-1z"/><path fill="#1c1a33" d="M10 9h1v1h-1z"/><path fill="#1c1a33" d="M2 10h3v1h-3z"/><path fill="#1c1a33" d="M8 10h3v1h-3z"/></svg><b>The route</b><span>my day job</span></a>
+      <!-- In page order, and left to right across the painting. -->
+      <nav class="signs" aria-label="Places in town">
+        <a class="sign sign-bench" href="#bench">
+          <svg aria-hidden="true"><use href="assets/icons.svg#bench"/></svg>
+          <b>The bench</b><span>electronics and IoT</span>
+        </a>
+        <a class="sign sign-observatory" href="#observatory">
+          <svg aria-hidden="true"><use href="assets/icons.svg#observatory"/></svg>
+          <b>The observatory</b><span>physics and old skies</span>
+        </a>
+        <a class="sign sign-workshop" href="#workshop">
+          <svg aria-hidden="true"><use href="assets/icons.svg#workshop"/></svg>
+          <b>The workshop</b><span>agents and robotics</span>
+        </a>
+        <a class="sign sign-helpdesk" href="#helpdesk">
+          <svg aria-hidden="true"><use href="assets/icons.svg#helpdesk"/></svg>
+          <b>The help desk</b><span>apps for worried moments</span>
+        </a>
+        <a class="sign sign-route" href="#work">
+          <svg aria-hidden="true"><use href="assets/icons.svg#route"/></svg>
+          <b>My day job</b><span>parcels and chips</span>
+        </a>
+      </nav>
+      <div class="hero-tools">
+        <p id="clock" hidden></p>
+        <button type="button" class="button motion-toggle" aria-pressed="false" aria-label="Pause animations" hidden>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pause"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>
+        </button>
       </div>
-    <aside aria-label="Motion settings"><label class="motion-preference" hidden><input type="checkbox" id="still-scenes"> Pause animations</label></aside>
     </section>
-    <div class="wrap resume">
-      <div class="thread" aria-hidden="true"><i></i></div>
-      <section id="town" aria-labelledby="town-title">
-        <div class="section-title"><h2 id="town-title">What I build</h2><p class="hint">Four interests, from the degree I started with to what I’m learning now.</p></div>
-        <p class="lead-in">My first degree was in electronics and my second in computer applications. I’ve moved between the physical and the digital ever since: boards and sensors, servers and agents, and the physics underneath. I take on problems that arrive without a map, and I stay until they work and other people can run them.</p>
-        <div class="stop" id="greenhouse"><div class="place"><span class="plate"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#ffd98a" d="M3 0h1v2h-1z"/><path fill="#ffd98a" d="M3 10h1v2h-1z"/><path fill="#ffd98a" d="M5 0h1v2h-1z"/><path fill="#ffd98a" d="M5 10h1v2h-1z"/><path fill="#ffd98a" d="M8 0h1v2h-1z"/><path fill="#ffd98a" d="M8 10h1v2h-1z"/><path fill="#ffd98a" d="M0 3h2v1h-2z"/><path fill="#ffd98a" d="M10 3h2v1h-2z"/><path fill="#ffd98a" d="M0 5h2v1h-2z"/><path fill="#ffd98a" d="M10 5h2v1h-2z"/><path fill="#ffd98a" d="M0 8h2v1h-2z"/><path fill="#ffd98a" d="M10 8h2v1h-2z"/><path fill="#69d38b" d="M2 2h8v8h-8z"/><path fill="#2f8f5b" d="M3 3h6v6h-6z"/><path fill="#1c1a33" d="M4 4h4v4h-4z"/><path fill="#fff3dc" d="M4 4h1v1h-1z"/></svg></span><div><h3>The bench</h3><p>Electronics, sensors and connected devices.</p></div></div>
-          <article class="row item">
-            <div class="lab" data-lab="circuit"><canvas aria-hidden="true"></canvas><div class="lab-controls" role="group" aria-label="Sensors in the circuit drawing" hidden></div><p class="lab-say" role="status">A drawing of the parts I like to work with.</p></div>
-            <div class="words"><h4>Where I started</h4><p>I studied electronics before I wrote software for a living, and I never put the soldering iron down. I work with Arduino and Raspberry Pi boards, sensors, ICs and circuit boards.</p></div>
+
+    <section class="section wrap" id="build" aria-labelledby="build-title">
+      <header class="section-head">
+        <h2 id="build-title">What I build</h2>
+        <p>Electronics, physics, agents and robotics, and two apps for people who need a hand.</p>
+      </header>
+
+      <section class="place" id="bench" aria-labelledby="bench-title">
+        <header class="place-head">
+          <svg class="place-icon" aria-hidden="true"><use href="assets/icons.svg#bench"/></svg>
+          <h3 id="bench-title">The bench</h3>
+          <p>My first degree was in electronics, and I still work with Arduino and Raspberry Pi boards, sensors, ICs and circuit boards, soldering iron included. I spent more than four years writing software at Texas Instruments, including for the online store that sells its chips.</p>
+        </header>
+        <div class="pair">
+          <article class="exhibit" id="circuit">
+            <figure class="frame">
+              <div class="view" data-lab="circuit">
+                <img src="assets/lab-circuit.webp" alt="Drawing of an Arduino, a Raspberry Pi, sensors and an oscilloscope on a circuit board." width="620" height="440" loading="lazy">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <figcaption class="bar">
+                <p class="say" role="status">Press a sensor.</p>
+                <div class="controls" role="group" aria-label="Sensors in the circuit drawing" hidden>
+                  <button type="button" class="button" data-act="ph">pH</button>
+                  <button type="button" class="button" data-act="temperature">Temperature</button>
+                  <button type="button" class="button" data-act="nutrients">Nutrients</button>
+                  <button type="button" class="button" data-act="water">Water level</button>
+                </div>
+              </figcaption>
+            </figure>
+            <h4>From sensor to screen</h4>
+            <div class="about">
+              <p>A sensor takes a reading, a board makes sense of it and a screen shows you something useful.</p>
+            </div>
           </article>
-          <article class="row flip item" id="garden">
-          <div class="scenery grow-bed" data-scene="garden">
-            <img loading="lazy" src="assets/garden.webp" alt="" width="660" height="569">
-            <canvas aria-hidden="true"></canvas>
-          </div>
-          <div class="words">
+          <article class="exhibit" id="garden">
+            <figure class="frame">
+              <div class="view view-garden" data-scene="garden">
+                <img src="assets/garden.webp" alt="Drawing of an indoor hydroponic garden with lettuce, a grow light and a water tank." width="806" height="572" loading="lazy">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <figcaption class="bar">
+                <p class="say">Grow light on.</p>
+                <div class="controls" role="group" aria-label="Grow light in the garden drawing" hidden>
+                  <button type="button" class="button" data-act="light">Lights off</button>
+                </div>
+              </figcaption>
+            </figure>
             <h4>An indoor garden, wired up</h4>
-            <p>pH, temperature, nutrient and water-level sensors feed a Python service and a live Django dashboard.</p>
-            <p>I built <a href="https://github.com/datareaper247/sensor-replay">Sensor replay<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> in Kotlin. It uses sample data to show how late readings fill gaps in the history.</p>
-          </div>
-        </article>
-          <dl class="roots"><div><dt>Foundation</dt><dd>B.Sc. in Electronics, Jain University, Bengaluru.</dd></div><div><dt>Hands-on</dt><dd>Arduino, Raspberry Pi, sensors, ICs, circuit boards and soldering.</dd></div><div><dt>At work</dt><dd>More than four years at Texas Instruments, including work on its global online chip store.</dd></div></dl></div>
-        <div class="stop" id="observatory"><div class="place"><span class="plate"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#ffd98a" d="M2 0h1v1h-1z"/><path fill="#ffd98a" d="M1 1h3v1h-3z"/><path fill="#b79bff" d="M8 1h2v1h-2z"/><path fill="#ffd98a" d="M2 2h1v1h-1z"/><path fill="#b79bff" d="M6 2h3v1h-3z"/><path fill="#6f54c4" d="M9 2h1v1h-1z"/><path fill="#b79bff" d="M5 3h4v1h-4z"/><path fill="#6f54c4" d="M9 3h1v1h-1z"/><path fill="#b79bff" d="M5 4h4v1h-4z"/><path fill="#6f54c4" d="M9 4h1v1h-1z"/><path fill="#ffd98a" d="M11 4h1v1h-1z"/><path fill="#b79bff" d="M5 5h5v1h-5z"/><path fill="#6f54c4" d="M10 5h1v1h-1z"/><path fill="#ffd98a" d="M1 6h1v1h-1z"/><path fill="#b79bff" d="M6 6h5v1h-5z"/><path fill="#6f54c4" d="M11 6h1v1h-1z"/><path fill="#6f54c4" d="M7 7h4v1h-4z"/><path fill="#ffd98a" d="M11 8h1v1h-1z"/><path fill="#7fd4ff" d="M0 9h2v1h-2z"/><path fill="#7fd4ff" d="M3 9h9v1h-9z"/><path fill="#7fd4ff" d="M1 10h3v1h-3z"/><path fill="#3a6fd0" d="M4 10h3v1h-3z"/><path fill="#7fd4ff" d="M7 10h4v1h-4z"/><path fill="#7fd4ff" d="M2 11h8v1h-8z"/></svg></span><div><h3>The observatory</h3><p>Physics, fundamental science and very old questions.</p></div></div>
-          <article class="feature row flip item" id="brahmanda" aria-labelledby="brahmanda-heading">
-            <a class="art sky" href="assets/screens/brahmanda-rings.webp" aria-label="View Brahmāṇḍa gallery"><span class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><img src="assets/rings-sky.webp" alt="" width="930" height="650" loading="lazy"></a>
-            <div class="words">
-              <h4 id="brahmanda-heading">Brahmāṇḍa</h4>
-              <p class="what">A 3D atlas of the universe as Sanskrit texts describe it.</p>
-              <p>My interest in physics and the fundamental sciences led me here. Drawing a verse in 3D means inventing what it leaves out. I marked every claim as stated, worked out or chosen, and added a switch that hides the guesswork.</p>
-              <figure class="quote"><blockquote>Who verily knows and who can here declare it, whence it was born and whence comes this creation?</blockquote><figcaption>Rig Veda 10.129, translated by Ralph T. H. Griffith. The atlas keeps that doubt visible.</figcaption></figure>
-              <p class="stack">Built with TypeScript, Three.js and GLSL.</p>
-              <div class="links"><a href="https://datareaper247.github.io/brahmanda/">Open the atlas</a> <a href="https://github.com/datareaper247/brahmanda">Source</a> <button type="button" class="view" aria-label="View 12 screens for Brahmāṇḍa" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg> 12 screens</button></div>
-              <div class="shortcuts" role="group" aria-label="Jump to a Brahmāṇḍa screen" hidden></div>
-              <div class="shots">
-                <a href="assets/screens/brahmanda-rings.webp" data-caption="Two Purāṇas agree on five oceans and swap the other two. Switching from the Bhāgavata to the Viṣṇu makes milk and curds change places." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Worlds">Compare two accounts</a>
-                <a href="assets/screens/brahmanda-widths.webp" data-caption="Each continent is twice as wide as the one inside it. At those widths the innermost, which includes India, is a dot 1/507 of the way across." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">See the stated widths</a>
-                <a href="assets/screens/brahmanda-meru.webp" data-caption="Mount Meru drawn to the Viṣṇu Purāṇa’s measurements: 84,000 yojanas high, and twice as wide at the summit as at the root." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Look up at Meru</a>
-                <a href="assets/screens/brahmanda-root.webp" data-caption="Opening the ground shows the 16,000 yojanas of mountain that the text puts below it." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Open the ground</a>
-                <a href="assets/screens/brahmanda-wheel.webp" data-caption="The Sun and Moon at the moment the page opens. The inner ring counts tithis, one for every twelve degrees between them." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Sky">Read the Moon’s calendar</a>
-                <a href="assets/screens/brahmanda-moon.webp" data-caption="The same instrument from the inside, with the Moon in its nakṣatra." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Stand inside the wheel</a>
-                <a href="assets/screens/brahmanda-mars.webp" data-caption="Mars runs backwards against the stars from 10 January to 1 April 2027. The sightlines show Earth overtaking it." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Watch Mars turn back</a>
-                <a href="assets/screens/brahmanda-rosette.webp" data-caption="With Earth held still, fifteen years of real positions trace seven loops." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Hold the Earth still</a>
-                <a href="assets/screens/brahmanda-altar.webp" data-caption="A Śulbasūtra finds the area of an altar ground by cutting off a triangle and turning it over. The pieces always add up to 972." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Geometry">Turn a piece over</a>
-                <a href="assets/screens/brahmanda-samkhya.webp" data-caption="The Sāṃkhyakārikā’s twenty-four parts of nature open as a lotus. The twenty-fifth, the witness, stays apart." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Philosophy">Unfold the lotus</a>
-                <a href="assets/screens/brahmanda-bare.webp" data-caption="“Hide the guesswork” removes most of what I had to invent. The order and grouping from the text remain." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Hide the guesswork</a>
-                <a href="assets/screens/brahmanda-om.webp" data-caption="Waking, from the Māṇḍūkya Upaniṣad. The flower closes for dreaming and deep sleep, and is gone in the fourth state." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Follow one syllable</a>
+            <div class="about">
+              <p>pH, temperature, nutrient and water-level sensors feed a Python service and a live Django dashboard.</p>
+              <p>I built <a href="https://github.com/datareaper247/sensor-replay">Sensor replay<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a> in Kotlin. It uses sample data to show how late readings fill gaps in the history.</p>
+            </div>
+            <p class="made">Python, Django, Kotlin</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="place" id="observatory" aria-labelledby="observatory-title">
+        <header class="place-head">
+          <svg class="place-icon" aria-hidden="true"><use href="assets/icons.svg#observatory"/></svg>
+          <h3 id="observatory-title">The observatory</h3>
+          <p>Physics, quantum physics and the fundamental sciences are a lasting interest, and so is the way far older texts measured the universe.</p>
+        </header>
+        <div class="pair">
+          <article class="exhibit" id="brahmanda">
+            <figure class="frame">
+              <div class="view view-stars">
+                <img src="assets/rings-sky.webp" alt="Brahmāṇḍa: ring-shaped continents and oceans around Mount Meru." width="930" height="660" loading="lazy">
+                <a class="gallery-open view-open" href="assets/screens/brahmanda-rings.webp" tabindex="-1" aria-hidden="true" hidden></a>
               </div>
+              <figcaption class="bar">
+                <p class="say">Runs in your browser.</p>
+                <div class="controls" role="group" aria-label="Brahmāṇḍa screens" hidden>
+                  <button type="button" class="button gallery-open" aria-haspopup="dialog" aria-label="See 12 screens of Brahmāṇḍa">See 12 screens</button>
+                </div>
+              </figcaption>
+            </figure>
+            <h4>Brahmāṇḍa</h4>
+            <div class="about">
+              <p>A 3D atlas of the universe as Sanskrit texts describe it. Drawing a verse in 3D means inventing what it leaves out. I marked every claim as stated, worked out or chosen, and added a switch that hides the guesswork. Brahmāṇḍa keeps the doubt below visible.</p>
+              <figure class="quote">
+                <blockquote>Who verily knows and who can here declare it, whence it was born and whence comes this creation?</blockquote>
+                <figcaption>Rig Veda 10.129, translated by Ralph T. H. Griffith.</figcaption>
+              </figure>
+            </div>
+            <p class="made">JavaScript, WebGL</p>
+            <p class="links">
+              <a class="button button-main" href="https://datareaper247.github.io/brahmanda/">Open Brahmāṇḍa<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+              <a href="https://github.com/datareaper247/brahmanda">Source<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+            </p>
+            <div class="shots">
+              <a href="assets/screens/brahmanda-rings.webp" data-caption="Two Purāṇas agree on five oceans and swap the other two. Switching from the Bhāgavata to the Viṣṇu makes milk and curds change places." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Worlds">Compare two accounts</a>
+              <a href="assets/screens/brahmanda-widths.webp" data-caption="Each continent is twice as wide as the one inside it. At those widths the innermost, which includes India, is a dot 1/507 of the way across." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">See the stated widths</a>
+              <a href="assets/screens/brahmanda-meru.webp" data-caption="Mount Meru drawn to the Viṣṇu Purāṇa’s measurements: 84,000 yojanas high, and twice as wide at the summit as at the root." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Look up at Meru</a>
+              <a href="assets/screens/brahmanda-root.webp" data-caption="Opening the ground shows the 16,000 yojanas of mountain that the text puts below it." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Open the ground</a>
+              <a href="assets/screens/brahmanda-wheel.webp" data-caption="The Sun and Moon at the moment the page opens. The inner ring counts tithis, one for every twelve degrees between them." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Sky">Read the Moon’s calendar</a>
+              <a href="assets/screens/brahmanda-moon.webp" data-caption="The same instrument from the inside, with the Moon in its nakṣatra." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Stand inside the wheel</a>
+              <a href="assets/screens/brahmanda-mars.webp" data-caption="Mars runs backwards against the stars from 10 January to 1 April 2027. The sightlines show Earth overtaking it." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Watch Mars turn back</a>
+              <a href="assets/screens/brahmanda-rosette.webp" data-caption="With Earth held still, fifteen years of real positions trace seven loops." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Hold the Earth still</a>
+              <a href="assets/screens/brahmanda-altar.webp" data-caption="A Śulbasūtra finds the area of an altar ground by cutting off a triangle and turning it over. The pieces always add up to 972." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Geometry">Turn a piece over</a>
+              <a href="assets/screens/brahmanda-samkhya.webp" data-caption="The Sāṃkhyakārikā’s twenty-four parts of nature open as a lotus. The twenty-fifth, the witness, stays apart." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Philosophy">Unfold the lotus</a>
+              <a href="assets/screens/brahmanda-bare.webp" data-caption="“Hide the guesswork” removes most of what I had to invent. The order and grouping from the text remain." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Hide the guesswork</a>
+              <a href="assets/screens/brahmanda-om.webp" data-caption="Waking, from the Māṇḍūkya Upaniṣad. The flower closes for dreaming and deep sleep, and is gone in the fourth state." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Follow one syllable</a>
             </div>
           </article>
-          <article class="row item">
-            <div class="lab" data-lab="slit"><canvas aria-hidden="true"></canvas><div class="lab-controls" role="group" aria-label="Double-slit simulation" hidden></div><p class="lab-say" role="status">Two slits, one screen: particles land one at a time and slowly build up stripes.</p></div>
-            <div class="words"><h4>One particle at a time</h4><p>In the double-slit experiment, each particle lands in one spot, seemingly at random. Together they draw stripes that only waves should make. Quantum physics is full of results like this, and it’s why I keep reading.</p><p class="stack">A small simulation of the double-slit experiment, running in your browser.</p></div>
+          <article class="exhibit" id="slits">
+            <figure class="frame">
+              <div class="view" data-lab="slits">
+                <img src="assets/lab-slits.webp" alt="Drawing of the double-slit experiment: a source, two slits and stripes building up on a screen." width="620" height="440" loading="lazy">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <figcaption class="bar">
+                <p class="say" role="status">Both slits open.</p>
+                <div class="controls" role="group" aria-label="Double-slit simulation" hidden>
+                  <button type="button" class="button" data-act="toggle">Close one slit</button>
+                  <button type="button" class="button" data-act="restart">Start again</button>
+                </div>
+              </figcaption>
+            </figure>
+            <h4>One particle at a time</h4>
+            <div class="about">
+              <p>In the double-slit experiment, each particle lands in one spot, seemingly at random. Together they draw stripes that only waves should make.</p>
+            </div>
           </article>
-          <dl class="roots"><div><dt>Interests</dt><dd>Physics, quantum physics and the fundamental sciences.</dd></div><div><dt>What I made</dt><dd>Brahmāṇḍa, with every claim marked as stated, worked out or chosen.</dd></div></dl></div>
-        <div class="stop" id="workshop"><div class="place"><span class="plate"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#b79bff" d="M1 1h10v1h-10z"/><path fill="#b79bff" d="M1 2h1v1h-1z"/><path fill="#1c1a33" d="M2 2h8v1h-8z"/><path fill="#b79bff" d="M10 2h1v1h-1z"/><path fill="#b79bff" d="M1 3h1v1h-1z"/><path fill="#1c1a33" d="M2 3h1v1h-1z"/><path fill="#69d38b" d="M3 3h1v1h-1z"/><path fill="#1c1a33" d="M4 3h6v1h-6z"/><path fill="#b79bff" d="M10 3h1v1h-1z"/><path fill="#b79bff" d="M1 4h1v1h-1z"/><path fill="#1c1a33" d="M2 4h2v1h-2z"/><path fill="#69d38b" d="M4 4h1v1h-1z"/><path fill="#1c1a33" d="M5 4h1v1h-1z"/><path fill="#ffd98a" d="M6 4h2v1h-2z"/><path fill="#1c1a33" d="M8 4h2v1h-2z"/><path fill="#b79bff" d="M10 4h1v1h-1z"/><path fill="#b79bff" d="M1 5h1v1h-1z"/><path fill="#1c1a33" d="M2 5h1v1h-1z"/><path fill="#69d38b" d="M3 5h1v1h-1z"/><path fill="#1c1a33" d="M4 5h6v1h-6z"/><path fill="#b79bff" d="M10 5h1v1h-1z"/><path fill="#b79bff" d="M1 6h1v1h-1z"/><path fill="#1c1a33" d="M2 6h8v1h-8z"/><path fill="#b79bff" d="M10 6h1v1h-1z"/><path fill="#b79bff" d="M1 7h10v1h-10z"/><path fill="#6f54c4" d="M4 8h4v1h-4z"/><path fill="#b79bff" d="M3 9h6v1h-6z"/><path fill="#6f54c4" d="M2 10h8v1h-8z"/></svg></span><div><h3>The workshop</h3><p>Agentic engineering and robotics, with a way to check the work.</p></div></div>
-          <article class="row item">
-            <div class="lab" data-lab="loop"><canvas aria-hidden="true"></canvas><div class="lab-controls" role="group" aria-label="Robot build and check drawing" hidden></div><p class="lab-say" role="status">A drawing of the loop: a robot reads the spec, builds a windmill and checks it against the spec.</p></div>
-            <div class="words"><h4>Spec, build, check</h4><p>With coding agents, I write the specification first, let the agent build from it, then check the result against it. Robotics draws me for a related reason: it’s software that has to act in the real world.</p></div>
+        </div>
+      </section>
+
+      <section class="place" id="workshop" aria-labelledby="workshop-title">
+        <header class="place-head">
+          <svg class="place-icon" aria-hidden="true"><use href="assets/icons.svg#workshop"/></svg>
+          <h3 id="workshop-title">The workshop</h3>
+          <p>I hold the GitHub Certified: Agentic AI Developer certification. At ReBound I built Atlas, a prototype that helps coding agents find service docs and recovery steps, and was then asked to lead the MVP. Robotics interests me too, because there the software has to act in the real world.</p>
+        </header>
+        <div class="pair">
+          <article class="exhibit" id="loop">
+            <figure class="frame">
+              <div class="view" data-lab="loop">
+                <img src="assets/lab-loop.webp" alt="Drawing of a robot that reads a spec, builds a windmill and checks it against the spec." width="620" height="440" loading="lazy">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <figcaption class="bar">
+                <p class="say" role="status">Try a flawed part.</p>
+                <div class="controls" role="group" aria-label="Robot build and check drawing" hidden>
+                  <button type="button" class="button" data-act="good">Send a good part</button>
+                  <button type="button" class="button" data-act="flawed">Send a flawed part</button>
+                </div>
+              </figcaption>
+            </figure>
+            <h4>Spec, build, check</h4>
+            <div class="about">
+              <p>With coding agents, I write the specification first, let the agent build from it, then check the result against it.</p>
+            </div>
           </article>
-          <div class="row flip item"><div class="desk-frame"><div class="scenery desk" data-scene="workbench">
-              <img src="assets/workbench.webp" width="924" height="924" loading="lazy" alt="Pixel illustration of a programming desk overlooking the canal at night.">
-              <canvas aria-hidden="true"></canvas>
-            </div></div><div class="words">
+          <article class="exhibit" id="home-lab">
+            <figure class="frame">
+              <div class="view view-desk" data-scene="workbench">
+                <img src="assets/workbench.webp" alt="Pixel illustration of a programming desk overlooking the canal at night." width="1240" height="880" loading="lazy">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <figcaption class="bar">
+                <p class="say">Late evening, lamp on.</p>
+                <div class="controls" role="group" aria-label="Lamp in the desk drawing" hidden>
+                  <button type="button" class="button" data-act="light">Lamp off</button>
+                </div>
+              </figcaption>
+            </figure>
             <h4>My home lab</h4>
-            <ul class="points one"><li>A <strong>Proxmox server</strong> with LXC, Docker, separate networks, automated backups and monitoring.</li><li>A <strong>multi-agent setup</strong> with a model gateway, tracing and guardrails.</li><li><strong>Frigate</strong> for the home cameras.</li></ul>
-            <h5>Throwaway build machines</h5>
-            <ul class="points one"><li>Each GitHub Actions job gets a <strong>fresh Linux VM</strong> through Lima, with no host folders mounted.</li><li>I check that the runner and the VM <strong>are gone afterwards</strong>.</li></ul>
-          <div class="links"><a class="button" href="https://github.com/datareaper247?tab=repositories">All code on GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
-          </div></div>
-          <dl class="roots"><div><dt>Learning</dt><dd>GitHub Certified: Agentic AI Developer, July 2026.</dd></div><div><dt>Hands-on</dt><dd>A multi-agent setup in my home lab, with a model gateway, tracing and guardrails.</dd></div><div><dt>At work</dt><dd>Built Atlas, a prototype that helps ReBound’s coding agents find service docs and recovery steps. I was then asked to lead the MVP.</dd></div></dl>
-          <div class="projects rows" id="projects">
-          <h4>More from the workshop</h4>
-          <a href="https://github.com/datareaper247/pg-restore-check">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
-            <h5>pg-restore-check</h5>
-            <p>I restore a backup into a temporary PostgreSQL cluster and test whether records such as the last paid order survived.</p>
-            <span>Python, PostgreSQL</span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-          <a href="https://github.com/datareaper247/independent-ci-verification">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></svg>
-            <h5>Independent CI checks</h5>
-            <p>A separate browser test caught a broken mobile menu after a green build. My verifier blocks merges on missing or skipped checks and changed commits.</p>
-            <span>Playwright, Python, GitHub Actions</span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-          <a href="https://github.com/datareaper247/settlement-diff">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
-            <h5>Settlement diff</h5>
-            <p>Compare synthetic payment statements, replay a discrepancy and see which revision fixed it.</p>
-            <span>Java, Spring Boot, PostgreSQL</span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-          <a href="https://github.com/datareaper247/agent-worker-recovery">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
-            <h5>Agent worker recovery</h5>
-            <p>Eight threads race to take over an expired job. Only one wins, and an attempt number prevents the previous worker from overwriting the result.</p>
-            <span>Python, SQLite</span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-          <a href="https://github.com/datareaper247/vendor-link">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
-            <h5>Vendor Link</h5>
-            <p>On 20 synthetic cases, my supplier matcher found 6 of 16 known matches with no false links. The rest needed review.</p>
-            <span>Python, PostgreSQL, pg_trgm</span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-        </div></div>
-        <div class="stop" id="helpdesk"><div class="place"><span class="plate"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#fff3dc" d="M2 1h8v1h-8z"/><path fill="#fff3dc" d="M2 2h1v1h-1z"/><path fill="#3a6fd0" d="M3 2h6v1h-6z"/><path fill="#fff3dc" d="M9 2h1v1h-1z"/><path fill="#fff3dc" d="M2 3h1v1h-1z"/><path fill="#3a6fd0" d="M3 3h1v1h-1z"/><path fill="#fff3dc" d="M4 3h4v1h-4z"/><path fill="#3a6fd0" d="M8 3h1v1h-1z"/><path fill="#fff3dc" d="M9 3h1v1h-1z"/><path fill="#fff3dc" d="M2 4h1v1h-1z"/><path fill="#3a6fd0" d="M3 4h1v1h-1z"/><path fill="#fff3dc" d="M4 4h1v1h-1z"/><path fill="#ff6f6f" d="M5 4h2v1h-2z"/><path fill="#fff3dc" d="M7 4h1v1h-1z"/><path fill="#3a6fd0" d="M8 4h1v1h-1z"/><path fill="#fff3dc" d="M9 4h1v1h-1z"/><path fill="#fff3dc" d="M2 5h1v1h-1z"/><path fill="#3a6fd0" d="M3 5h1v1h-1z"/><path fill="#fff3dc" d="M4 5h1v1h-1z"/><path fill="#ff6f6f" d="M5 5h2v1h-2z"/><path fill="#fff3dc" d="M7 5h1v1h-1z"/><path fill="#3a6fd0" d="M8 5h1v1h-1z"/><path fill="#fff3dc" d="M9 5h1v1h-1z"/><path fill="#fff3dc" d="M2 6h1v1h-1z"/><path fill="#3a6fd0" d="M3 6h1v1h-1z"/><path fill="#fff3dc" d="M4 6h4v1h-4z"/><path fill="#3a6fd0" d="M8 6h1v1h-1z"/><path fill="#fff3dc" d="M9 6h1v1h-1z"/><path fill="#fff3dc" d="M2 7h1v1h-1z"/><path fill="#3a6fd0" d="M3 7h1v1h-1z"/><path fill="#fff3dc" d="M4 7h1v1h-1z"/><path fill="#ff6f6f" d="M5 7h2v1h-2z"/><path fill="#fff3dc" d="M7 7h1v1h-1z"/><path fill="#3a6fd0" d="M8 7h1v1h-1z"/><path fill="#fff3dc" d="M9 7h1v1h-1z"/><path fill="#fff3dc" d="M2 8h1v1h-1z"/><path fill="#3a6fd0" d="M3 8h6v1h-6z"/><path fill="#fff3dc" d="M9 8h1v1h-1z"/><path fill="#fff3dc" d="M2 9h3v1h-3z"/><path fill="#1c1a33" d="M5 9h2v1h-2z"/><path fill="#fff3dc" d="M7 9h3v1h-3z"/><path fill="#fff3dc" d="M2 10h8v1h-8z"/></svg></span><div><h3>The help desk</h3><p>Two apps for moments when a phone feels confusing or a message feels wrong.</p></div></div>
-          <article class="feature row flip item" id="phone-lessons" aria-labelledby="phone-lessons-heading">
-            <a class="art phones" href="assets/screens/phone-keypad.webp" aria-label="View Phone Lessons gallery"><img class="phone" src="assets/screens/phone-keypad.webp" alt="" width="700" height="1349" loading="eager"><img class="phone" src="assets/screens/phone-camera.webp" alt="" width="700" height="1349" loading="eager"></a>
-            <div class="words">
-              <h4 id="phone-lessons-heading">Phone Lessons</h4>
-              <p class="what">An iPhone practice space for older adults.</p>
-              <p>A missed tap reveals a hint. I built the lessons to work offline, so learners can practise calls, photos and scam checks without an account.</p>
-              <p class="stack">Built with React Native, Expo and TypeScript.</p>
-              <div class="links"><button type="button" class="view" aria-label="View 10 screens for Phone Lessons" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg> 10 screens</button></div>
-              <div class="shortcuts" role="group" aria-label="Jump to a Phone Lessons screen" hidden></div>
-              <div class="shots">
-                <a href="assets/screens/phone-keypad.webp" data-caption="The lesson pauses at the keypad. A glowing circle shows where to tap the first digit." data-source="React Native Web, Lesson detail" data-jump="Practice call">Dial a practice number</a>
-                <a href="assets/screens/phone-hint.webp" data-caption="After a missed tap, a hint points to the 5 in the middle row. The lesson continues from the same step." data-source="React Native Web, Lesson detail">A hint after a missed tap</a>
-                <a href="assets/screens/phone-call.webp" data-caption="Once the practice call connects, the learner taps the highlighted button to hang up. No real call goes out." data-source="React Native Web, Lesson detail">End the call</a>
-                <a href="assets/screens/phone-complete.webp" data-caption="The app records the completed call and offers the camera lesson as a next step." data-source="iOS Simulator">Complete the call lesson</a>
-                <a href="assets/screens/phone-camera.webp" data-caption="At 2× zoom, the camera lesson pauses and highlights the shutter button. The garden scene is part of the exercise." data-source="React Native Web, Lesson detail" data-jump="Camera">Frame the garden</a>
-                <a href="assets/screens/phone-preview.webp" data-caption="The preview lets the learner retake the shot or keep the garden card inside the lesson." data-source="React Native Web, Lesson detail">Save or retake the photo</a>
-                <a href="assets/screens/phone-messages.webp" data-caption="Four fictional texts let learners practise spotting a scam without opening their own inbox." data-source="React Native Web, Lesson detail" data-jump="Message Lab">Open the Message Lab</a>
-                <a href="assets/screens/phone-alert.webp" data-caption="The lesson points out the threat of a lockout and a link that doesn’t identify the sender." data-source="React Native Web, Lesson detail">Inspect an account alert</a>
-                <a href="assets/screens/phone-sum.webp" data-caption="The learner taps out 12 + 8. The calculator keeps the expression above the answer so they can check both." data-source="React Native Web, Lesson detail" data-jump="Results">Check the answer</a>
-                <a href="assets/screens/phone-progress.webp" data-caption="Recent Activity shows all four exercises. Completing the scam text lesson also unlocks the safety milestone." data-source="iOS Simulator">See four completed lessons</a>
-              </div>
+            <div class="about">
+              <p>A Proxmox server runs LXC, Docker, separate networks, automated backups and monitoring. The lab also has a multi-agent setup with a model gateway, tracing and guardrails, and Frigate for the home cameras.</p>
+              <p>Builds run on throwaway machines: each GitHub Actions job gets a fresh Linux VM through Lima, with no host folders mounted. I check that the runner and the VM are gone afterwards.</p>
             </div>
           </article>
-          <article class="feature row item" id="scam-advisor" aria-labelledby="scam-advisor-heading">
-            <a class="art phones" href="assets/screens/scam-advisor-request.webp" aria-label="View Scam Advisor gallery"><img class="phone" src="assets/screens/scam-advisor-result.webp" alt="" width="860" height="1864" loading="eager"><img class="phone" src="assets/screens/scam-advisor-help.webp" alt="" width="860" height="1864" loading="eager"></a>
-            <div class="words">
-              <h4 id="scam-advisor-heading">Scam Advisor</h4>
-              <p class="what">Scam checks for links, messages and phone numbers.</p>
-              <p>I built a shared Node.js API for web and mobile. The app explains suspicious wording and guides people who have already sent money.</p>
-              <p class="stack">Built with React, Next.js, React Native and Fastify.</p>
-              <div class="links"><button type="button" class="view" aria-label="View 5 screens for Scam Advisor" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg> 5 screens</button></div>
-              <div class="shortcuts" role="group" aria-label="Jump to a Scam Advisor screen" hidden></div>
-              <div class="shots">
-                <a href="assets/screens/scam-advisor-request.webp" data-caption="I entered a fictional bank text that threatens a lockout and asks the reader to move their savings." data-source="Mobile web, Local check" data-jump="Message">Check a bank message</a>
-                <a href="assets/screens/scam-advisor-result.webp" data-caption="Scam Advisor flags wording associated with scams and explains why a text alone can’t verify the sender." data-source="Mobile web, Local check" data-jump="Warning">Read the warning</a>
-                <a href="assets/screens/scam-advisor-evidence.webp" data-caption="The source panel shows which phrases triggered the warning, including “Your account will be locked” and “Act now”." data-source="Mobile web, Local check">See what triggered it</a>
-                <a href="assets/screens/scam-advisor-help.webp" data-caption="The payment guide opens directly, without running a check or sharing account details." data-source="Mobile web, Payment guide" data-jump="Recovery">Get help after paying</a>
-                <a href="assets/screens/scam-advisor-bank.webp" data-caption="Choosing a bank transfer and the UK brings up steps for contacting the bank and asking about a reversal." data-source="Mobile web, Payment guide">Review transfer options</a>
+        </div>
+      </section>
+
+      <section class="place" id="helpdesk" aria-labelledby="helpdesk-title">
+        <header class="place-head">
+          <svg class="place-icon" aria-hidden="true"><use href="assets/icons.svg#helpdesk"/></svg>
+          <h3 id="helpdesk-title">The help desk</h3>
+          <p>Two apps for moments when a phone feels confusing or a message feels wrong.</p>
+        </header>
+        <div class="pair">
+          <article class="exhibit" id="phone-lessons">
+            <figure class="frame">
+              <div class="view view-phones">
+                <img src="assets/screens/phone-keypad.webp" srcset="assets/screens/thumb/phone-keypad.webp 360w, assets/screens/phone-keypad.webp 700w" sizes="(max-width: 760px) 32vw, 200px" alt="Phone Lessons: a practice keypad with a glowing hint." width="700" height="1349" loading="lazy">
+                <img src="assets/screens/phone-camera.webp" srcset="assets/screens/thumb/phone-camera.webp 360w, assets/screens/phone-camera.webp 700w" sizes="(max-width: 760px) 32vw, 200px" alt="Phone Lessons: a camera lesson framing a garden card." width="700" height="1349" loading="lazy">
+                <a class="gallery-open view-open" href="assets/screens/phone-keypad.webp" tabindex="-1" aria-hidden="true" hidden></a>
               </div>
+              <figcaption class="bar">
+                <p class="say">No real calls go out.</p>
+                <div class="controls" role="group" aria-label="Phone Lessons screens" hidden>
+                  <button type="button" class="button gallery-open" aria-haspopup="dialog" aria-label="See 10 screens of Phone Lessons">See 10 screens</button>
+                </div>
+              </figcaption>
+            </figure>
+            <h4>Phone Lessons</h4>
+            <div class="about">
+              <p>An iPhone practice space for older adults. A missed tap reveals a hint. I built the lessons to work offline, so learners can practise calls, photos and scam checks without an account.</p>
             </div>
-          </article></div>
-      </section>
-      <section id="compass" aria-labelledby="compass-title">
-        <div class="section-title"><h2 id="compass-title">How I work</h2><p class="hint">Six habits, each with a story behind it.</p></div>
-        <ul class="habits">
-          <li><a href="#billing"><span class="stamp c0" aria-hidden="true"></span><h3>Start where it’s unclear</h3><p>Billing reached me as a commercial brief. I agreed the rules with five departments, wrote most of the specifications and took it to production.</p><strong>4+ weeks of monthly Finance work became under 1</strong></a></li>
-          <li><a href="#reconciliation"><span class="stamp c12" aria-hidden="true"></span><h3>Bring data to the debate</h3><p>Lambda or ECS? I brought figures on event volumes, arrival times and processing windows, and let them settle it.</p><strong>The team agreed on Lambda</strong></a></li>
-          <li><a href="#on-call"><span class="stamp c9" aria-hidden="true"></span><h3>Plan for the bad day</h3><p>A feed can fail and retry alone, a repeated event can’t charge twice, and alerts show when charging goes wrong.</p><strong>Real charging errors caught as they happened</strong></a></li>
-          <li><a href="#leadership"><span class="stamp c4" aria-hidden="true"></span><h3>Leave people stronger</h3><p>I teach, pair and write things down, so a service doesn’t depend on me being in the room.</p><strong>6+ engineers mentored across two squads</strong></a></li>
-          <li><a href="#atlas"><span class="stamp c13" aria-hidden="true"></span><h3>Speak up early</h3><p>I suggested AI adoption in team retrospectives. It grew into a prototype, then a demo for the VP.</p><strong>Asked to lead the MVP</strong></a></li>
-          <li><a href="#observatory"><span class="stamp c5" aria-hidden="true"></span><h3>Show what you don’t know</h3><p>My atlas has a switch that hides my own guesswork. My supplier matcher sends what it can’t prove to a person.</p><strong>Stated, worked out or chosen: every claim is marked</strong></a></li>
-        </ul>
-        <figure class="quote"><blockquote>That which is an obstacle on the road helps us on this road.</blockquote><figcaption>Marcus Aurelius, Meditations 5.20, translated by George Long.</figcaption></figure>
-      </section>
-      <section id="road" aria-labelledby="road-title">
-        <div class="section-title"><h2 id="road-title">The road here</h2><p class="hint">From circuits in Bengaluru to parcels in Utrecht.</p></div>
-        <div class="voyage" aria-hidden="true"><img src="assets/launch.webp" alt="" width="400" height="121" loading="lazy"></div>
-        <ol class="journey"><li><time>2012</time><strong>Electronics</strong><span>B.Sc. at Jain University, Bengaluru</span></li><li><time>2015</time><strong>Computers</strong><span>Master of Computer Applications, R. V. College of Engineering, Bengaluru</span></li><li><time>2018</time><strong>Texas Instruments</strong><span>Intern, then application developer, then the global online store</span></li><li><time>2022</time><strong>The Netherlands</strong><span>ReBound in Utrecht, starting with labels and carriers</span></li><li><time>2025</time><strong>First Mile</strong><span>Helped set up a new squad and became its acting tech lead</span></li><li><time>2026</time><strong>Agents</strong><span>GitHub Certified: Agentic AI Developer</span></li></ol>
-      </section>
-      <section id="work" aria-labelledby="work-title">
-        <div class="section-title"><h2 id="work-title">My day job</h2><p class="aside">Open whichever story catches your eye. <a href="https://www.linkedin.com/in/ashwinspurohit/">LinkedIn</a> has the formal version.</p><button hidden id="expand"><span>Expand all</span> <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5" /><path d="m7 9 5-5 5 5" /></svg><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 20 5-5 5 5" /><path d="m7 4 5 5 5-5" /></svg></button></div>
-        <ul class="figures"><li><b>8+ years</b> <span>in logistics and e-commerce</span></li><li><b>50+ carriers</b> <span>in 30+ countries, on one platform</span></li><li><b>4+ weeks to under 1</b> <span>of Finance’s monthly billing work</span></li><li><b>Fortnightly to daily</b> <span>releases for Texas Instruments’ online store</span></li></ul>
-        <div id="experience">
-        <article class="employer rebound" id="rebound" aria-labelledby="rebound-title">
-          <div class="employer-title"><div class="scenery cityscape" data-scene="utrecht">
-              <img loading="lazy" src="assets/utrecht.webp" width="1572" height="524" alt="">
-              <canvas aria-hidden="true"></canvas>
+            <p class="made">React Native, Expo, TypeScript</p>
+            <div class="shots">
+              <a href="assets/screens/phone-keypad.webp" data-caption="The lesson pauses at the keypad. A glowing circle shows where to tap the first digit." data-source="React Native Web, Lesson detail" data-jump="Practice call">Dial a practice number</a>
+              <a href="assets/screens/phone-hint.webp" data-caption="After a missed tap, a hint points to the 5 in the middle row. The lesson continues from the same step." data-source="React Native Web, Lesson detail">A hint after a missed tap</a>
+              <a href="assets/screens/phone-call.webp" data-caption="Once the practice call connects, the learner taps the highlighted button to hang up. No real call goes out." data-source="React Native Web, Lesson detail">End the call</a>
+              <a href="assets/screens/phone-complete.webp" data-caption="The app records the completed call and offers the camera lesson as a next step." data-source="iOS Simulator">Complete the call lesson</a>
+              <a href="assets/screens/phone-camera.webp" data-caption="At 2× zoom, the camera lesson pauses and highlights the shutter button. The garden scene is part of the exercise." data-source="React Native Web, Lesson detail" data-jump="Camera">Frame the garden</a>
+              <a href="assets/screens/phone-preview.webp" data-caption="The preview lets the learner retake the shot or keep the garden card inside the lesson." data-source="React Native Web, Lesson detail">Save or retake the photo</a>
+              <a href="assets/screens/phone-messages.webp" data-caption="Four fictional texts let learners practise spotting a scam without opening their own inbox." data-source="React Native Web, Lesson detail" data-jump="Message Lab">Open the Message Lab</a>
+              <a href="assets/screens/phone-alert.webp" data-caption="The lesson points out the threat of a lockout and a link that doesn’t identify the sender." data-source="React Native Web, Lesson detail">Inspect an account alert</a>
+              <a href="assets/screens/phone-sum.webp" data-caption="The learner taps out 12 + 8. The calculator keeps the expression above the answer so they can check both." data-source="React Native Web, Lesson detail" data-jump="Results">Check the answer</a>
+              <a href="assets/screens/phone-progress.webp" data-caption="Recent Activity shows all four exercises. Completing the scam text lesson also unlocks the safety milestone." data-source="iOS Simulator">See four completed lessons</a>
             </div>
-            <div class="career"><div class="dates"><span>Utrecht, Netherlands</span><span>Sep 2022 to Present</span></div>
-              <h3 id="rebound-title">ReBound <small>Cycleon B.V.</small></h3>
-              <p class="progression">When you send an online order back, something has to choose the carrier, print the label and work out the bill. I build that part, for large retailers, and look after it once it’s live.</p></div></div>
-          <h4 class="era">First Mile squad <span>Senior Software Engineer, 2025 to present</span></h4>
-          <div class="topics">
-              <details id="coordination">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Helping a new squad find its feet</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">I helped set up the squad, and I’m now its <strong>acting tech lead</strong>.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Lead the design work</dt><dd>I lead discovery, architecture and cross-team design reviews.</dd></div><div><dt>Kept writing code</dt><dd>I write production code and see work through release and support.</dd></div><div><dt>Shaped the work</dt><dd>I take business needs through discovery, PRDs, high-level designs, technical specifications and epics with acceptance criteria.</dd></div><div><dt>Set the roadmap</dt><dd>I estimate and prioritise the work with Product, and set technical priorities and the roadmap in consultation with the Product Owner.</dd></div><div><dt>Settled technical disagreements</dt><dd>I weigh requirements, team bandwidth and maintainability, and escalate when needed.</dd></div><div><dt>Brought domain knowledge</dt><dd>I joined as the engineer who already knew the domain.</dd></div></dl></div>
-              </details>
-              <details id="leadership">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Making sure knowledge doesn’t stay with me</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">I teach, write things down and explain, so engineers can <strong>run services independently</strong>.</span><span class="big"><b>6+</b> engineers mentored</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Mentored across levels</dt><dd>I onboarded, trained and mentored a tech lead, senior, mid-level and junior engineers and a product owner, through pairing, design discussions and code reviews.</dd></div><div><dt>Caught retry bugs</dt><dd>In code review I check idempotency, retries, service boundaries, data contracts and fit with the domain model. This caught idempotency and retry bugs.</dd></div><div><dt>Explained the why</dt><dd>In reviews I set out my reasoning and the alternatives.</dd></div><div><dt>Wrote it down</dt><dd>I wrote ADRs, API contracts and recovery runbooks so engineers could run services independently.</dd></div><div><dt>Shared the map</dt><dd>I ran knowledge-transfer sessions on service maps, ownership and data flows.</dd></div><div><dt>Taught the domain</dt><dd>I taught the Product Owner the first mile domain, its services and which teams own them.</dd></div></dl></div>
-              </details>
-              <details id="product">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Choosing who goes first</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">With the Product Owner, I <strong>helped decide which clients and products</strong> to focus on.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Helped segment clients</dt><dd>I helped segment them using their historical data, match them to product offerings and choose who to approach first.</dd></div><div><dt>Helped pick pilots</dt><dd>I helped select who went live first on new products and platform migrations. I also identified early adopters for discovery and feature testing, using domain knowledge and contacts across the company.</dd></div><div><dt>Analysed carrier losses</dt><dd>I analysed losses caused by carrier performance and used the findings to help design new products.</dd></div><div><dt>Sized and ranked work</dt><dd>I helped the Product Owner scope and estimate new projects from both the business and technical side, and ranked backlog items by client value against effort.</dd></div><div><dt>Advised Sales</dt><dd>I advised Sales on technical feasibility for prospective clients and tenders. I joined client calls on important issues as service owner or subject matter expert, including on the Windsor Framework.</dd></div><div><dt>Mapped routing rules</dt><dd>I mapped how carrier routing rules vary by client, route and price, so implementation managers and other teams can maintain them in a UI.</dd></div><div><dt>Used support trends</dt><dd>I used recurring support issues to suggest product improvements.</dd></div></dl></div>
-              </details>
-              <details id="billing">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Billing, from a commercial brief to production</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">I owned <strong>parcel billing for all clients</strong>, end to end.</span><span class="big"><b>4+ weeks to under 1</b> of Finance’s monthly billing work</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Recovered missed revenue</dt><dd>The system caught tens of thousands of pounds of revenue leakage from missed billing, and previously missed revenue was recovered.</dd></div><div><dt>Agreed the rules</dt><dd>Billable events, exception handling and reconciliation rules, with Finance, Product, Sales, BI and Operations. I wrote most of the specifications.</dd></div><div><dt>Replaced manual work</dt><dd>Event-driven billing took over from manual invoicing and reconciliation.</dd></div><div><dt>Weighed build or buy</dt><dd>I ran the build versus buy evaluation for invoicing and decided which steps to keep in-house.</dd></div><div><dt>Planned the rollout</dt><dd>I agreed rollout priorities and helped choose pilot clients.</dd></div></dl></div>
-              </details>
-              <details id="reconciliation">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Built so one failure stays small</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">Each billing feed can <strong>fail and be retried</strong> without affecting the others.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Stopped duplicate charges</dt><dd>Idempotent processing, parcel-level deduplication in DynamoDB and checks against previous invoices.</dd></div><div><dt>Caught a rollback risk</dt><dd>A CloudFormation rollback risk involving Lambda event source mappings and a retained DynamoDB table. I proposed holding events in SQS while billing was paused.</dd></div><div><dt>Designed the platform</dt><dd>One Spring Cloud Function codebase, deployed as several AWS Lambdas, with EventBridge routing the events.</dd></div><div><dt>Isolated the faults</dt><dd>Each Lambda has its own scaling, SQS queue and dead-letter queue.</dd></div><div><dt>Settled Lambda or ECS</dt><dd>I used data on event volumes, arrival times and processing windows, and the team agreed on Lambda.</dd></div></dl><p class="tools"><b>Built with</b> Java, Spring Cloud Function, AWS Lambda, SQS, EventBridge, DynamoDB and CloudFormation.</p></div>
-              </details>
-              <details id="on-call">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Seeing trouble early</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">I <strong>pushed for alerting and dashboards</strong> that had been seen as low priority.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Caught charging errors</dt><dd>Alerts caught real charging errors as they happened and helped trace them to a classification rule. Prometheus metrics confirmed the fix.</dd></div><div><dt>Co-led a standard</dt><dd>We rolled out structured logs, correlation IDs, distributed tracing, Prometheus metrics, Grafana latency and service-level dashboards, and alerting runbooks. Other squads adopted it as their standard.</dd></div><div><dt>Covered company-wide on-call</dt><dd>I took week-long 24/7 shifts for the whole company and was often the first developer called, including for services outside my team.</dd></div><div><dt>Ran incident response</dt><dd>I triaged by customer impact, decided whether to patch, roll back or coordinate recovery, and wrote blameless postmortems.</dd></div><div><dt>Finance visibility</dt><dd>Finance could also see parcels billed per client by week and month.</dd></div></dl><p class="tools"><b>Built with</b> Prometheus and Grafana.</p></div>
-              </details>
-              <details id="routing">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Routing rules that change without a release</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">I <strong>lead the design</strong> of a routing engine Operations can update <strong>without a release</strong>.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Compared the options</dt><dd>For this rules-based carrier routing engine, I evaluated the DMN standard and several rules engines, including GoRules ZEN, Easy Rules and OpenL Tablets.</dd></div><div><dt>Planned a fallback</dt><dd>I planned a phased migration, with the existing engine as fallback.</dd></div><div><dt>Built coverage services</dt><dd>Shared Java and Spring Boot services give several applications carrier coverage and shipping options through GraphQL. They use PostGIS spatial queries and the carrier catalogue.</dd></div><div><dt>Helped protect credentials</dt><dd>We used AWS KMS envelope encryption (AES-256-GCM) so carrier credentials are never passed between services.</dd></div></dl><p class="tools"><b>Built with</b> Java, Spring Boot, GraphQL, PostGIS and AWS KMS.</p></div>
-              </details>
-          </div>
-          <h4 class="era">Shipments, labels and routing squad <span>Joined as Full Stack Engineer, 2022 to 2025</span></h4>
-          <div class="topics">
-              <details id="labels">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">New carriers, same workflow</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">I redesigned label services so new carriers <strong>don’t mean rebuilding</strong> the shared workflow.</span><span class="big"><b>50+ carriers</b> in 30+ countries, millions of returns a year</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Delivered Windsor labels</dt><dd>I led the Windsor Framework label changes for a major retailer through design, integration testing and deployment in two weeks. Shipments weren’t disrupted, and the client praised the turnaround.</dd></div><div><dt>Unified two services</dt><dd>I gave two Java label services a common interface, using Strategy and Adapter patterns, shared configuration and contract tests.</dd></div><div><dt>Opened up integrations</dt><dd>Carriers such as DHL, DPD, UPS, PostNL and PostNord could then be added.</dd></div><div><dt>Built TypeScript backends</dt><dd>TypeScript and Node.js services on AWS Lambda for carriers and label routing, in a monorepo. I also built client portal backends in TypeScript and Node.js.</dd></div><div><dt>Took screens live</dt><dd>Client product and configuration screens, from Figma through working prototypes to production, with reusable components and shared modules for forms, validation and REST and GraphQL data.</dd></div><div><dt>Extended operations screens</dt><dd>Angular and TypeScript screens that Operations uses to manage shipments, generate labels and configure carriers.</dd></div><div><dt>Squad’s wider scope</dt><dd>The squad also covered customs, consolidation and document management.</dd></div></dl><p class="tools"><b>Built with</b> Java, TypeScript, Node.js, AWS Lambda, Angular, Figma, REST and GraphQL.</p></div>
-              </details>
-              <details id="escalation">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">From a client’s question to a fix</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">I took a client issue <strong>from the first call</strong> to a delivered fix.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Investigated the problem</dt><dd>I investigated a label generation SLI issue on exception paths.</dd></div><div><dt>Reviewed the findings</dt><dd>I went through them with the Product Owner, my team and senior tech leads across squads.</dd></div><div><dt>Proposed next steps</dt><dd>Corrective actions, plus follow-up investigations for other teams.</dd></div><div><dt>Coordinated the delivery</dt><dd>I coordinated delivery from there.</dd></div></dl></div>
-              </details>
-              <details id="expert">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Becoming the person people ask</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">Within two years I was the team’s <strong>subject matter expert</strong> and main contact for AWS and logistics.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Led a handover</dt><dd>Billing and routing went to a new squad, including service ownership and incident response.</dd></div><div><dt>Interviewed candidates</dt><dd>For senior engineer and business analyst roles.</dd></div><div><dt>Onboarded two colleagues</dt><dd>I onboarded and mentored a senior engineer and a business analyst.</dd></div><div><dt>Filled specification gaps</dt><dd>I wrote specifications directly from business requests when Product or business analyst cover was thin.</dd></div></dl></div>
-              </details>
-          </div>
-          <h4 class="era">Across both <span>Platform and AI work</span></h4>
-          <div class="topics">
-              <details id="infrastructure">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Leaner cloud, clearer ownership</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">I looked after the <strong>infrastructure too</strong>, and made it <strong>cheaper to run</strong>.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Moved to Fargate</dt><dd>I cut costs by moving Spring Boot services from EC2 to Docker on ECS Fargate.</dd></div><div><dt>Merged tiny services</dt><dd>I consolidated legacy services that were split too finely and made needless network calls.</dd></div><div><dt>Tuned label generation</dt><dd>I checked label generation times against contractual SLAs, then restructured PostgreSQL schemas, tuned queries and added Redis caching on the busiest paths.</dd></div><div><dt>Owned the deployments</dt><dd>Infrastructure and deployments for Java and Node.js services on ECS, EC2 and Lambda.</dd></div><div><dt>Streamed business events</dt><dd>I built Kinesis streams that carry shipment, carrier, billing and routing events to BI and operational feeds, with Athena for analysis.</dd></div><div><dt>Set engineering standards</dt><dd>I added SonarQube to CI and set coding and API documentation standards that other engineers adopted.</dd></div><div><dt>Agreed team boundaries</dt><dd>I presented designs to principal engineers, agreed ownership boundaries and resolved dependencies between squads.</dd></div></dl><p class="tools"><b>Built with</b> AWS, CloudFormation, Bitbucket Pipelines, Docker, Kinesis, Athena, PostgreSQL, Redis and SonarQube.</p></div>
-              </details>
-              <details id="atlas">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Bringing coding agents into the team</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">What began as a retrospective suggestion became an <strong>MVP I was asked to lead</strong>.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Built Atlas</dt><dd>An MCP prototype that lets coding agents look up service docs, design decisions and recovery procedures within each engineer’s SSO permissions.</dd></div><div><dt>Presented to leadership</dt><dd>I showed Atlas to the VP and senior engineers, ahead of an MVP with the squad.</dd></div><div><dt>Trialled coding tools</dt><dd>I reported to engineering leadership on productivity, code quality, test effectiveness and cost.</dd></div><div><dt>Demoed Claude Code</dt><dd>I suggested AI adoption in team retrospectives, and later demoed Claude Code at the company tech forum at the VP’s invitation.</dd></div><div><dt>Wrote specs first</dt><dd>Spec-driven development: I write the specification, have a coding agent build from it, then validate the output against it.</dd></div></dl><p class="tools"><b>Used</b> MCP and Claude Code.</p></div>
-              </details>
-          </div>
-        </article>
-        <article class="employer texas" id="texas" aria-labelledby="texas-title">
-          <div class="employer-title"><div class="scenery cityscape" data-scene="bengaluru">
-              <img loading="lazy" src="assets/bengaluru.webp" width="1572" height="524" alt="">
-              <canvas aria-hidden="true"></canvas>
+          </article>
+          <article class="exhibit" id="scam-advisor">
+            <figure class="frame">
+              <div class="view view-phones">
+                <img src="assets/screens/scam-advisor-result.webp" srcset="assets/screens/thumb/scam-advisor-result.webp 360w, assets/screens/scam-advisor-result.webp 860w" sizes="(max-width: 760px) 32vw, 200px" alt="Scam Advisor: a warning about wording used in scams." width="860" height="1864" loading="lazy">
+                <img src="assets/screens/scam-advisor-help.webp" srcset="assets/screens/thumb/scam-advisor-help.webp 360w, assets/screens/scam-advisor-help.webp 860w" sizes="(max-width: 760px) 32vw, 200px" alt="Scam Advisor: a guide for people who have sent money." width="860" height="1864" loading="lazy">
+                <a class="gallery-open view-open" href="assets/screens/scam-advisor-request.webp" tabindex="-1" aria-hidden="true" hidden></a>
+              </div>
+              <figcaption class="bar">
+                <p class="say">Help opens without a check.</p>
+                <div class="controls" role="group" aria-label="Scam Advisor screens" hidden>
+                  <button type="button" class="button gallery-open" aria-haspopup="dialog" aria-label="See 5 screens of Scam Advisor">See 5 screens</button>
+                </div>
+              </figcaption>
+            </figure>
+            <h4>Scam Advisor</h4>
+            <div class="about">
+              <p>Scam checks for links, messages and phone numbers. I built a shared Node.js API for web and mobile. The app explains suspicious wording and guides people who have already sent money.</p>
             </div>
-            <div class="career"><div class="dates"><span>Bengaluru, India</span><span>Jan 2018 to Aug 2022</span></div>
-              <h3 id="texas-title">Texas Instruments</h3>
-              <p class="progression">I arrived as an intern and left having worked on a chip store with millions of visits a day.</p></div></div>
-          <h4 class="era">The online store <span>SAP Commerce (Hybris) Developer, 2020 to 2022</span></h4>
-          <div class="topics">
-              <details id="releases">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">From fortnightly to daily releases</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">I rebuilt the pipelines, and the global commerce team went <strong>from fortnightly to daily</strong> releases.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Automated the tests</dt><dd>I automated end-to-end integration and system tests, in CI/CD pipelines running on Jenkins and GitHub Actions.</dd></div><div><dt>Owned production</dt><dd>Monitoring and incident response for a global semiconductor store with millions of visits a day.</dd></div><div><dt>Watched for trouble</dt><dd>I set New Relic alert thresholds, tracked SLAs and used Splunk to trace slow pages and failed integrations.</dd></div><div><dt>Sped up the site</dt><dd>I improved throughput and load times by tuning Solr queries, database connection pools, Ehcache, Redis and CDN caching.</dd></div><div><dt>Measured every change</dt><dd>I compared each one against production baselines.</dd></div></dl><p class="tools"><b>Built with</b> Jenkins, GitHub Actions, New Relic, Splunk, Solr, Ehcache, Redis and CDN caching.</p></div>
-              </details>
-              <details id="storefront">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Holding off the scalpers</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">During the chip shortage, I <strong>helped stop a coordinated bot attack</strong> on the store.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Tuned bot defence</dt><dd>I implemented and tuned Akamai Bot Manager to stop scalpers bulk-buying chips, and to protect export controls.</dd></div><div><dt>Set the barriers</dt><dd>I configured rate limits, CAPTCHA challenges and IP reputation scoring.</dd></div><div><dt>Adapted the detection</dt><dd>As the attackers changed tactics, I worked with Akamai engineers to change the rules.</dd></div><div><dt>Kept checkout open</dt><dd>Genuine customers could still buy while we did it.</dd></div></dl><p class="tools"><b>Used</b> Akamai Bot Manager.</p></div>
-              </details>
-              <details id="commerce">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Building the store itself</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">I worked across the <strong>backend, storefront and integrations</strong> behind how customers bought.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Extended the backend</dt><dd>Java extensions on SAP Commerce for order management, pricing rules, inventory APIs, product search, stock availability, carts, checkout and content management.</dd></div><div><dt>Built the storefront</dt><dd>Reusable Angular and Stencil.js components, plus the Java logic behind the B2B and B2C buying journeys.</dd></div><div><dt>Connected other systems</dt><dd>Inbound and outbound integrations, data feeds and reporting pipelines with Dell Boomi, SAP Data Hub and Google Cloud, linking the store to internal systems and external partners.</dd></div><div><dt>Server-side code</dt><dd>I also used server-side TypeScript and Node.js.</dd></div></dl><p class="tools"><b>Built with</b> Java, SAP Commerce, Angular, Stencil.js, TypeScript, Node.js, Dell Boomi, SAP Data Hub and Google Cloud.</p></div>
-              </details>
-          </div>
-          <h4 class="era">Inside the company <span>Intern, then Application Developer, 2018 to 2020</span></h4>
-          <div class="topics">
-              <details id="application">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">The tools colleagues used every day</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">I built and looked after <strong>internal tools</strong> that teams across the business relied on.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Built sales tools</dt><dd>I built and owned the B2B customer onboarding and quotation tools, which Sales used every day.</dd></div><div><dt>Automated quote approvals</dt><dd>Price calculations and quotation approval workflows that had been manual.</dd></div><div><dt>Owned business tools</dt><dd>The NDA generator, product pricing and product distribution tools, used by Legal, Sales and Procurement.</dd></div><div><dt>Led a migration</dt><dd>I led the move of the legacy applications from Windows Server 2008 to 2016 with a global team, keeping systems live. I planned it region by region around dependencies and business operations.</dd></div><div><dt>Maintained legacy systems</dt><dd>I maintained .NET 2.0 services, forms and websites, fixed defects and extended the C# and ASP.NET applications.</dd></div><div><dt>Ran BW on-call</dt><dd>I owned and improved SAP BW on-call support: debugging job failures, escalating data issues and rerunning process chains.</dd></div><div><dt>Served five teams</dt><dd>The internal tools served Sales, Legal, Procurement, Supply Chain and Operations.</dd></div></dl><p class="tools"><b>Built with</b> Java, Spring Boot, Angular, Spring MVC, JSP, jQuery, Oracle, C#, ASP.NET and SAP BW.</p></div>
-              </details>
-              <details id="intern">
-                <summary><span class="stamp" aria-hidden="true"></span><h5 class="topic-title">Where I started</h5><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span class="proof">As an intern, I <strong>mapped who owned what</strong> before writing any production code.</span></summary>
-                <div class="story"><dl class="facts"><div><dt>Rebuilt a portal</dt><dd>I rebuilt the internal software download portal from scratch, using requirements gathered from several teams.</dd></div><div><dt>Added licence tracking</dt><dd>Licence management for administrators, usage tracking and reports used to forecast licence needs.</dd></div><div><dt>Helped later</dt><dd>Knowing who owned what helped with cross-team work in later roles.</dd></div><div><dt>Trained new joiners</dt><dd>Later, as an Application Developer, I trained new joiners and guided junior engineers through onboarding, application walkthroughs, incident reviews and hands-on full-stack sessions.</dd></div><div><dt>Prototyped two bots</dt><dd>Later, in two internal hackathons, I built working prototypes: a customer support chatbot with Rasa and NLP pipelines, and an IT support bot using RPA for common requests.</dd></div></dl><p class="tools"><b>Built with</b> ASP.NET, C#, SQL Server, PowerShell, Rasa and RPA.</p></div>
-              </details>
-          </div>
-        </article>
-        </div>
-      <div class="try" id="try-it" hidden>
-          <div class="try-copy"><h3>Go on, try to break it</h3><p>A toy version of how I like to build: a queue that waits, a retry that’s safe and a check that nobody pays twice.</p>
-            <div class="try-buttons"><button type="button" data-do="send">Send a parcel</button><button type="button" data-do="twice">Send the same one twice</button><button type="button" data-do="break">Break billing</button></div></div>
-          <div class="belt" aria-hidden="true"><ol><li>Drop-off</li><li>Label</li><li>Carrier</li><li class="till">Billing</li></ol><div class="lane"></div></div>
-          <p class="try-say" role="status">Everything is running. Your move.</p>
-          <dl class="tally"><div><dt>Billed</dt><dd data-n="billed">0</dd></div><div><dt>Waiting safely</dt><dd data-n="waiting">0</dd></div><div><dt>Repeats ignored</dt><dd data-n="ignored">0</dd></div></dl>
+            <p class="made">React, Next.js, React Native, Fastify</p>
+            <div class="shots">
+              <a href="assets/screens/scam-advisor-request.webp" data-caption="I entered a fictional bank text that threatens a lockout and asks the reader to move their savings." data-source="Mobile web, Local check" data-jump="Message">Check a bank message</a>
+              <a href="assets/screens/scam-advisor-result.webp" data-caption="Scam Advisor flags wording associated with scams and explains why a text alone can’t verify the sender." data-source="Mobile web, Local check" data-jump="Warning">Read the warning</a>
+              <a href="assets/screens/scam-advisor-evidence.webp" data-caption="The source panel shows which phrases triggered the warning, including “Your account will be locked” and “Act now”." data-source="Mobile web, Local check">See what triggered it</a>
+              <a href="assets/screens/scam-advisor-help.webp" data-caption="The payment guide opens directly, without running a check or sharing account details." data-source="Mobile web, Payment guide" data-jump="Recovery">Get help after paying</a>
+              <a href="assets/screens/scam-advisor-bank.webp" data-caption="Choosing a bank transfer and the UK brings up steps for contacting the bank and asking about a reversal." data-source="Mobile web, Payment guide">Review transfer options</a>
+            </div>
+          </article>
         </div>
       </section>
-      <section id="skills" aria-labelledby="skills-title">
-        <div class="section-title"><h2 id="skills-title">The toolbox</h2><button hidden id="tools" aria-expanded="false" aria-controls="skills-list"><span>All tools</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
-        <dl id="skills-list">
-            <div><dt>Languages</dt><dd>Java 8 to 21, TypeScript, JavaScript, Python<span class="additional">, SQL, C#, Kotlin (personal projects)</span></dd><dd class="example"><a href="#labels" aria-label="See languages at work">See it at work</a></dd></div>
-            <div><dt>Electronics and IoT</dt><dd>Arduino, Raspberry Pi, sensors, ICs, circuit boards, soldering</dd><dd class="example"><a href="#greenhouse" aria-label="See the bench: electronics and IoT">See the bench</a></dd></div>
-            <div><dt>Backend and APIs</dt><dd>Spring Boot, Node.js, GraphQL, REST<span class="additional">, Spring MVC, Spring Cloud Function, Spring Security, Spring Data JPA, Hibernate, Maven, Fastify, Django, SOAP, OpenAPI</span></dd><dd class="example"><a href="#routing" aria-label="See backend and apis at work">See it at work</a></dd></div>
-            <div><dt>Architecture</dt><dd>Event-driven and serverless systems, microservices, domain-driven design<span class="additional">, distributed systems, Kafka-style event streaming with Kinesis, API gateways, load balancing, asynchronous processing, idempotency, retries and DLQs, fault isolation, circuit breakers, caching, design patterns, performance engineering, NFRs, ADRs</span></dd><dd class="example"><a href="#reconciliation" aria-label="See architecture at work">See it at work</a></dd></div>
-            <div><dt>Cloud</dt><dd>AWS Lambda, ECS Fargate, SQS, EventBridge<span class="additional">, EC2, SNS, Kinesis, Firehose, Glue, Athena, RDS, S3, KMS, CloudFormation, CDK, GCP, Azure, Docker, Linux, Kubernetes (home lab)</span></dd><dd class="example"><a href="#infrastructure" aria-label="See cloud at work">See it at work</a></dd></div>
-            <div><dt>Data and search</dt><dd>PostgreSQL, PostGIS, DynamoDB, Redis<span class="additional">, MongoDB, Ehcache, Oracle, MySQL, SQL Server, Solr, Elasticsearch, Flyway, Liquibase, schema design, query tuning</span></dd><dd class="example"><a href="#infrastructure" aria-label="See data and search at work">See it at work</a></dd></div>
-            <div><dt>Testing and delivery</dt><dd>JUnit 5, Testcontainers, Playwright, GitHub Actions<span class="additional">, unit, integration, contract and end-to-end testing, Mockito, WireMock, SonarQube, Jenkins, Bitbucket Pipelines, CI/CD, infrastructure as code, release management, Git</span></dd><dd class="example"><a href="#releases" aria-label="See testing and delivery at work">See it at work</a></dd></div>
-            <div><dt>Reliability and security</dt><dd>Prometheus, Grafana, OpenTelemetry<span class="additional">, SLIs, SLAs, incident management, root cause analysis, blameless postmortems, CloudWatch, X-Ray, Splunk, New Relic, xMatters, application security, OAuth 2.0, JWT, Keycloak, SSO, TLS, Akamai WAF and Bot Manager</span></dd><dd class="example"><a href="#on-call" aria-label="See reliability and security at work">See it at work</a></dd></div>
-            <div><dt>Web and mobile</dt><dd>Angular, React, React Native<span class="additional">, RxJS, Angular Material, Next.js, Stencil.js</span></dd><dd class="example"><a href="#labels" aria-label="See web and mobile at work">See it at work</a></dd></div>
-            <div><dt>AI and automation</dt><dd>Model Context Protocol, Claude Code, LangGraph<span class="additional">, Codex CLI, spec-driven development, Langfuse, n8n, Rasa, RPA</span></dd><dd class="example"><a href="#atlas" aria-label="See ai and automation at work">See it at work</a></dd></div>
-            <div><dt>SAP and integration</dt><dd>SAP Commerce (Hybris), Dell Boomi<span class="additional">, Hybris 6.4, HAC, Backoffice, Impex, Cronjobs, SAP Data Hub, SAP ERP and CRM integrations, SAP ECC/BW, SharePoint 2016, Vendavo</span></dd><dd class="example"><a href="#commerce" aria-label="See sap and integration at work">See it at work</a></dd></div>
-            <div><dt>Logistics</dt><dd>Reverse logistics, first mile, carrier routing<span class="additional">, carrier integration, label generation, customs, consolidation, carrier performance, parcel billing and reconciliation</span></dd><dd class="example"><a href="#routing" aria-label="See logistics at work">See it at work</a></dd></div>
-            <div><dt>Working with people</dt><dd>Mentoring, design reviews, product discovery<span class="additional">, technical discovery, business analysis, client segmentation, backlog prioritisation, pilot, rollout and migration planning, architecture reviews, trade-off analysis, build versus buy, technical roadmaps, delivery planning, estimation, cost optimisation, hiring interviews, stakeholder management, onboarding, engineering standards, service ownership, code review, refactoring, legacy migration, SDLC, Agile/Scrum, Jira, Confluence</span></dd><dd class="example"><a href="#coordination" aria-label="See working with people at work">See it at work</a></dd></div>
-        </dl>
-      </section>
-    </div>
-  </main>
-  <footer id="contact">
-    <div class="scenery nightfall" data-scene="nightfall">
-      <img loading="lazy" width="1800" height="600" src="assets/nightfall.webp" alt="">
-      <canvas aria-hidden="true"></canvas>
-    </div>
-    <div class="wrap">
-      <h2>Come and say hello</h2>
-      <p class="print-only">linkedin.com/in/ashwinspurohit, github.com/datareaper247</p>
-      <p>Working on devices, agents, logistics or something harder to name? Send me a note on LinkedIn.</p>
-      <div class="actions">
-        <a class="button primary" href="https://www.linkedin.com/in/ashwinspurohit/">Connect on LinkedIn</a>
+
+    </section>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <header class="section-head">
+        <h2 id="work-title">My day job</h2>
+        <p>At ReBound and Texas Instruments, mostly in Java, Spring Boot, TypeScript, Node.js and AWS. <a href="work/#skills">The full toolbox</a></p>
+      </header>
+      <ul class="results">
+        <li><b>8+ years</b> <span>in logistics and e-commerce</span></li>
+        <li><b>50+ carriers</b> <span>in 30+ countries, on one platform</span></li>
+        <li><b>4+ weeks to under 1 week</b> <span>of Finance’s monthly billing work</span></li>
+        <li><b>Fortnightly to daily</b> <span>releases for Texas Instruments’ online store</span></li>
+      </ul>
+      <div class="pair">
+        <article class="exhibit employer">
+          <figure class="frame">
+            <div class="view view-rebound" data-scene="rebound">
+              <img src="assets/utrecht.webp" alt="" width="740" height="524" loading="lazy">
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <figcaption class="bar"><p class="say">Utrecht, since September 2022.</p></figcaption>
+          </figure>
+          <h3>ReBound</h3>
+          <div class="about">
+            <p>When you send an online order back, something has to choose the carrier, print the label and work out the bill. I build that part, for large retailers, and look after it once it’s live.</p>
+          </div>
+          <ul class="story-links">
+            <li><a href="work/#billing">Billing, from a commercial brief to production</a><span>I led event-driven billing for all clients, and it replaced manual invoicing and reconciliation.</span></li>
+            <li><a href="work/#routing">Routing rules that change without a release</a><span>I lead the design of a rules-based engine that lets Operations change routing rules.</span></li>
+            <li><a href="work/#atlas">Bringing coding agents into the team</a><span>A suggestion in a team retrospective led to a prototype, and I was then asked to lead the MVP.</span></li>
+          </ul>
+          <p class="links"><a class="button" href="work/#rebound">Read the ReBound stories</a></p>
+        </article>
+        <article class="exhibit employer">
+          <figure class="frame">
+            <div class="view view-bengaluru" data-scene="bengaluru">
+              <img src="assets/bengaluru.webp" alt="" width="740" height="524" loading="lazy">
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <figcaption class="bar"><p class="say">Bengaluru, Jan 2018–Aug 2022.</p></figcaption>
+          </figure>
+          <h3>Texas Instruments</h3>
+          <div class="about">
+            <p>I arrived as an intern and left having worked on TI’s online chip store, with millions of visits a day.</p>
+          </div>
+          <ul class="story-links">
+            <li><a href="work/#releases">From fortnightly to daily releases</a><span>I rebuilt the pipelines for the global commerce team.</span></li>
+            <li><a href="work/#storefront">Holding off the scalpers</a><span>During the chip shortage, I helped stop a coordinated bot attack on the store.</span></li>
+            <li><a href="work/#commerce">Building the store itself</a><span>I worked across the backend, storefront and integrations behind the way customers bought.</span></li>
+          </ul>
+          <p class="links"><a class="button" href="work/#texas">Read the Texas Instruments stories</a></p>
+        </article>
       </div>
+    </section>
+
+    <section class="section wrap" id="code" aria-labelledby="code-title">
+      <header class="section-head">
+        <h2 id="code-title">Code you can read</h2>
+        <p>Five repositories, each about one problem. <a href="https://github.com/datareaper247?tab=repositories">All code on GitHub<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></p>
+      </header>
+      <ul class="ledger">
+        <li>
+          <h3><a href="https://github.com/datareaper247/settlement-diff">Settlement diff<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></h3>
+          <p class="made">Java, Spring Boot, PostgreSQL</p>
+          <p>Compares synthetic payment statements, replays a discrepancy and shows which revision fixed it.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/datareaper247/pg-restore-check">pg-restore-check<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></h3>
+          <p class="made">Python, PostgreSQL</p>
+          <p>I restore a backup into a temporary PostgreSQL cluster and test whether records such as the last paid order survived.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/datareaper247/agent-worker-recovery">Agent worker recovery<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></h3>
+          <p class="made">Python, SQLite</p>
+          <p>Eight threads race to take over an expired job. Only one wins, and an attempt number prevents the previous worker from overwriting the result.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/datareaper247/vendor-link">Vendor Link<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></h3>
+          <p class="made">Python, PostgreSQL, pg_trgm</p>
+          <p>On 20 synthetic cases, my supplier matcher found 6 of 16 known matches with no false links. The rest needed review.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/datareaper247/independent-ci-verification">Independent CI checks<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></h3>
+          <p class="made">Playwright, Python, GitHub Actions</p>
+          <p>A separate browser test caught a broken mobile menu after a green build. My verifier blocks merges on missing or skipped checks and changed commits.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="compass" aria-labelledby="compass-title">
+      <header class="section-head">
+        <h2 id="compass-title">How I work</h2>
+        <p>I take on problems that arrive without a map, and I stay until they work and other people can run them. Six habits, each with a story behind it.</p>
+      </header>
+      <ul class="habits">
+        <li class="habit-unclear"><i aria-hidden="true"></i>
+          <h3>Start where it’s unclear</h3>
+          <p>Billing reached me as a commercial brief. I agreed the rules with five departments, wrote most of the specifications and took it to production.</p>
+          <a href="work/#billing">Billing, from a commercial brief to production</a></li>
+        <li class="habit-data"><i aria-hidden="true"></i>
+          <h3>Bring data to the debate</h3>
+          <p>Lambda or ECS? I brought figures on event volumes, arrival times and processing windows and let them settle it, and the team agreed on Lambda.</p>
+          <a href="work/#reconciliation">Built so one failure stays small</a></li>
+        <li class="habit-bad-day"><i aria-hidden="true"></i>
+          <h3>Plan for the bad day</h3>
+          <p>I build so that a feed can fail and retry alone, a repeated event can’t charge twice and alerts show when charging goes wrong. Those alerts have caught real charging errors as they happened.</p>
+          <a href="work/#on-call">Seeing trouble early</a></li>
+        <li class="habit-people"><i aria-hidden="true"></i>
+          <h3>Leave people stronger</h3>
+          <p>Across two squads I have mentored engineers by teaching, pairing and writing things down, so a service doesn’t depend on me being in the room.</p>
+          <a href="work/#leadership">Making sure knowledge doesn’t stay with me</a></li>
+        <li class="habit-speak"><i aria-hidden="true"></i>
+          <h3>Speak up early</h3>
+          <p>I suggested AI adoption in team retrospectives. It grew into a prototype, which I presented to the VP and senior engineers, and I was asked to lead the MVP.</p>
+          <a href="work/#atlas">Bringing coding agents into the team</a></li>
+        <li class="habit-unknown"><i aria-hidden="true"></i>
+          <h3>Show what you don’t know</h3>
+          <p>In Brahmāṇḍa, one switch hides my own guesswork. Vendor Link, my supplier matcher, sends what it can’t prove to a person.</p>
+          <a href="#observatory">Brahmāṇḍa, in the observatory<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#up"/></svg></a></li>
+      </ul>
+      <figure class="quote">
+        <blockquote>That which is an obstacle on the road helps us on this road.</blockquote>
+        <figcaption>Marcus Aurelius, Meditations 5.20, translated by George Long.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="road" aria-labelledby="road-title">
+      <header class="section-head">
+        <h2 id="road-title">The road here</h2>
+        <p>From circuits in Bengaluru to parcels in Utrecht, back and forth between the physical and the digital.</p>
+      </header>
+      <div class="voyage" aria-hidden="true"><img src="assets/launch.webp" alt="" width="400" height="121" loading="lazy"></div>
+      <ol class="journey">
+        <li><time>2012</time><strong>Electronics</strong><span>B.Sc. at Jain University, Bengaluru</span></li>
+        <li><time>2015</time><strong>Computers</strong><span>Master of Computer Applications, R. V. College of Engineering, Bengaluru</span></li>
+        <li><time>2018</time><strong>Texas Instruments</strong><span>Intern, then application developer, then the global online store</span></li>
+        <li><time>2022</time><strong>The Netherlands</strong><span>ReBound in Utrecht, starting with labels and carriers</span></li>
+        <li><time>2025</time><strong>First Mile</strong><span>Helped set up a new squad and became its acting tech lead</span></li>
+        <li><time>2026</time><strong>Agentic AI</strong><span>GitHub Certified: Agentic AI Developer, July 2026</span></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="nightfall" id="contact">
+    <div class="nightfall-art" data-scene="night" aria-hidden="true">
+      <img src="assets/nightfall.webp" alt="" width="1800" height="600" loading="lazy">
+      <canvas></canvas>
     </div>
-    <div class="credits">
-      <div class="wrap end"><span>© Ashwin Purohit</span><a href="#about">Back to top <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></a></div>
+    <div class="wrap nightfall-words">
+      <h2>Come and say hello</h2>
+      <p>Working on devices, agents, logistics or something harder to name? Send me a note on LinkedIn.</p>
+      <p class="print-only">linkedin.com/in/ashwinspurohit, github.com/datareaper247</p>
+      <p><a class="button button-main" href="https://www.linkedin.com/in/ashwinspurohit/">Connect on LinkedIn<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></p>
+    </div>
+    <div class="wrap credits">
+      <span>© Ashwin Purohit, Almere, Netherlands</span>
+      <button type="button" class="button motion-toggle" aria-pressed="false" aria-label="Pause animations" hidden>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pause"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>
+      </button>
+      <a href="#about">Back to top<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#up"/></svg></a>
     </div>
   </footer>
   <dialog id="gallery" aria-labelledby="gallery-name">
@@ -390,14 +514,14 @@
       <div class="gallery-bar">
         <h2 id="gallery-name"></h2>
         <span id="count"></span>
-        <button type="button" class="overview" aria-label="All screens" aria-controls="screen-list" aria-expanded="false" title="All screens"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></svg><span>All screens</span></button>
-        <button type="button" class="zoom" aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /><line x1="11" x2="11" y1="8" y2="14" /><line x1="8" x2="14" y1="11" y2="11" /></svg><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /><line x1="8" x2="14" y1="11" y2="11" /></svg></button>
-        <button type="button" class="close" autofocus aria-label="Close gallery"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+        <button type="button" class="button overview" aria-label="All screens" aria-controls="screen-list" aria-expanded="false" title="All screens"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#screens"/></svg><span>All screens</span></button>
+        <button type="button" class="button zoom" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom-in"/></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom-out"/></svg></button>
+        <button type="button" class="button close" aria-label="Close gallery" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
       </div>
-      <div id="screen-list" aria-label="All screens" role="region" hidden></div>
+      <div id="screen-list" role="region" aria-label="All screens" hidden></div>
       <div class="stage" role="region" aria-label="Screen preview">
-        <span role="status" id="image-status"></span>
-        <img alt="" id="current" hidden>
+        <span id="image-status" role="status"></span>
+        <img id="current" alt="" hidden>
       </div>
       <div class="controls">
         <div class="caption" aria-live="polite" aria-atomic="true">
@@ -407,8 +531,8 @@
           <p id="slide-source"></p>
         </div>
         <div class="chapters" role="group" aria-label="Jump to a chapter" hidden></div>
-        <button type="button" class="previous" aria-label="Previous screen"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button>
-        <button type="button" class="next" aria-label="Next screen"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+        <button type="button" class="button previous" aria-label="Previous screen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#previous"/></svg></button>
+        <button type="button" class="button next" aria-label="Next screen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button>
       </div>
     </div>
   </dialog>

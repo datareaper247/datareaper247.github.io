@@ -1,0 +1,272 @@
+/* Parts shared by both pages: masthead, buttons, the exhibit and the night footer. */
+
+/* ---------- Masthead ---------- */
+.masthead { position: sticky; top: 0; z-index: 20; background: var(--sky); }
+.masthead-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s3); min-height: var(--masthead); }
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  margin-right: auto;
+  font: 700 var(--size-h4)/1 var(--sign);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo span { padding-top: 3px; }
+
+#sections { display: flex; align-items: center; gap: var(--s3); }
+#sections a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-top: 3px;
+  font: 700 var(--size-body)/1 var(--sign);
+  text-decoration-color: transparent;
+  text-underline-offset: 8px;
+  white-space: nowrap;
+}
+#sections a:hover, #sections a[aria-current] { text-decoration-color: currentColor; text-decoration-thickness: 3px; }
+
+#menu { display: none; width: 44px; padding: 0; }
+#menu .icon:last-child, #menu[aria-expanded="true"] .icon:first-child { display: none; }
+#menu[aria-expanded="true"] .icon:last-child { display: block; }
+
+/* Tighter before the links ever cost the name its place. */
+@media (max-width: 1240px) {
+  .masthead-row { column-gap: var(--s2); }
+  #sections { gap: var(--s2); }
+}
+@media (min-width: 1000px) and (max-width: 1099px) {
+  .masthead-row { column-gap: 12px; }
+  .logo { gap: var(--s1); font-size: var(--size-body); }
+  #sections { gap: 14px; }
+  #sections a, .masthead .say-hello { font-size: 16px; }
+}
+/* Below 1000px the links fold under the menu button. The first row keeps its
+   place whether the list is open or not. */
+@media (max-width: 999px) {
+  .masthead-row { align-content: flex-start; column-gap: var(--s1); padding-block: 14px; }
+  #sections { order: 2; flex-wrap: wrap; width: 100%; gap: 0 var(--s3); }
+}
+@media (max-width: 999px) and (scripting: enabled) {
+  #menu { display: inline-flex; }
+  #sections { display: none; }
+  #sections.visible {
+    display: grid;
+    gap: 0;
+    max-height: calc(100dvh - var(--masthead));
+    margin-top: 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 480px) {
+  /* mark, name, menu and "Say hello" on one line */
+  .logo { gap: var(--s1); font-size: var(--size-body); }
+  .logo img { width: 34px; height: auto; }
+  .masthead .say-hello { padding-inline: 10px; font-size: var(--size-small); }
+}
+@media (max-width: 389px) {
+  .masthead-row { column-gap: 6px; }
+  .logo { gap: 6px; font-size: var(--size-small); }
+  .masthead .say-hello { font-size: var(--size-small); }
+  .logo img { width: 26px; }
+  .masthead-row { width: calc(100% - 24px); }
+  .masthead .say-hello { padding-inline: 8px; }
+  .masthead .say-hello .icon { display: none; }
+}
+/* Without JavaScript a phone shows every link, so the bar should scroll away. */
+@media (max-width: 999px) and (scripting: none) {
+  .masthead { position: static; }
+}
+
+/* ---------- Buttons: one shape, one height, two colours ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 3px var(--s2) 0;
+  border: 2px solid var(--white);
+  border-radius: 0;
+  background: var(--blue);
+  color: var(--white);
+  font: 700 var(--size-body)/1.1 var(--sign);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--ease), color var(--ease);
+}
+.button[aria-pressed="true"] { background: var(--white); color: var(--blue); }
+.button:hover { text-decoration: none; }
+.button-main { border-color: var(--lamp); background: var(--lamp); color: var(--ink); }
+/* Hover only where there is a pointer to hover with: a tap must not look pressed. */
+@media (hover: hover) {
+  .button:hover { background: var(--white); color: var(--blue); }
+  .button-main:hover { border-color: var(--white); background: var(--white); color: var(--ink); }
+}
+.button .icon { width: 14px; height: 14px; margin: -3px 0 0; }
+
+/* The pause button: in the footer, and on the home page also in the hero. */
+.motion-toggle { flex-shrink: 0; width: 44px; padding: 0; }
+.motion-toggle .icon { width: 20px; height: 20px; margin: 0; }
+.motion-toggle .icon:last-child, .motion-toggle[aria-pressed="true"] .icon:first-child { display: none; }
+.motion-toggle[aria-pressed="true"] .icon:last-child { display: block; }
+#menu .icon { width: 20px; height: 20px; margin-top: -3px; }
+
+/* ---------- The exhibit: the one way anything is shown ---------- */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }
+
+/* The rows of a pair share one grid, so bars, titles and links line up across it. */
+.exhibit { display: grid; grid-template-rows: subgrid; grid-row: span 6; align-content: start; }
+.exhibit > .frame { grid-row: 1; }
+.exhibit > h4 { grid-row: 2; margin-top: var(--s2); }
+.exhibit > .about { grid-row: 3; margin-top: var(--s1); }
+.exhibit > .made { grid-row: 4; margin-top: var(--s1); }
+.exhibit > .links { grid-row: 5; margin-top: var(--s2); }
+.exhibit > .shots { grid-row: 6; }
+
+/* The screens as plain links, for when the viewer cannot run */
+.shots { display: flex; flex-wrap: wrap; column-gap: var(--s3); font-size: var(--size-small); }
+.shots a { display: inline-flex; align-items: center; min-height: 40px; }
+
+.about p + p, .about .quote { margin-top: var(--s1); }
+
+.made { color: var(--muted); font-size: var(--size-small); line-height: 1.5; }
+
+.links { display: flex; flex-wrap: wrap; align-items: center; align-self: start; gap: var(--s2) var(--s3); }
+.links a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  border: 2px solid var(--white);
+  background: var(--ink);
+}
+
+.view { position: relative; aspect-ratio: 31 / 22; overflow: hidden; background: var(--ink); }
+.view img, .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.bar {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-height: 72px;
+  padding: var(--s1) var(--s2);
+  border-top: 2px solid var(--white);
+  background: var(--blue);
+}
+.say, .readout { flex: 1 1 0; min-width: 0; }
+.say { font-size: var(--size-small); line-height: 1.45; }
+.totals { margin-top: 2px; color: var(--white); }
+.bar .controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s1); }
+.bar .controls .button { padding-inline: 10px; font-size: var(--size-small); }
+
+@container (max-width: 559px) {
+  .bar { flex-direction: column; justify-content: flex-start; align-items: stretch; gap: var(--s1); min-height: 56px; padding-block: var(--s2); }
+  .say, .readout { flex: none; }
+  .bar .controls { justify-content: flex-start; }
+}
+
+/* Where four sensors cannot share a line, they make two even rows. */
+@container (max-width: 439px) {
+  [data-lab="circuit"] + .bar .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The picture itself opens the screens; the button in the bar is the keyboard way in. */
+.view-open { position: absolute; inset: 0; z-index: 1; cursor: zoom-in; }
+
+/* Two whole phone screens, in identical bezels, on a plain ground. */
+.view-phones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #2b2252;
+}
+.view-phones img {
+  position: absolute;
+  inset: 6% auto;
+  width: auto;
+  height: 88%;
+  border: 2px solid var(--deep);
+  outline: 2px solid var(--deep);
+}
+.view-phones img:first-of-type { right: calc(50% + var(--s2)); }
+.view-phones img:nth-of-type(2) { left: calc(50% + var(--s2)); }
+
+
+/* ---------- Quotations ---------- */
+.quote { color: var(--muted); font-size: var(--size-small); }
+.quote blockquote { font-style: italic; }
+.quote blockquote::before { content: "“"; }
+.quote blockquote::after { content: "”"; }
+.quote figcaption { margin-top: 4px; }
+
+/* Scripts are about to run: hold the room their controls and lists will take,
+   so that nothing moves when they arrive. */
+@media (scripting: enabled) {
+  .bar .controls[hidden] { display: flex !important; visibility: hidden; }
+  .shots { display: none; }
+}
+/* No scripts: no line may ask for a button that is not there. */
+@media (scripting: none) {
+  /* a bar that only reports on buttons has nothing to say without them */
+  .bar:has(.say[role="status"]) { display: none; }
+  .js-only { display: none; }
+}
+
+/* ---------- Night footer: the city rises out of the ground ---------- */
+.nightfall { position: relative; background: #070722; }
+.nightfall-art { position: relative; width: 100%; aspect-ratio: 7 / 2; min-height: 400px; overflow: hidden; }
+.nightfall-art img, .nightfall-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 100%; }
+.nightfall-art::after { content: ""; position: absolute; inset: 0 0 auto; height: 40%; background: linear-gradient(var(--deep), transparent); }
+
+/* Centred by hand: .wrap's auto margins do not apply to a positioned box. */
+.nightfall-words {
+  position: absolute;
+  top: var(--s6);
+  right: 0;
+  left: 0;
+  pointer-events: none;
+}
+.nightfall-words > * { max-width: 520px; pointer-events: auto; }
+.nightfall-words p { margin-top: var(--s2); }
+
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s1);
+  padding-block: var(--s2);
+  font-size: var(--size-small);
+}
+.credits a { display: inline-flex; align-items: center; min-height: 44px; }
+.credits span { margin-right: auto; }
+.credits .motion-toggle { margin-right: var(--s2); }
+
+@media (max-width: 760px) {
+  .pair { grid-template-columns: minmax(0, 1fr); gap: var(--s4) 0; }
+  .exhibit { display: flex; flex-direction: column; }
+  .nightfall-art { aspect-ratio: 2; min-height: 0; }
+  .nightfall-art img, .nightfall-art canvas { object-position: 72% 100%; }
+  .nightfall-words { position: static; width: min(var(--measure), 100% - 2 * var(--gutter)); margin: 0 auto; padding-top: var(--s6); }
+}
+
+/* ---------- Forced colours: keep the mark, and every chosen or pressed state ---------- */
+@media (forced-colors: active) {
+  .logo img { forced-color-adjust: none; padding: 4px; background: #1d4fa8; }
+  .button[aria-pressed="true"], .chapters button[aria-current], #screen-list button[aria-current] {
+    outline: 3px solid Highlight;
+    outline-offset: -6px;
+  }
+}
+
+/* Four sensors in one bar: trim their sides so the line beside them stays readable. */
+.bar .controls :is([data-act="ph"], [data-act="temperature"], [data-act="nutrients"], [data-act="water"]) { padding-inline: 6px; }
