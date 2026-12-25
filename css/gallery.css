@@ -17,7 +17,7 @@ body:has(#gallery[open]) { overflow: hidden; }
 .viewer { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: min(91dvh, 980px); }
 
 .gallery-bar, #gallery .controls { display: flex; align-items: center; gap: var(--s2); padding: var(--s1) var(--s3); }
-.gallery-bar h2 { min-width: 0; padding-top: 3px; font-size: var(--size-h4); }
+.gallery-bar h2 { min-width: 0; padding-top: 3px; font-size: 26px; }
 #count { margin-left: auto; color: var(--muted); font-size: var(--size-small); white-space: nowrap; }
 .viewer .button { flex-shrink: 0; font-size: var(--size-small); }
 .gallery-bar .zoom, .gallery-bar .close, #gallery .controls > .button { width: 44px; padding: 0; }

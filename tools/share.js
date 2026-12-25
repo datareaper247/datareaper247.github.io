@@ -18,14 +18,14 @@ art.quantize(256, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE).s
 
 const CARD = `<!doctype html>
 <style>
-  @font-face { font-family: Sign; src: url(/assets/fonts/town/NationalPark-Bold.woff2); }
-  @font-face { font-family: Read; src: url(/assets/fonts/town/WorkSans-Regular.woff2); }
+  @font-face { font-family: Sign; src: url(/assets/fonts/town/BigShoulders-Bold.woff2); }
+  @font-face { font-family: Read; src: url(/assets/fonts/town/InstrumentSans-Regular.woff2); }
   body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #100c31; color: #f6f3ea; }
   img { position: absolute; bottom: 0; left: -30px; width: 1260px; image-rendering: pixelated; }
   div::before { content: ""; position: absolute; inset: 0; z-index: -1;
     background: radial-gradient(62% 70% at 8% 10%, #100c31 0 55%, transparent 100%); }
   div { position: absolute; inset: 0; z-index: 1; padding: 64px 72px; }
-  h1 { margin: 0; font: 88px/1 Sign; }
+  h1 { margin: 0; font: 132px/.92 Sign; }
   p { margin: 20px 0 0; font: 32px/1.4 Read; }
   p + p { margin-top: 4px; color: #c9c1ee; font-size: 26px; }
 </style>

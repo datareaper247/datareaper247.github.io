@@ -26,7 +26,7 @@ export function townClock() {
   const hero = clock.closest('.hero');
   const tell = () => {
     const now = new Date();
-    clock.textContent = `It’s ${almereTime(now)} in Almere`;
+    clock.querySelector('time').textContent = almereTime(now);
     clock.hidden = false;
     hero?.classList.toggle('night', isNight(now));
   };

@@ -100,6 +100,8 @@ function schedule() {
 }
 
 function showToggles() {
+  // Animations written in CSS run only under this class, so the button stops them too.
+  document.documentElement.classList.toggle('moving', !still);
   for (const toggle of toggles) {
     toggle.hidden = false;
     toggle.setAttribute('aria-pressed', String(still));

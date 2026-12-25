@@ -37,7 +37,7 @@ const STARS = [
   [1412, 176],
 ];
 // Above where the sun set, so that the light on the water has a source.
-const MOON = {x: 1066, y: 262, r: 40, block: 4};
+const MOON = {x: 1066, y: 296, r: 40, block: 4};
 
 // A crescent in the painting's own pixel size.
 function paintMoon(pen) {

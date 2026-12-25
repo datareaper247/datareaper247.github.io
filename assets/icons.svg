@@ -1,6 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <!-- One sprite for every icon on the site, used through <use href="assets/icons.svg#name">. -->
 
+  <!-- The map pin in the hero painting: 11 by 15 pixels. -->
+  <symbol id="pin" viewBox="0 0 11 15" shape-rendering="crispEdges">
+    <path fill="#17122b" d="M3 0h5v1h2v2h1v5h-1v2h-1v1h-1v2h-1v2h-3v-2h-1v-2h-1v-1h-1v-2h-1v-5h1v-2h2z"/>
+    <path fill="#ff6f6f" d="M3 1h5v1h1v1h1v5h-1v2h-1v1h-1v2h-1v1h-1v-1h-1v-2h-1v-1h-1v-2h-1v-5h1v-1h1z"/>
+    <path fill="#fff3dc" d="M4 3h3v1h1v3h-1v1h-3v-1h-1v-3h1z"/>
+    <path fill="#b8404f" d="M8 8h1v2h-1zM7 10h1v1h-1zM6 11h1v2h-1z"/>
+  </symbol>
+
+  <!-- "To", between two figures: as heavy as the sign face's own strokes. -->
+  <symbol id="to" viewBox="0 0 30 24">
+    <path fill="currentColor" d="M0 8.5h16V1.5L30 12 16 22.5v-7H0z"/>
+  </symbol>
+
+  <!-- "Less than", drawn open: the face's own closes up at this weight. -->
+  <symbol id="less" viewBox="0 0 20 24">
+    <path fill="currentColor" d="M20 0v7L9 12l11 5v7L0 15.5v-7z"/>
+  </symbol>
+
   <!-- Places in town: 12px pixel art that keeps its own colours. -->
   <symbol id="bench" viewBox="0 0 12 12" shape-rendering="crispEdges">
     <path fill="#ffd98a" d="M3 0h1v2h-1zM3 10h1v2h-1zM5 0h1v2h-1zM5 10h1v2h-1zM8 0h1v2h-1zM8 10h1v2h-1zM0 3h2v1h-2zM10 3h2v1h-2zM0 5h2v1h-2zM10 5h2v1h-2zM0 8h2v1h-2zM10 8h2v1h-2z"/>

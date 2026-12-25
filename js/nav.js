@@ -94,9 +94,8 @@ function moor(index, link) {
   if (launch) launch.style.transition = isStill() ? 'none' : '';
   const top = link.getBoundingClientRect().top - index.getBoundingClientRect().top + index.scrollTop;
   index.style.setProperty('--dock', `${Math.round(top + link.offsetHeight / 2)}px`);
-  if (top < index.scrollTop) index.scrollTop = top;
-  else if (top + link.offsetHeight > index.scrollTop + index.clientHeight)
-    index.scrollTop = top + link.offsetHeight - index.clientHeight;
+  // Stay at the first item for as long as the current one is in view from there.
+  index.scrollTop = Math.max(0, top + link.offsetHeight + 8 - index.clientHeight);
 }
 
 // The phone's line says the squad and the story: "First Mile squad: Billing".
@@ -124,6 +123,7 @@ function storySpy() {
     const current = read();
     if (current === shown && !moved) return;
     shown = current;
+    if (!current) for (const index of document.querySelectorAll('.index')) index.scrollTop = 0;
     for (const link of links) {
       const on = current !== null && targetOf(link) === current;
       mark(link, on);

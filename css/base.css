@@ -20,13 +20,17 @@ main { display: block; background: linear-gradient(var(--sky), var(--night) 1600
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 
-h1, h2, h3, h4 { font-family: var(--sign); font-weight: 700; line-height: 1.1; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--sign); font-weight: 700; line-height: var(--tight); text-wrap: balance; }
 h2 { font-size: var(--size-display); }
-h3 { font-size: var(--size-h3); }
-h4 { font-size: var(--size-h4); line-height: 1.25; }
-p, li, dd { text-wrap: pretty; }
+h3 { font-size: var(--size-title); }
+h4 { font-size: var(--size-item); line-height: 1; }
+p, li, dd, blockquote { text-wrap: pretty; }
+strong, b { font-weight: 700; }
 
-/* One text link style */
+/* One key phrase to a paragraph: lamp yellow and bold, no box. */
+mark { background: none; color: var(--lamp); font-weight: 700; }
+
+/* One text link style: the underline turns to lamplight under the pointer. */
 a {
   color: inherit;
   text-decoration-color: var(--muted);
@@ -34,7 +38,7 @@ a {
   text-underline-offset: 5px;
   transition: text-decoration-color var(--ease);
 }
-a:hover { text-decoration-color: currentColor; text-decoration-thickness: 3px; }
+a:hover { text-decoration-color: var(--lamp); }
 
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 
@@ -64,6 +68,8 @@ a .icon { display: inline-block; width: .85em; height: .85em; margin-left: .25em
 .skip-link:focus { top: var(--s2); }
 
 .print-only { display: none; }
+.nowrap { white-space: nowrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }

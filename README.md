@@ -90,5 +90,5 @@ current section, the exhibit buttons and the parcel toy.
 
 ## Credits
 
-Icons from Lucide and Simple Icons, and the National Park and Work Sans fonts.
+Icons from Lucide and Simple Icons, and the Big Shoulders and Instrument Sans fonts (SIL Open Font License), the latter with ṇ, ḍ, ṃ and ṣ composed for the Sanskrit words.
 Their licences are in `assets/`.

@@ -314,8 +314,8 @@ export function backdrop(paint) {
 // Labels are real type at a fixed CSS size, drawn after the pixels are
 // enlarged, so they are equally legible at every width. There is one plate,
 // the town's street sign: enamel blue, or brick red for trouble.
-const LABEL_PX = 13;
-const LABEL_FONT = '"National Park", sans-serif';
+const LABEL_PX = 16;
+const LABEL_FONT = '"Big Shoulders", sans-serif';
 // Narrower views than this have no room for labels marked `wide`.
 const WIDE_VIEW = 480;
 
@@ -384,7 +384,7 @@ export function mountDrawing(view, {paint, labels = () => [], step}) {
 
   const drawing = animate(view, {step, draw});
   if ('ResizeObserver' in window) new ResizeObserver(draw).observe(view);
-  document.fonts?.load(`700 ${LABEL_PX}px "National Park"`).then(draw, () => {});
+  document.fonts?.load(`700 ${LABEL_PX}px "Big Shoulders"`).then(draw, () => {});
   draw();
   return drawing;
 }

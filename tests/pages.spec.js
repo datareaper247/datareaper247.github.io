@@ -378,3 +378,14 @@ test('a broken address gets an answer and the server carries on', async ({reques
   expect((await request.get('/%')).status()).toBe(400);
   expect((await request.get('/')).status()).toBe(200);
 });
+
+test('the pin names Almere and its local time, and pauses with the rest', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2026-12-25T14:47:00+01:00'));
+  await page.goto('/');
+  await expect(page.locator('.pin')).toHaveText(/^\s*Almere, Netherlands\s*, local time 14:47\s*$/);
+  const pin = page.locator('.pin svg');
+  const animated = () => pin.evaluate(element => element.getAnimations().length);
+  await expect.poll(animated).toBeGreaterThan(0);
+  await page.locator('button.motion-toggle').first().click();
+  await expect.poll(animated).toBe(0);
+});

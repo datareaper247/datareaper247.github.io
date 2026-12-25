@@ -7,23 +7,26 @@
   --rule: #c9c6d6;
   --size-body: 11pt;
   --size-small: 9pt;
+  --size-lead: 11pt;
+  --size-display: 18pt;
+  --size-title: 15pt;
+  --size-item: 12pt;
+  --size-figure: 18pt;
+  --size-statement: 15pt;
+  --size-control: 11pt;
   --leading: 1.45;
 }
 
 body, main, .nightfall { background: #fff; color: #17122b; }
-h1 { font-size: 26pt; }
-h2 { font-size: 18pt; }
-h3 { font-size: 14pt; }
-h4 { font-size: 12pt; }
 
-.masthead, .skip-link, .hero-art, .signs, .hero-tools, .motion-toggle, .index, .index-line, .view, .bar .controls,
+.masthead, .skip-link, .hero-art, .signs, .pin-layer, .hero-tools, .motion-toggle, .index, .index-line, .view, .bar .controls,
 .nightfall-art, .credits a, .voyage, .shots, #gallery, .toy, .place-icon, .say-hello, .links:not(:has([href^="https"])),
-.pair .exhibit:not(.employer) .bar, .nightfall-words p:last-child { display: none !important; }
+.pair .exhibit .bar, .nightfall-words p:last-child { display: none !important; }
 .print-only { display: block; }
 
 .hero { display: block; height: auto; }
 .hero::before, .hero::after { display: none; }
-.hero h1 { font-size: 26pt; }
+.hero h1 { font-size: 34pt; }
 .hero h1 small { font-size: 14pt; }
 .wrap { width: 100%; }
 .section, .employer, .toolbox, #build, .place { margin: 0; padding: 18pt 0 0; }
@@ -42,31 +45,33 @@ a .icon { display: none !important; }
 .employer-head { display: flex; flex-direction: column-reverse; gap: 4pt; break-inside: avoid; }
 .employer-head .frame { display: block; container-type: normal; }
 .employer-head .say { flex: none; }
+.chapter-head { display: block; }
+.chapter-head .frame { display: none; }
+.chapter + .chapter { margin-top: 14pt; }
 .roles { display: none; }
-.highlights a { border: 0; padding: 0; }
+.strengths a { border: 0; padding: 0; }
 .with-index { display: block; margin-top: 8pt; }
 .story { margin-top: 14pt; }
 .stories { gap: 14pt 24px; }
-.story > h4, .story-aside, .hook, .lead, .squad-head { break-after: avoid; }
-.facts li, .toolbox dl > div, .habits li, .ledger li { break-inside: avoid; }
+.story > h4, .margin, .lead, .squad-head { break-after: avoid; }
+.facts li, .toolbox dl > div, .habits li, .ledger > li { break-inside: avoid; }
 .story { display: block; }
-.story-aside > * { margin-top: 4pt; }
+.margin { margin-top: 4pt; }
 .toolbox dl > div { padding-block: 4pt; }
-.results { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12pt; }
-.results { grid-template-columns: repeat(4, minmax(0, 1fr)); justify-content: stretch; }
-.results b { align-self: start; white-space: normal; font-size: 13pt; }
-.hook { font-size: 11pt; font-weight: 700; }
-.result b { font-size: 13pt; }
+.strengths { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8pt 18pt; margin-block: 8pt; }
+.strengths li { display: block; break-inside: avoid; }
+.strengths .figure { height: auto; margin: 0; }
+.tags li { padding: 0 4pt; border: 1px solid #c9c6d6; }
+.role { border: 0; padding: 0; margin: 0 0 4pt; }
+h1 { font-size: 30pt; }
 .links { display: block; }
 .links a:not(.button), .links .button { display: inline; margin-right: 12pt; }
 .links a[href^="https"]::after { margin-left: .3em; }
-.highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.exhibit.employer { display: flex; flex-direction: column; }
-.exhibit.employer > h3 { order: -1; }
 .habits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .habits li { margin-bottom: 12pt; }
 .habits i { display: none; }
 .journey { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border: 0; gap: 10pt; }
+.journey strong { font-size: 12pt; }
 .journey li { padding: 0; }
 .journey li::before { display: none; }
 .nightfall-words { position: static; width: 100%; padding-top: 18pt; }

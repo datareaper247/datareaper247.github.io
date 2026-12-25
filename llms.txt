@@ -9,7 +9,7 @@
 - Also holds a Master of Computer Applications (R. V. College of Engineering).
 
 ## Personal projects
-- Brahmāṇḍa: a 3D atlas of ancient Indian thought. https://datareaper247.github.io/brahmanda/
+- Brahmāṇḍa, a universe you can walk through, drawn from Sanskrit texts. https://datareaper247.github.io/brahmanda/
 - Phone Lessons: an offline iPhone practice app for older adults.
 - Scam Advisor: checks suspicious links, messages and phone numbers.
 - An indoor hydroponic garden: pH, temperature, nutrient and water-level sensors, a Python service and a Django dashboard.
