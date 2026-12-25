@@ -1,54 +1,12 @@
-// Both pages' navigation: the phone menu, and one section spy that marks where
+// Both pages share one section spy that marks where
 // the reader is in the header, in the work page's indexes and in its phone line.
 import {isStill, onMotionChange} from './motion.js';
 import {currentAt} from './spy.js';
 
-const menu = document.querySelector('#menu');
-const nav = document.querySelector('#sections');
-
-// The part of the viewport, from the top, that a heading has to reach.
 const LINE = 0.3;
 
-function showMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  nav.classList.toggle('visible', open);
-}
-
-// Choosing a section closes the menu and moves focus to it.
-function followInPageLink(event) {
-  const link = event.target.closest('a');
-  if (!link?.hash || link.pathname !== location.pathname || !nav.classList.contains('visible')) return;
-  const target = document.querySelector(link.hash);
-  if (!target) return;
-  showMenu(false);
-  target.tabIndex = -1;
-  target.focus({preventScroll: true});
-  target.addEventListener('blur', () => target.removeAttribute('tabindex'), {once: true});
-}
-
-function setUpMenu() {
-  menu.addEventListener('click', () => showMenu(!nav.classList.contains('visible')));
-  nav.addEventListener('click', followInPageLink);
-  // A window widened past the menu's breakpoint leaves the menu closed, so that
-  // it does not reappear open when the window narrows again.
-  addEventListener('resize', () => getComputedStyle(menu).display === 'none' && showMenu(false));
-  document.addEventListener('click', event => {
-    if (!menu.contains(event.target)) showMenu(false);
-  });
-  document.addEventListener('focusin', event => {
-    if (!event.target.closest('header')) showMenu(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !nav.classList.contains('visible')) return;
-    showMenu(false);
-    menu.focus();
-  });
-}
-
-// The element a header link stands for on this page. A link to another page can
-// still name a section here with data-section.
+// Highlight only links to sections on this page.
 function headerTarget(link) {
-  if (link.dataset.section) return document.getElementById(link.dataset.section);
   if (!link.hash || link.pathname !== location.pathname) return null;
   return document.getElementById(link.hash.slice(1));
 }
@@ -66,7 +24,8 @@ function reader(targets) {
   return () => {
     const foot = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
     const tops = sorted.map(target => target.getBoundingClientRect().top);
-    return sorted[currentAt(tops, innerHeight * LINE, foot)] ?? null;
+    const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    return sorted[currentAt(tops, Math.max(inset + 1, innerHeight * LINE), foot)] ?? null;
   };
 }
 
@@ -75,15 +34,9 @@ function headerSpy() {
   const targets = new Map(links.map(link => [link, headerTarget(link)]).filter(([, target]) => target));
   if (!targets.size) return () => {};
   const read = reader([...targets.values()]);
-  // The link that names the page itself gives way to a section within it, so
-  // that only one link is ever underlined.
-  const page = links.find(link => link.getAttribute('aria-current') === 'page');
   return () => {
     const current = read();
     for (const [link, target] of targets) mark(link, target === current);
-    if (!page) return;
-    if (current) page.removeAttribute('aria-current');
-    else page.setAttribute('aria-current', 'page');
   };
 }
 
@@ -100,7 +53,7 @@ function moor(index, link) {
 
 // The phone's line says the squad and the story: "First Mile squad: Billing".
 function lineText(target) {
-  const story = target.closest('.story')?.querySelector('h4');
+  const story = target.closest('.story, .toy')?.querySelector('h4');
   const squad = target.closest('.squad')?.querySelector('h3');
   if (story && squad) return `${squad.textContent}: ${story.textContent}`;
   return (squad ?? target.querySelector('h2') ?? target).textContent.trim();
@@ -135,7 +88,6 @@ function storySpy() {
 }
 
 export function navigation() {
-  if (menu && nav) setUpMenu();
   const header = headerSpy();
   const stories = storySpy();
   const update = () => {

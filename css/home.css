@@ -5,7 +5,11 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: max(640px, calc(100svh - var(--masthead)), 46vw);
+}
+@media screen and (min-width: 1001px) {
+  /* The tallest sign stands on the 27% line of the 2:1 painting. */
+  .hero { min-height: max(640px, calc(100svh - var(--masthead)), 46vw); padding-bottom: calc(13.5vw + 156px); }
+  .hero-links + .hero-intro { margin-top: 0; }
 }
 .hero-art { position: absolute; z-index: -2; bottom: 0; left: 0; width: 100%; aspect-ratio: 2; }
 /* Where the painting is shorter than the hero, its sky fades in without an edge. */
@@ -38,7 +42,11 @@
   text-wrap: balance;
 }
 .hero-intro { max-width: 31em; margin-top: var(--s2); }
-.hero-intro + .hero-intro { margin-top: var(--s1); }
+.hero-links { display: flex; flex-wrap: wrap; column-gap: var(--s3); font-weight: 700; }
+.hero-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: var(--lamp); }
+@media (max-width: 389px) {
+  .hero-links { font-size: 15px; column-gap: 14px; }
+}
 
 /* The pause button, in the quiet corner of the water. */
 .hero-tools { position: absolute; right: var(--s2); bottom: var(--s2); }
@@ -133,6 +141,10 @@
 .sign-helpdesk    { --x: 73.5%; --ground: 26%; --post: 16px; }
 .sign-route       { --x: 90%;   --ground: 27%; --post: 64px; }
 
+@media (min-width: 1321px) and (max-width: 1440px) {
+  .sign-helpdesk { --x: 72%; }
+}
+
 /* Narrower, the painting is shorter: the two short posts shrink so their signs
    still pass under the van, and the icons give their room to the words. */
 @media (min-width: 1001px) and (max-width: 1320px) {
@@ -200,9 +212,18 @@
   .sign, .sign:nth-child(n+4) { grid-column: 1; justify-content: start; }
 }
 
+@media (max-width: 389px) and (max-height: 700px) {
+  .hero { --sky-room: 24px; }
+  .hero-words { padding-top: var(--s2); }
+  .hero h1 { font-size: 54px; }
+  .hero h1 small { font-size: 25px; margin-top: 12px; }
+  .hero-intro { margin-top: 12px; }
+}
+
 /* ---------- Sections and places ---------- */
 .section { padding-top: var(--s7); }
 #road { padding-bottom: var(--s5); }
+#work { scroll-margin-top: calc(-1 * var(--s2)); }
 
 .section-head { margin-bottom: var(--s5); }
 .section-head p { max-width: 34em; margin-top: var(--s3); font-size: var(--size-lead); line-height: 1.4; text-wrap: balance; }
@@ -245,16 +266,15 @@
 }
 
 /* ---------- Day job: one chapter per employer ---------- */
-.chapter + .chapter { margin-top: var(--s7); }
-.chapter-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--gap); }
-.chapter-words { display: flex; flex-direction: column; justify-content: center; }
-.chapter-words h3 { margin: -.1em 0 var(--s2); }
-.role { max-width: 40em; margin-bottom: var(--s3); color: var(--muted); font-size: var(--size-small); }
+.employers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--gap); margin-top: var(--s6); }
+.chapter { display: flex; flex-direction: column; }
+.chapter-head { display: grid; gap: var(--s4); margin-bottom: var(--s3); }
+.chapter-words h3 { margin-bottom: var(--s2); }
+.role { margin-bottom: var(--s2); color: var(--muted); font-size: var(--size-small); }
 .chapter-words .lead { max-width: 24em; font-size: var(--size-lead); line-height: 1.4; }
-.chapter .strengths { margin-top: var(--s5); }
-.chapter > .links { margin-top: var(--s5); }
-@media (max-width: 900px) {
-  .chapter-head { grid-template-columns: minmax(0, 1fr); }
+.chapter > .links { margin-top: auto; }
+@media (max-width: 760px) {
+  .employers { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- How I work ---------- */

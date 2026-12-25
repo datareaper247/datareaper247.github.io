@@ -278,5 +278,5 @@ export function conveyor(toy) {
     },
   });
   report();
-  say('Everything is running. Send a parcel.');
+  say('Billing is running. Try breaking it.');
 }
