@@ -1,0 +1,154 @@
+import {expect, test} from '@playwright/test';
+
+// Use the real tab order so a visible link with tabindex="-1" also fails this check.
+async function tabTo(page, target, limit = 12) {
+  await expect(target).toBeVisible();
+  for (let i = 0; i < limit; i++) {
+    await page.keyboard.press('Tab');
+    if (await target.evaluate(element => element === document.activeElement)) return;
+  }
+  await expect(target).toBeFocused();
+}
+
+// A fragment can be in the viewport but covered by the sticky header or phone index.
+async function expectClearLanding(target) {
+  await expect(target).toBeInViewport();
+  await expect
+    .poll(() =>
+      target.evaluate(element => {
+        const {left, top, width} = element.getBoundingClientRect();
+        return element.contains(document.elementFromPoint(left + width / 2, top + 2));
+      }),
+    )
+    .toBe(true);
+}
+
+test('the town signs stay below the introduction on short laptop screens', async ({page}) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [
+    [1024, 768],
+    [1280, 720],
+    [1366, 768],
+    [1440, 800],
+    [1536, 864],
+    [1920, 900],
+  ]) {
+    await page.setViewportSize({width, height});
+    const gap = await page.locator('.hero').evaluate(hero => {
+      const bottoms = [...hero.querySelectorAll('.hero-words > *')].map(
+        item => item.getBoundingClientRect().bottom,
+      );
+      const tops = [...hero.querySelectorAll('.sign')].map(sign => sign.getBoundingClientRect().top);
+      return Math.min(...tops) - Math.max(...bottoms);
+    });
+    expect.soft(gap, `${width} × ${height} clearance in pixels`).toBeGreaterThanOrEqual(0);
+  }
+});
+
+test('the town sign leads to four work highlights', async ({page}) => {
+  await page.goto('/');
+  await page.locator('.sign-route').click();
+  await expect(page).toHaveURL('/#work');
+  await expectClearLanding(page.locator('#work h2'));
+  const cards = page.locator('#work .strengths > li > a:visible');
+  await expect(cards).toHaveCount(4);
+  const links = await cards.evaluateAll(items => items.map(item => item.pathname + item.hash));
+  expect(links.sort()).toEqual(['/work/#billing', '/work/#coordination', '/work/#labels', '/work/#releases']);
+});
+
+test('keyboard navigation through the phone menu lands on the same highlights', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 640});
+  await page.goto('/');
+  await expect(page.locator('.hero-links a[href="#work"]')).toBeInViewport({ratio: 1});
+  await expect(page.locator('.hero-links a[href$="work/#try-it"]')).toBeInViewport({ratio: 1});
+  const menu = page.locator('#menu');
+  await tabTo(page, menu);
+  await page.keyboard.press('Enter');
+  await tabTo(page, page.locator('#sections a[href$="#work"]'));
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL('/#work');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#work')).toBeFocused();
+  await expectClearLanding(page.locator('#work h2'));
+});
+
+test('both shortcuts are accessible in the phone introduction', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/');
+  const intro = page.locator('.hero-words');
+  const highlights = intro.getByRole('link', {name: 'Work highlights'});
+  const demo = intro.getByRole('link', {name: 'Try the parcel demo'});
+  await expect(highlights).toBeInViewport({ratio: 1});
+  await expect(demo).toBeInViewport({ratio: 1});
+  await highlights.click();
+  await expect(page).toHaveURL('/#work');
+  await expectClearLanding(page.locator('#work h2'));
+  await page.goBack();
+  await demo.click();
+  await expect(page).toHaveURL('/work/#try-it');
+  await expectClearLanding(page.locator('#try-it h4'));
+});
+
+test('all 24 stories and the parcel demo remain in both indexes', async ({page}) => {
+  await page.goto('/#work');
+  await page.locator('#work').getByRole('link', {name: 'All 24 work stories'}).click();
+  await expect(page).toHaveURL('/work/');
+  const stories = page.locator('article.story:visible');
+  await expect(stories).toHaveCount(24);
+  const ids = await stories.evaluateAll(items => items.map(item => '#' + item.id));
+  expect(new Set(ids).size).toBe(24);
+  for (const index of ['.index', '.index-line']) {
+    const links = await page.locator(`${index} a`).evaluateAll(items => items.map(item => item.hash));
+    expect(links).toEqual(expect.arrayContaining([...ids, '#try-it']));
+  }
+  await page.locator('.page-head').getByRole('link', {name: 'work highlights'}).click();
+  await expect(page).toHaveURL('/#work');
+  await expectClearLanding(page.locator('#work h2'));
+});
+
+test('the home demo link lands on an indexed example with keyboard controls', async ({page}) => {
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.goto('/');
+  const demo = page.locator('.hero-words').getByRole('link', {name: 'Try the parcel demo'});
+  await tabTo(page, demo, 16);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL('/work/#try-it');
+  await expectClearLanding(page.locator('#try-it'));
+  await expect(page.locator('.index a[aria-current="location"]')).toHaveAttribute('href', '#try-it');
+  const toggle = page.locator('#try-it [data-act="break"]');
+  await tabTo(page, toggle, 3);
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.locator('#try-it [data-act="twice"]')).toBeFocused();
+  await page.keyboard.press('Enter');
+  const totals = page.locator('#try-it .totals');
+  await expect(totals).toContainText('Shipped: 1. Billed: 0. Waiting: 1.');
+  await page.keyboard.press('Tab');
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(totals).toHaveText('Shipped: 1. Billed: 1. Waiting: 0. Repeats ignored: 1.');
+});
+
+test('the phone index opens the demo and names it while the visitor plays', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/work/');
+  const summary = page.locator('.index-line summary');
+  await summary.click();
+  const demo = page.locator('.index-line a[href="#try-it"]');
+  await tabTo(page, demo);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL('/work/#try-it');
+  await expect(page.locator('.index-line')).not.toHaveAttribute('open');
+  await expectClearLanding(page.locator('#try-it'));
+  await expect(summary).toHaveText(/parcel/i);
+  await expect(demo).toHaveAttribute('aria-current', 'location');
+});
+
+test('a direct demo link lands below the sticky index on a landscape phone', async ({page}) => {
+  await page.setViewportSize({width: 844, height: 390});
+  await page.goto('/work/#try-it');
+  await expectClearLanding(page.locator('#try-it h4'));
+  await expect(page.locator('.index-line a[aria-current="location"]')).toHaveAttribute('href', '#try-it');
+});

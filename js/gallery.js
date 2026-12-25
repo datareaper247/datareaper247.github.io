@@ -16,16 +16,19 @@ function setUpExhibit(exhibit, viewer) {
   if (!list || !triggers.length) return;
   const links = [...list.querySelectorAll('a')];
   const name = exhibit.querySelector('h4')?.textContent ?? '';
+  const button = [...triggers].find(item => item.tagName === 'BUTTON');
+  if (!button || !links.length) return;
   for (const trigger of triggers) {
+    // Each picture opens the slide its link points to. The button opens the grid
+    // and is the keyboard return target even when the picture was clicked.
+    const start = trigger === button ? 0 : links.findIndex(link => link.href === trigger.href);
+    if (start < 0) continue;
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.addEventListener('click', event => {
       // A link opened in a new tab keeps behaving as a link.
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      // A button asks for every screen; the picture opens the first one. The
-      // picture is out of the tab order, so focus goes back to the button.
-      const button = [...triggers].find(item => item.tagName === 'BUTTON');
-      viewer.open({name, links, trigger: button ?? trigger, overview: trigger.tagName === 'BUTTON'});
+      viewer.open({name, links, trigger: button, start, overview: trigger === button});
     });
     trigger.hidden = false;
     const controls = trigger.closest('.controls');
@@ -71,7 +74,7 @@ function createViewer() {
     image.alt = '';
     image.loading = 'lazy';
     image.addEventListener('error', () => (image.hidden = true));
-    image.src = link.href;
+    image.src = link.href.replace('/screens/', '/screens/thumb/');
     return image;
   }
 
@@ -108,8 +111,7 @@ function createViewer() {
       const image = preview(link);
       if (link.dataset.layout === 'landscape') image.className = 'landscape';
       const choose = () => {
-        showIndex(false);
-        display(i);
+        showIndex(false, i);
         overview.focus();
       };
       index.append(button(choose, image, text('span', link.textContent)));
@@ -120,7 +122,7 @@ function createViewer() {
     find('#count').textContent = index.hidden ? `${slide + 1} / ${shots.length}` : `${shots.length} screens`;
   }
 
-  function showIndex(open) {
+  function showIndex(open, selected = slide) {
     const label = open ? 'Single view' : 'All screens';
     overview.setAttribute('aria-expanded', String(open));
     overview.setAttribute('aria-label', label);
@@ -128,8 +130,11 @@ function createViewer() {
     overview.querySelector('span').textContent = label;
     stage.hidden = controls.hidden = zoom.hidden = open;
     index.hidden = !open;
+    if (!open) {
+      display(selected);
+      return;
+    }
     showCount();
-    if (!open) return;
     setZoom(false);
     // The other images are only fetched when the overview is asked for.
     if (!index.childElementCount) buildIndex();
@@ -230,17 +235,15 @@ function createViewer() {
   swipe();
 
   return {
-    open({name, links, trigger, overview: all}) {
+    open({name, links, trigger, start, overview: all}) {
       find('#gallery-name').textContent = name;
       opener = trigger;
       shots = links;
-      slide = 0;
+      slide = start;
       buildChapters();
       index.replaceChildren();
-      showIndex(false);
-      display(0);
       dialog.showModal();
-      if (all) showIndex(true);
+      showIndex(all);
     },
   };
 }

@@ -92,3 +92,20 @@ current section, the exhibit buttons and the parcel toy.
 
 Icons from Lucide and Simple Icons, and the Big Shoulders and Instrument Sans fonts (SIL Open Font License), the latter with ṇ, ḍ, ṃ and ṣ composed for the Sanskrit words.
 Their licences are in `assets/`.
+
+## Progressive enhancement
+
+The masthead lists its links until the standalone menu script installs its handlers.
+The screen viewer hides its plain links only after setup. Put a small WebP preview
+for each gallery original under `assets/screens/thumb/` using the same filename.
+The overview and chapter list use those previews. A picture opens the original
+matching its link.
+
+The illustrated experiments load within 600 px of the viewport, or on first Tab
+to make their controls reachable in keyboard order. Each has its own import and
+keeps its static picture if the module fails. The mobile smoke test also runs in
+WebKit in CI. To repeat it after installing WebKit with Playwright:
+
+```sh
+npx playwright test --browser=webkit tests/resilience.spec.js -g "mobile smoke test"
+```

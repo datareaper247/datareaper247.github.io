@@ -4,7 +4,9 @@ h1 { font-size: var(--size-display); }
 
 
 .employer-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--gap); align-items: start; }
-.page-head { padding-top: var(--s6); }
+.page-head { position: relative; padding-top: var(--s6); }
+.page-head h1 { padding-right: 56px; }
+.page-head .motion-toggle { position: absolute; right: 0; top: var(--s6); }
 .page-head > p { max-width: 66ch; margin-top: var(--s2); color: var(--muted); }
 .page-head > .lead { max-width: 34em; margin-top: var(--s3); color: var(--white); font-size: var(--size-lead); line-height: 1.4; }
 .page-head > p a { white-space: nowrap; }
@@ -115,7 +117,8 @@ h1 { font-size: var(--size-display); }
 
 .toy { display: flex; flex-direction: column; margin-top: var(--s5); }
 .stories .toy { grid-column: 1 / 7; }
-.toy > .made { margin-top: var(--s2); }
+.toy > h4 { margin: 0; }
+.toy .challenge { margin: 12px 0 var(--s2); }
 /* Three long buttons and two lines of state: always stacked. */
 .toy .bar { flex-direction: column; justify-content: flex-start; align-items: stretch; gap: var(--s1); padding-block: var(--s2); }
 .toy .readout { flex: none; }

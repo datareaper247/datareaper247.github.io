@@ -124,6 +124,7 @@ test('the parcel toy keeps a parcel while billing is down and bills it once', as
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/work/');
   const toy = page.locator('.exhibit', {has: page.locator('[data-toy="conveyor"]')});
+  await toy.scrollIntoViewIfNeeded();
   await toy.locator('[data-act="break"]').click();
   await toy.locator('[data-act="twice"]').click();
   await expect(toy).toContainText('Waiting: 1.');
@@ -169,12 +170,14 @@ test('reduced motion starts paused and the drawings still answer', async ({page}
   await page.goto('/');
   await expect(page.locator('button.motion-toggle').first()).toHaveAttribute('aria-pressed', 'true');
   const exhibit = page.locator('#circuit');
+  await exhibit.scrollIntoViewIfNeeded();
   await exhibit.locator('[data-act="ph"]').click();
   await expect(exhibit.locator('[data-act="ph"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(exhibit.locator('.say')).toHaveText('The pH signal reaches the screen.');
+  await page.locator('#slits').scrollIntoViewIfNeeded();
   await page.locator('#slits [data-act="toggle"]').click();
   await page.locator('#slits [data-act="restart"]').click();
-  await expect(page.locator('#slits .say')).toHaveText('Screen cleared. One slit closed.');
+  await expect(page.locator('#slits .say')).toHaveText('One slit open. The dots form one broad patch.');
 });
 
 test('the parcel toy ships while billing is down, and repeats are ignored', async ({page}) => {
@@ -237,12 +240,11 @@ test('the header marks the section being read on both pages, one at a time', asy
     await expect(current).toHaveText(name);
   }
   await page.goto('/work/');
-  await expect(current).toHaveText('My day job');
-  // The toolbox has no link of its own in the header: the page stays marked.
+  // The shared header now leads back to the highlights, not to the full page.
+  await expect(page.locator('#sections a[href="../#work"]')).toHaveText('My day job');
+  await expect(current).toHaveCount(0);
   await scrollToId(page, 'skills');
-  await expect(current).toHaveCount(1);
-  await expect(current).toHaveText('My day job');
-  await expect(current).toHaveAttribute('aria-current', 'page');
+  await expect(current).toHaveCount(0);
 });
 
 test('the work index moors the launch at the story being read', async ({page}) => {

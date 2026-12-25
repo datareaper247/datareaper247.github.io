@@ -20,10 +20,11 @@
 - Senior Software Engineer at ReBound (Utrecht) since September 2022, joined as Full Stack Engineer; acting tech lead of the First Mile squad.
 - Texas Instruments (Bengaluru), January 2018 to August 2022.
 - Java 8 to 21, Spring Boot, TypeScript, Node.js, AWS, event-driven systems.
-- Results: Finance's monthly billing work from 4+ weeks to under 1 week; 50+ carriers in 30+ countries; 6+ engineers mentored; fortnightly to daily releases at Texas Instruments.
+- Results: automated invoicing and reconciliation, helping Finance recover missed revenue; 50+ carriers in 30+ countries; 6+ engineers mentored; fortnightly to daily releases at Texas Instruments.
 
 ## Links
 - Home: https://datareaper247.github.io/
+- Interactive parcel demo: https://datareaper247.github.io/work/#try-it
 - Every work story and the full toolbox: https://datareaper247.github.io/work/
 - https://www.linkedin.com/in/ashwinspurohit/
 - https://github.com/datareaper247

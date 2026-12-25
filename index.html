@@ -6,11 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ashwin Purohit, software engineer: cloud, devices and agents</title>
-  <meta name="description" content="Senior Software Engineer and acting tech lead at ReBound in Almere. Java, TypeScript and AWS by day; devices, agents and Brahmāṇḍa, a universe you can walk through, drawn from Sanskrit texts, after hours.">
+  <meta name="description" content="Based in Almere, I’m a senior software engineer and acting tech lead at ReBound in Utrecht. Java, TypeScript and AWS by day; devices, agents and Brahmāṇḍa, a universe you can walk through, drawn from Sanskrit texts, after hours.">
   <meta name="author" content="Ashwin Purohit">
   <meta name="theme-color" content="#0f0b31">
   <meta property="og:title" content="Ashwin Purohit, software engineer: cloud, devices and agents">
-  <meta property="og:description" content="Senior Software Engineer and acting tech lead at ReBound in Almere. Java, TypeScript and AWS by day; devices, agents and Brahmāṇḍa, a universe you can walk through, drawn from Sanskrit texts, after hours.">
+  <meta property="og:description" content="Based in Almere, I’m a senior software engineer and acting tech lead at ReBound in Utrecht. Java, TypeScript and AWS by day; devices, agents and Brahmāṇḍa, a universe you can walk through, drawn from Sanskrit texts, after hours.">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://datareaper247.github.io/">
   <meta property="og:image" content="https://datareaper247.github.io/assets/share.png">
@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="css/gallery.css">
   <link rel="stylesheet" href="css/print.css" media="print">
   <script src="js/forward.js"></script>
+  <link rel="preload" href="js/menu.js" as="script">
   <script type="module" src="js/main.js"></script>
 </head>
 <body id="about" data-page="home">
@@ -46,15 +47,16 @@
       </button>
       <nav id="sections" aria-label="Main">
         <a href="#build">What I build</a>
-        <a href="work/" data-section="work">My day job</a>
+        <a href="#work">My day job</a>
         <a href="#code">Code</a>
         <a href="#compass">How I work</a>
         <a href="#road">The road here</a>
         <a href="https://github.com/datareaper247">GitHub<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
       </nav>
-      <a class="button button-main say-hello" href="https://www.linkedin.com/in/ashwinspurohit/">Say hello<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+      <a class="button button-main say-hello" href="https://www.linkedin.com/in/ashwinspurohit/">LinkedIn<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
     </div>
   </header>
+  <script src="js/menu.js"></script>
   <main id="main">
     <section class="hero town" aria-labelledby="name">
       <div class="hero-art" data-scene="canal">
@@ -69,8 +71,9 @@
           <span>Hi, I’m Ashwin.</span>
           <small>I’ve gone from soldering circuits to designing cloud systems, and I still do both.</small>
         </h1>
-        <p class="hero-intro">Senior Software Engineer and acting tech lead at <a href="#work">ReBound</a>. <span class="nowrap">Java, TypeScript and AWS.</span></p>
-        <p class="hero-intro">After hours I build devices and agents, and a universe you can walk through, drawn from Sanskrit texts.</p>
+        <p class="hero-intro">Senior Software Engineer and acting tech lead at ReBound. <span class="nowrap">Java, TypeScript and AWS.</span></p>
+        <p class="hero-links"><a href="#work">Work highlights</a><a href="work/#try-it">Try the parcel demo</a></p>
+        <p class="hero-intro">After hours I build devices, agents and a universe drawn from Sanskrit texts.</p>
       </div>
       <!-- A pin in the painting, on the far shore's skyline. -->
       <div class="pin-layer">
@@ -180,8 +183,8 @@
                 <img src="assets/rings-sky.webp" alt="Brahmāṇḍa: ring-shaped continents and oceans around Mount Meru." width="930" height="660" loading="lazy">
                 <a class="gallery-open view-open" href="assets/screens/brahmanda-rings.webp" tabindex="-1" aria-hidden="true" hidden></a>
               </div>
-              <figcaption class="bar">
-                <p class="say">Runs in your browser.</p>
+              <figcaption class="bar project-actions">
+                <a class="button button-main" href="https://datareaper247.github.io/brahmanda/">Open Brahmāṇḍa<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
                 <div class="controls" role="group" aria-label="Brahmāṇḍa screens" hidden>
                   <button type="button" class="button gallery-open" aria-haspopup="dialog" aria-label="See 12 screens of Brahmāṇḍa">See 12 screens</button>
                 </div>
@@ -198,7 +201,6 @@
             </div>
             <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>Three.js</li><li>GLSL</li></ul>
             <p class="links">
-              <a class="button button-main" href="https://datareaper247.github.io/brahmanda/">Open Brahmāṇḍa<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
               <a href="https://github.com/datareaper247/brahmanda">Source<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
             </p>
             <div class="shots">
@@ -232,7 +234,7 @@
             </figure>
             <h4>One particle at a time</h4>
             <div class="about">
-              <p>In the double-slit experiment, each particle lands in one spot, seemingly at random. Together they draw stripes that only waves should make.</p>
+              <p>Will closing one slit erase half the stripes? Each dot marks where a particle landed. The orange bars count the hits at each height.</p>
             </div>
           </article>
         </div>
@@ -242,7 +244,7 @@
         <header class="place-head">
           <svg class="place-icon" aria-hidden="true"><use href="assets/icons.svg#workshop"/></svg>
           <h3 id="workshop-title">The workshop</h3>
-          <p>I hold the GitHub Certified: Agentic AI Developer certification. At ReBound I built Atlas, a prototype that helps coding agents find service docs and recovery steps, and <mark>was then asked to lead the MVP</mark>. Robotics interests me too, because there the software has to act in the real world.</p>
+          <p>I hold the GitHub Certified: Agentic AI Developer certification. At ReBound I built <a href="work/#atlas">Atlas</a>, a prototype that helps coding agents find service docs and recovery steps, and <mark>was then asked to lead the MVP</mark>. Robotics interests me too, because there the software has to act in the real world.</p>
         </header>
         <div class="pair">
           <article class="exhibit" id="loop">
@@ -299,6 +301,7 @@
                 <img src="assets/screens/phone-keypad.webp" srcset="assets/screens/thumb/phone-keypad.webp 360w, assets/screens/phone-keypad.webp 700w" sizes="(max-width: 760px) 32vw, 200px" alt="Phone Lessons: a practice keypad with a glowing hint." width="700" height="1349" loading="lazy">
                 <img src="assets/screens/phone-camera.webp" srcset="assets/screens/thumb/phone-camera.webp 360w, assets/screens/phone-camera.webp 700w" sizes="(max-width: 760px) 32vw, 200px" alt="Phone Lessons: a camera lesson framing a garden card." width="700" height="1349" loading="lazy">
                 <a class="gallery-open view-open" href="assets/screens/phone-keypad.webp" tabindex="-1" aria-hidden="true" hidden></a>
+                <a class="gallery-open view-open" href="assets/screens/phone-camera.webp" tabindex="-1" aria-hidden="true" hidden></a>
               </div>
               <figcaption class="bar">
                 <p class="say">No real calls go out.</p>
@@ -330,7 +333,8 @@
               <div class="view view-phones">
                 <img src="assets/screens/scam-advisor-result.webp" srcset="assets/screens/thumb/scam-advisor-result.webp 360w, assets/screens/scam-advisor-result.webp 860w" sizes="(max-width: 760px) 32vw, 200px" alt="Scam Advisor: a warning about wording used in scams." width="860" height="1864" loading="lazy">
                 <img src="assets/screens/scam-advisor-help.webp" srcset="assets/screens/thumb/scam-advisor-help.webp 360w, assets/screens/scam-advisor-help.webp 860w" sizes="(max-width: 760px) 32vw, 200px" alt="Scam Advisor: a guide for people who have sent money." width="860" height="1864" loading="lazy">
-                <a class="gallery-open view-open" href="assets/screens/scam-advisor-request.webp" tabindex="-1" aria-hidden="true" hidden></a>
+                <a class="gallery-open view-open" href="assets/screens/scam-advisor-result.webp" tabindex="-1" aria-hidden="true" hidden></a>
+                <a class="gallery-open view-open" href="assets/screens/scam-advisor-help.webp" tabindex="-1" aria-hidden="true" hidden></a>
               </div>
               <figcaption class="bar">
                 <p class="say">Help opens without a check.</p>
@@ -361,8 +365,15 @@
       <header class="section-head">
         <h2 id="work-title">My day job</h2>
         <p>Eight years of taking loosely defined problems to production in logistics and e-commerce, and looking after them once they’re live.</p>
-        <p class="aside">Mostly Java, Spring Boot, TypeScript, Node.js and AWS. <a href="work/#skills">The full toolbox</a></p>
+        <p class="aside">Mostly Java, Spring Boot, TypeScript, Node.js and AWS. <a href="work/">All 24 work stories</a> · <a href="work/#skills">The full toolbox</a></p>
       </header>
+      <ul class="strengths">
+        <li><a href="work/#billing"><span class="figure"><b class="statement">From brief<br>to billing</b></span> <strong>Event-driven billing</strong> <span class="text">I led the move from manual invoicing to event-driven billing across five departments. Finance recovered missed revenue.</span></a></li>
+        <li><a href="work/#labels"><span class="figure"><b class="number">50+ <span class="unit">carriers</span></b> <span class="cap">in 30+ countries</span></span> <strong>Integration at scale</strong> <span class="text">I standardised carrier integrations on one platform, so adding a carrier doesn’t mean rebuilding the workflow.</span></a></li>
+        <li><a href="work/#coordination"><span class="figure"><b class="number">6+ <span class="unit">engineers</span></b> <span class="cap">mentored across two squads</span></span> <strong>Technical leadership</strong> <span class="text">I helped set up the First Mile squad. As acting tech lead, I take projects from discovery through release.</span></a></li>
+        <li><a href="work/#releases"><span class="figure"><b class="number"><span aria-hidden="true">14<svg class="arrow"><use href="assets/icons.svg#to"/></svg>1</span><span class="visually-hidden">From 14 days to 1 day between releases</span></b> <span class="cap" aria-hidden="true">days between releases</span></span> <strong>Releases at Texas Instruments</strong> <span class="text">I rebuilt the CI/CD pipelines and automated end-to-end tests, and the global commerce team began deploying every day.</span></a></li>
+      </ul>
+      <div class="employers">
         <section class="chapter" aria-labelledby="day-rebound">
           <div class="chapter-head">
             <figure class="frame">
@@ -378,16 +389,6 @@
               <p class="lead">Returns for large retailers: which carrier, which label, which bill. <mark>Millions of returns a year.</mark></p>
             </div>
           </div>
-          <ul class="strengths">
-            <li><a href="work/#billing"><span class="figure"><b class="number"><span aria-hidden="true">4+<svg class="arrow"><use href="assets/icons.svg#to"/></svg><svg class="less"><use href="assets/icons.svg#less"/></svg>1</span><span class="visually-hidden">From 4+ weeks to under 1 week of Finance’s billing work a month</span></b> <span class="cap" aria-hidden="true">weeks of Finance’s billing work a month</span></span> <strong>Billing, end to end</strong> <span class="text">I led event-driven billing for all clients from a commercial brief to production, and it recovered previously missed revenue.</span></a></li>
-            <li><a href="work/#labels"><span class="figure"><b class="number">50+ <span class="unit">carriers</span></b> <span class="cap">in 30+ countries</span></span> <strong>Integration at scale</strong> <span class="text">I standardised them on one platform, so adding a carrier doesn’t mean rebuilding the workflow.</span></a></li>
-            <li><a href="work/#labels"><span class="figure"><b class="number">2 <span class="unit">weeks</span></b> <span class="cap">to ship Windsor Framework labels</span></span> <strong>Compliance under pressure</strong> <span class="text">I led the label changes for a major retailer through design, testing and deployment, with no disruption to shipments.</span></a></li>
-            <li><a href="work/#leadership"><span class="figure"><b class="number">6+ <span class="unit">engineers</span></b> <span class="cap">mentored across two squads</span></span> <strong>Technical leadership</strong> <span class="text">I helped set up a squad and am now its acting tech lead. I mentor through pairing, design discussions and code reviews.</span></a></li>
-            <li><a href="work/#reconciliation"><span class="figure"><b class="statement">One failure <br>stays small</b></span> <strong>Distributed systems</strong> <span class="text">Each billing feed has its own queue and scaling, so it fails and retries alone, and nobody is charged twice.</span></a></li>
-            <li><a href="work/#routing"><span class="figure"><b class="statement">Rules without <br>a release</b></span> <strong>Architecture</strong> <span class="text">I lead the design of a routing engine that lets Operations change rules themselves.</span></a></li>
-            <li><a href="work/#on-call"><span class="figure"><b class="statement">A shared <br>standard</b></span> <strong>Observability</strong> <span class="text">I co-led logs, tracing, metrics and runbooks that other squads adopted, and took 24/7 on-call for the whole company.</span></a></li>
-            <li><a href="work/#atlas"><span class="figure"><b class="statement">Asked to lead <br>the MVP</b></span> <strong>Agentic engineering</strong> <span class="text">I built Atlas, an MCP prototype that gives coding agents service docs, design decisions and recovery steps.</span></a></li>
-          </ul>
           <p class="links"><a class="button" href="work/#rebound">Read all ReBound stories</a></p>
         </section>
         <section class="chapter" aria-labelledby="day-ti">
@@ -405,24 +406,15 @@
               <p class="lead">The <mark>global store that sells TI’s chips</mark> to businesses and individuals, and the tools the company ran on.</p>
             </div>
           </div>
-          <ul class="strengths">
-            <li><a href="work/#releases"><span class="figure"><b class="number"><span aria-hidden="true">14<svg class="arrow"><use href="assets/icons.svg#to"/></svg>1</span><span class="visually-hidden">From 14 days to 1 day between releases</span></b> <span class="cap" aria-hidden="true">days between releases</span></span> <strong>Release engineering</strong> <span class="text">I rebuilt the CI/CD pipelines and automated end-to-end tests, and the global commerce team began deploying every day.</span></a></li>
-            <li><a href="work/#storefront"><span class="figure"><b class="statement">A bot attack, <br>stopped</b></span> <strong>Security under attack</strong> <span class="text">In the chip shortage I helped stop scalpers bulk-buying chips: I tuned Akamai Bot Manager as they changed tactics and kept checkout open to real customers.</span></a></li>
-            <li><a href="work/#store-operations"><span class="figure"><b class="statement">Millions of <br>visits a day</b></span> <strong>Production ownership</strong> <span class="text">I owned monitoring and incident response for the store, from New Relic alerts to tracing failures in Splunk.</span></a></li>
-            <li><a href="work/#performance"><span class="figure"><b class="statement">Faster, and <br>measured</b></span> <strong>Performance</strong> <span class="text">I tuned Solr, connection pools, Ehcache, Redis and the CDN, checking every change against production baselines.</span></a></li>
-            <li><a href="work/#commerce"><span class="figure"><b class="statement">Cart to <br>checkout</b></span> <strong>Commerce engineering</strong> <span class="text">I built the Java behind orders, pricing rules, inventory, search, carts and checkout, for B2B and B2C buyers.</span></a></li>
-            <li><a href="work/#integrations"><span class="figure"><b class="statement">Storefront <br>to partners</b></span> <strong>Full stack and integration</strong> <span class="text">I built Angular and Stencil.js components, and the feeds that joined the store to internal systems and partners.</span></a></li>
-            <li><a href="work/#application"><span class="figure"><b class="statement">Used <br>every day</b></span> <strong>Business tools</strong> <span class="text">I built and owned Sales’ onboarding and quotation tools, and automated price calculations and approvals that had been manual.</span></a></li>
-            <li><a href="work/#migration"><span class="figure"><b class="statement"><span aria-hidden="true">2008<svg class="arrow"><use href="assets/icons.svg#to"/></svg>2016</span><span class="visually-hidden">Windows Server, from 2008 to 2016, kept live</span></b> <span class="cap" aria-hidden="true">Windows Server, kept live</span></span> <strong>Migration</strong> <span class="text">I led the move region by region with a global team and kept systems live throughout.</span></a></li>
-          </ul>
           <p class="links"><a class="button" href="work/#texas">Read all Texas Instruments stories</a></p>
         </section>
+      </div>
     </section>
 
     <section class="section wrap" id="code" aria-labelledby="code-title">
       <header class="section-head">
         <h2 id="code-title">Code you can read</h2>
-        <p>Five repositories, each about one problem. <a href="https://github.com/datareaper247?tab=repositories">All code on GitHub<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></p>
+        <p>Five repositories, each about one problem. <a href="https://github.com/datareaper247?tab=repositories">All code on GitHub<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></p>
       </header>
       <ul class="ledger">
         <li>
@@ -443,12 +435,12 @@
         <li>
           <h3><a href="https://github.com/datareaper247/vendor-link">Vendor Link<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></h3>
           <ul class="tags" aria-label="Built with"><li>Python</li><li>PostgreSQL</li><li>pg_trgm</li></ul>
-          <p>On 20 synthetic cases, my supplier matcher found 6 of 16 known matches with no false links. The rest needed review.</p>
+          <p>On 20 synthetic cases, my supplier matcher found 6 of 16 known matches with no false links. That’s 37.5% recall. It sent 8 cases to review, flagged 4 conflicts and found no candidate for 2.</p>
         </li>
         <li>
           <h3><a href="https://github.com/datareaper247/independent-ci-verification">Independent CI checks<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></h3>
           <ul class="tags" aria-label="Built with"><li>Playwright</li><li>Python</li><li>GitHub Actions</li></ul>
-          <p>A separate browser test caught a broken mobile menu after a green build. My verifier blocks merges on missing or skipped checks and changed commits.</p>
+          <p>A separate browser test caught a broken mobile menu after a green build. My checker rejects missing or skipped results and flags a changed commit.</p>
         </li>
       </ul>
     </section>
@@ -469,7 +461,7 @@
           <a href="work/#reconciliation">Distributed billing where one failure stays small</a></li>
         <li class="habit-bad-day"><i aria-hidden="true"></i>
           <h3>Plan for the bad day</h3>
-          <p>I build so that a feed can fail and retry alone, a repeated event can’t charge twice and alerts show when charging goes wrong. Those alerts have caught real charging errors as they happened.</p>
+          <p>I isolate billing feeds so each can retry on its own. When a classification rule caused incorrect charges, our alerts helped us trace the problem.</p>
           <a href="work/#on-call">Observability other squads adopted, and 24/7 on-call</a></li>
         <li class="habit-people"><i aria-hidden="true"></i>
           <h3>Leave people stronger</h3>
@@ -478,10 +470,10 @@
         <li class="habit-speak"><i aria-hidden="true"></i>
           <h3>Speak up early</h3>
           <p>I suggested AI adoption in team retrospectives. It grew into a prototype, which I presented to the VP and senior engineers, and I was asked to lead the MVP.</p>
-          <a href="work/#atlas">Agentic engineering, from suggestion to MVP</a></li>
+          <a href="work/#atlas">Atlas, the prototype I was asked to take to MVP</a></li>
         <li class="habit-unknown"><i aria-hidden="true"></i>
           <h3>Show what you don’t know</h3>
-          <p>In Brahmāṇḍa, one switch hides my own guesswork. Vendor Link, my supplier matcher, sends what it can’t prove to a person.</p>
+          <p>In Brahmāṇḍa, one switch hides my own guesswork. Vendor Link, my supplier matcher, leaves uncertain matches unlinked.</p>
           <a href="#observatory">Brahmāṇḍa, in the observatory<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#up"/></svg></a></li>
       </ul>
       <figure class="quote">

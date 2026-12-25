@@ -9,7 +9,7 @@ import {CENTRE, SCREEN, paintBarrier, paintLab} from './slits-art.js';
 const ROWS = 2 * HALF;
 const TOTAL = 4200; // particles in a full run
 const STILL_TOTAL = 2800; // particles on the screen in a composed still
-const SEEDED = 150; // particles already there on the first visit, so the screen is never blank
+const PREVIEW = 1400; // enough real landings to compare the patterns immediately
 // Rows between wavefronts: wavelength = fringe x slit separation / distance.
 const WAVE = 7;
 const LABELS = [
@@ -48,31 +48,29 @@ export function slits(view) {
     count++;
   }
 
-  function fill(total) {
-    while (count < total) land(spot());
-    flights = [];
-  }
-
   function narrate(answer) {
     const formed = count > (bothOpen ? 260 : 160);
-    const outcome = bothOpen ? 'Stripes are forming.' : 'A patch, no stripes.';
-    const text = `${bothOpen ? 'Both slits open' : 'One slit closed'}. ${formed ? outcome : 'One dot at a time.'}`;
+    const outcome = bothOpen ? 'The dots form stripes.' : 'The dots form one broad patch.';
+    const text = `${bothOpen ? 'Both slits open' : 'One slit open'}. ${formed ? outcome : 'One dot at a time.'}`;
     if ((text !== lastSaid || answer) && say(text, answer)) lastSaid = text;
   }
 
-  function restart(answer) {
+  // Switching slits shows a fresh sample. Only “Start again” builds from
+  // scratch, and a still frame always shows the result without a wait.
+  function restart(initialHits, answer) {
     hitPen.fillStyle = '#0d0a26';
     hitPen.fillRect(0, 0, SCREEN.w, ROWS);
     counts.fill(0);
     tally.fill(0);
     count = 0;
     age = 0;
+    phase = 0;
     due = 0.2;
     flights = [];
     lastSaid = '';
-    if (isStill()) fill(STILL_TOTAL);
-    if (answer) say(`Screen cleared. ${bothOpen ? 'Both slits open' : 'One slit closed'}.`, true);
-    else narrate(false);
+    const total = isStill() ? STILL_TOTAL : initialHits;
+    while (count < total) land(spot());
+    narrate(answer);
   }
 
   function step(dt) {
@@ -167,19 +165,22 @@ export function slits(view) {
   }
 
   const labels = () => [...LABELS, {text: bothOpen ? 'Two slits' : 'One slit', x: 108, y: 207}];
-  restart(false);
-  if (!isStill()) fill(SEEDED);
+  restart(PREVIEW, false);
   const drawing = mountDrawing(view, {paint, step, labels});
+  if (!drawing) return;
+  // The fallback still only depicts two slits. The live status describes
+  // the current openings and the corresponding pattern.
+  view.querySelector('img').alt = 'A particle source faces a barrier and a screen with a tally of hits.';
   const buttons = bindActions(exhibit, {
     toggle() {
       bothOpen = !bothOpen;
       buttons.toggle.textContent = bothOpen ? 'Close one slit' : 'Open both slits';
-      restart(true);
-      drawing?.redraw();
+      restart(PREVIEW, true);
+      drawing.redraw();
     },
     restart() {
-      restart(true);
-      drawing?.redraw();
+      restart(0, true);
+      drawing.redraw();
     },
   });
 }
