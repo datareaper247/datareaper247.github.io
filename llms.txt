@@ -1,6 +1,6 @@
 # Ashwin Purohit
 
-> Software engineer and maker in Almere, Netherlands. Makes things that find their way: parcels, scam warnings, a sensor-fed garden and a 3D atlas.
+> Software engineer and maker in Almere, Netherlands. Draws old universes in 3D, grows plants in water and helps parcels find their way home.
 
 ## Personal projects
 - Brahmāṇḍa: a 3D atlas of the universe as Sanskrit texts describe it. https://datareaper247.github.io/brahmanda/
@@ -9,7 +9,7 @@
 - An indoor hydroponic garden with sensors, and a Proxmox home lab.
 
 ## Work
-- Senior Software Engineer and acting tech lead at ReBound (Utrecht), since September 2022.
+- Senior Software Engineer at ReBound (Utrecht) since September 2022, joined as Full Stack Engineer; acting tech lead of the First Mile squad.
 - Texas Instruments (Bengaluru), 2018 to 2022.
 - Java 8 to 21, Spring Boot, TypeScript, Node.js, AWS, event-driven systems.
 - Results: Finance's monthly billing work from 4+ weeks to under 1; 50+ carriers in 30+ countries; 6+ engineers mentored; fortnightly to daily releases at Texas Instruments.
