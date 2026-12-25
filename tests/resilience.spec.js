@@ -18,7 +18,7 @@ test('a failed artwork import leaves the menu, gallery and other labs usable', a
   await expect(page).toHaveURL('/#build');
   await page.locator('#circuit').scrollIntoViewIfNeeded();
   await page.locator('#circuit [data-act="ph"]').click();
-  await expect(page.locator('#circuit .say')).toHaveText('The pH signal reaches the screen.');
+  await expect(page.locator('#circuit .say')).toHaveText('The pH signal travels to the screen.');
 });
 
 test('the plain links survive a failed menu or gallery script', async ({page}) => {
