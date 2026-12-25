@@ -5,11 +5,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ashwin Purohit, software engineer and maker in Almere</title>
-  <meta name="description" content="Ashwin Purohit draws old universes in 3D, grows plants in water and helps parcels find their way home. Senior Software Engineer in Almere, working in Java, TypeScript, Node.js and AWS.">
+  <title>Ashwin Purohit, software engineer: cloud, devices and agents</title>
+  <meta name="description" content="Senior Software Engineer and acting tech lead in Almere. I’ve gone from soldering circuits to designing cloud systems, and I still build devices and agents.">
   <meta name="theme-color" content="#0f0b31">
-  <meta property="og:title" content="Ashwin Purohit, software engineer and maker">
-  <meta property="og:description" content="Ashwin Purohit draws old universes in 3D, grows plants in water and helps parcels find their way home. Senior Software Engineer in Almere, working in Java, TypeScript, Node.js and AWS.">
+  <meta property="og:title" content="Ashwin Purohit, software engineer: cloud, devices and agents">
+  <meta property="og:description" content="Senior Software Engineer and acting tech lead in Almere. I’ve gone from soldering circuits to designing cloud systems, and I still build devices and agents.">
   <meta property="og:type" content="profile">
   <meta property="profile:first_name" content="Ashwin">
   <meta property="profile:last_name" content="Purohit">
@@ -18,14 +18,16 @@
   <meta property="og:url" content="https://datareaper247.github.io/">
   <meta property="og:image" content="https://datareaper247.github.io/assets/canal.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ashwin Purohit", "url": "https://datareaper247.github.io/", "jobTitle": "Senior Software Engineer", "description": "Senior software engineer and acting tech lead in Almere. Builds the routing, label and billing systems behind e-commerce returns and, outside work, a 3D atlas from Sanskrit texts, scam and phone-practice apps and a sensor-fed garden.", "address": {"@type": "PostalAddress", "addressLocality": "Almere", "addressCountry": "NL"}, "worksFor": {"@type": "Organization", "name": "ReBound Returns"}, "knowsAbout": ["Java", "Spring Boot", "TypeScript", "Node.js", "AWS", "Event-driven architecture", "Distributed systems", "Reverse logistics", "Model Context Protocol"], "sameAs": ["https://www.linkedin.com/in/ashwinspurohit/", "https://github.com/datareaper247"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ashwin Purohit", "url": "https://datareaper247.github.io/", "jobTitle": "Senior Software Engineer", "description": "Senior software engineer and acting tech lead in Almere with an electronics first degree. Builds the routing, label and billing systems behind e-commerce returns and, outside work, electronics and IoT projects including a sensor-fed garden, agent setups, a 3D atlas from Sanskrit texts and scam and phone-practice apps.", "address": {"@type": "PostalAddress", "addressLocality": "Almere", "addressCountry": "NL"}, "worksFor": {"@type": "Organization", "name": "ReBound Returns"}, "knowsAbout": ["Java", "Spring Boot", "TypeScript", "Node.js", "AWS", "Event-driven architecture", "Distributed systems", "Reverse logistics", "Model Context Protocol", "Electronics", "Internet of Things", "Agentic engineering"], "sameAs": ["https://www.linkedin.com/in/ashwinspurohit/", "https://github.com/datareaper247"]}</script>
   <link rel="icon" href="assets/ap.svg" type="image/svg+xml">
   <link rel="stylesheet" href="town.css">
   <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="lab.css">
   <script defer src="site.js"></script>
   <script defer src="canal.js"></script>
   <script defer src="town.js"></script>
   <script defer src="try.js"></script>
+  <script defer src="lab.js"></script>
 </head>
 <body id="about">
   <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +36,7 @@
       <a class="logo" href="#about" aria-label="Ashwin Purohit, home"><img width="51" height="27" src="assets/ap.svg" alt=""><span aria-hidden="true">Ashwin Purohit</span></a>
       <button id="menu" hidden aria-expanded="false" aria-label="Toggle navigation" aria-controls="sections"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
       <nav id="sections" aria-label="Main">
-        <a href="#town">Around town</a>
+        <a href="#town">What I build</a>
         <a href="#compass">How I work</a>
         <a href="#road">The road here</a>
         <a href="#work">My day job</a>
@@ -51,14 +53,14 @@
         <canvas width="1774" height="887"></canvas>
       </div>
       <div class="wrap hello">
-        <h1 id="name"><span>Hi, I’m Ashwin.</span> <small>I draw old universes, grow plants in water and help parcels find their way home.</small></h1>
-        <p class="byday"><b>By day</b> I’m a Senior Software Engineer and acting tech lead at <a href="#work">ReBound</a>, where online returns begin their trip back.</p>
+        <h1 id="name"><span>Hi, I’m Ashwin.</span> <small>I’ve gone from soldering circuits to designing cloud systems, and I still do both.</small></h1>
+        <p class="byday"><b>By day</b> I’m a Senior Software Engineer and acting tech lead at <a href="#work">ReBound</a>. After hours I build devices, agents and a 3D atlas of the universe.</p>
         <p class="clock" id="clock" hidden></p>
       </div>
       <div class="signs" role="navigation" aria-label="Places in town">
-        <a class="sign s-sky" href="#observatory"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#ffd98a" d="M2 0h1v1h-1z"/><path fill="#ffd98a" d="M1 1h3v1h-3z"/><path fill="#b79bff" d="M8 1h2v1h-2z"/><path fill="#ffd98a" d="M2 2h1v1h-1z"/><path fill="#b79bff" d="M6 2h3v1h-3z"/><path fill="#6f54c4" d="M9 2h1v1h-1z"/><path fill="#b79bff" d="M5 3h4v1h-4z"/><path fill="#6f54c4" d="M9 3h1v1h-1z"/><path fill="#b79bff" d="M5 4h4v1h-4z"/><path fill="#6f54c4" d="M9 4h1v1h-1z"/><path fill="#ffd98a" d="M11 4h1v1h-1z"/><path fill="#b79bff" d="M5 5h5v1h-5z"/><path fill="#6f54c4" d="M10 5h1v1h-1z"/><path fill="#ffd98a" d="M1 6h1v1h-1z"/><path fill="#b79bff" d="M6 6h5v1h-5z"/><path fill="#6f54c4" d="M11 6h1v1h-1z"/><path fill="#6f54c4" d="M7 7h4v1h-4z"/><path fill="#ffd98a" d="M11 8h1v1h-1z"/><path fill="#7fd4ff" d="M0 9h2v1h-2z"/><path fill="#7fd4ff" d="M3 9h9v1h-9z"/><path fill="#7fd4ff" d="M1 10h3v1h-3z"/><path fill="#3a6fd0" d="M4 10h3v1h-3z"/><path fill="#7fd4ff" d="M7 10h4v1h-4z"/><path fill="#7fd4ff" d="M2 11h8v1h-8z"/></svg><b>The observatory</b><span>old texts in 3D</span></a>
-        <a class="sign s-garden" href="#greenhouse"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#69d38b" d="M2 1h2v1h-2z"/><path fill="#69d38b" d="M8 1h2v1h-2z"/><path fill="#69d38b" d="M1 2h1v1h-1z"/><path fill="#2f8f5b" d="M2 2h2v1h-2z"/><path fill="#69d38b" d="M4 2h1v1h-1z"/><path fill="#69d38b" d="M7 2h1v1h-1z"/><path fill="#2f8f5b" d="M8 2h2v1h-2z"/><path fill="#69d38b" d="M10 2h1v1h-1z"/><path fill="#69d38b" d="M1 3h1v1h-1z"/><path fill="#2f8f5b" d="M2 3h3v1h-3z"/><path fill="#69d38b" d="M5 3h2v1h-2z"/><path fill="#2f8f5b" d="M7 3h3v1h-3z"/><path fill="#69d38b" d="M10 3h1v1h-1z"/><path fill="#69d38b" d="M2 4h1v1h-1z"/><path fill="#2f8f5b" d="M3 4h6v1h-6z"/><path fill="#69d38b" d="M9 4h1v1h-1z"/><path fill="#69d38b" d="M4 5h1v1h-1z"/><path fill="#2f8f5b" d="M5 5h2v1h-2z"/><path fill="#69d38b" d="M7 5h1v1h-1z"/><path fill="#2f8f5b" d="M5 6h2v1h-2z"/><path fill="#ff986f" d="M2 7h8v1h-8z"/><path fill="#c55f3c" d="M2 8h1v1h-1z"/><path fill="#ff986f" d="M3 8h6v1h-6z"/><path fill="#c55f3c" d="M9 8h1v1h-1z"/><path fill="#ff986f" d="M3 9h6v1h-6z"/><path fill="#c55f3c" d="M3 10h1v1h-1z"/><path fill="#ff986f" d="M4 10h4v1h-4z"/><path fill="#c55f3c" d="M8 10h1v1h-1z"/></svg><b>The garden</b><span>plants with sensors</span></a>
-        <a class="sign s-shop" href="#workshop"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#b79bff" d="M1 1h10v1h-10z"/><path fill="#b79bff" d="M1 2h1v1h-1z"/><path fill="#1c1a33" d="M2 2h8v1h-8z"/><path fill="#b79bff" d="M10 2h1v1h-1z"/><path fill="#b79bff" d="M1 3h1v1h-1z"/><path fill="#1c1a33" d="M2 3h1v1h-1z"/><path fill="#69d38b" d="M3 3h1v1h-1z"/><path fill="#1c1a33" d="M4 3h6v1h-6z"/><path fill="#b79bff" d="M10 3h1v1h-1z"/><path fill="#b79bff" d="M1 4h1v1h-1z"/><path fill="#1c1a33" d="M2 4h2v1h-2z"/><path fill="#69d38b" d="M4 4h1v1h-1z"/><path fill="#1c1a33" d="M5 4h1v1h-1z"/><path fill="#ffd98a" d="M6 4h2v1h-2z"/><path fill="#1c1a33" d="M8 4h2v1h-2z"/><path fill="#b79bff" d="M10 4h1v1h-1z"/><path fill="#b79bff" d="M1 5h1v1h-1z"/><path fill="#1c1a33" d="M2 5h1v1h-1z"/><path fill="#69d38b" d="M3 5h1v1h-1z"/><path fill="#1c1a33" d="M4 5h6v1h-6z"/><path fill="#b79bff" d="M10 5h1v1h-1z"/><path fill="#b79bff" d="M1 6h1v1h-1z"/><path fill="#1c1a33" d="M2 6h8v1h-8z"/><path fill="#b79bff" d="M10 6h1v1h-1z"/><path fill="#b79bff" d="M1 7h10v1h-10z"/><path fill="#6f54c4" d="M4 8h4v1h-4z"/><path fill="#b79bff" d="M3 9h6v1h-6z"/><path fill="#6f54c4" d="M2 10h8v1h-8z"/></svg><b>The workshop</b><span>home lab and code</span></a>
+        <a class="sign s-garden" href="#greenhouse"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#ffd98a" d="M3 0h1v2h-1z"/><path fill="#ffd98a" d="M3 10h1v2h-1z"/><path fill="#ffd98a" d="M5 0h1v2h-1z"/><path fill="#ffd98a" d="M5 10h1v2h-1z"/><path fill="#ffd98a" d="M8 0h1v2h-1z"/><path fill="#ffd98a" d="M8 10h1v2h-1z"/><path fill="#ffd98a" d="M0 3h2v1h-2z"/><path fill="#ffd98a" d="M10 3h2v1h-2z"/><path fill="#ffd98a" d="M0 5h2v1h-2z"/><path fill="#ffd98a" d="M10 5h2v1h-2z"/><path fill="#ffd98a" d="M0 8h2v1h-2z"/><path fill="#ffd98a" d="M10 8h2v1h-2z"/><path fill="#69d38b" d="M2 2h8v8h-8z"/><path fill="#2f8f5b" d="M3 3h6v6h-6z"/><path fill="#1c1a33" d="M4 4h4v4h-4z"/><path fill="#fff3dc" d="M4 4h1v1h-1z"/></svg><b>The bench</b><span>electronics and IoT</span></a>
+        <a class="sign s-sky" href="#observatory"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#ffd98a" d="M2 0h1v1h-1z"/><path fill="#ffd98a" d="M1 1h3v1h-3z"/><path fill="#b79bff" d="M8 1h2v1h-2z"/><path fill="#ffd98a" d="M2 2h1v1h-1z"/><path fill="#b79bff" d="M6 2h3v1h-3z"/><path fill="#6f54c4" d="M9 2h1v1h-1z"/><path fill="#b79bff" d="M5 3h4v1h-4z"/><path fill="#6f54c4" d="M9 3h1v1h-1z"/><path fill="#b79bff" d="M5 4h4v1h-4z"/><path fill="#6f54c4" d="M9 4h1v1h-1z"/><path fill="#ffd98a" d="M11 4h1v1h-1z"/><path fill="#b79bff" d="M5 5h5v1h-5z"/><path fill="#6f54c4" d="M10 5h1v1h-1z"/><path fill="#ffd98a" d="M1 6h1v1h-1z"/><path fill="#b79bff" d="M6 6h5v1h-5z"/><path fill="#6f54c4" d="M11 6h1v1h-1z"/><path fill="#6f54c4" d="M7 7h4v1h-4z"/><path fill="#ffd98a" d="M11 8h1v1h-1z"/><path fill="#7fd4ff" d="M0 9h2v1h-2z"/><path fill="#7fd4ff" d="M3 9h9v1h-9z"/><path fill="#7fd4ff" d="M1 10h3v1h-3z"/><path fill="#3a6fd0" d="M4 10h3v1h-3z"/><path fill="#7fd4ff" d="M7 10h4v1h-4z"/><path fill="#7fd4ff" d="M2 11h8v1h-8z"/></svg><b>The observatory</b><span>physics and old skies</span></a>
+        <a class="sign s-shop" href="#workshop"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#b79bff" d="M1 1h10v1h-10z"/><path fill="#b79bff" d="M1 2h1v1h-1z"/><path fill="#1c1a33" d="M2 2h8v1h-8z"/><path fill="#b79bff" d="M10 2h1v1h-1z"/><path fill="#b79bff" d="M1 3h1v1h-1z"/><path fill="#1c1a33" d="M2 3h1v1h-1z"/><path fill="#69d38b" d="M3 3h1v1h-1z"/><path fill="#1c1a33" d="M4 3h6v1h-6z"/><path fill="#b79bff" d="M10 3h1v1h-1z"/><path fill="#b79bff" d="M1 4h1v1h-1z"/><path fill="#1c1a33" d="M2 4h2v1h-2z"/><path fill="#69d38b" d="M4 4h1v1h-1z"/><path fill="#1c1a33" d="M5 4h1v1h-1z"/><path fill="#ffd98a" d="M6 4h2v1h-2z"/><path fill="#1c1a33" d="M8 4h2v1h-2z"/><path fill="#b79bff" d="M10 4h1v1h-1z"/><path fill="#b79bff" d="M1 5h1v1h-1z"/><path fill="#1c1a33" d="M2 5h1v1h-1z"/><path fill="#69d38b" d="M3 5h1v1h-1z"/><path fill="#1c1a33" d="M4 5h6v1h-6z"/><path fill="#b79bff" d="M10 5h1v1h-1z"/><path fill="#b79bff" d="M1 6h1v1h-1z"/><path fill="#1c1a33" d="M2 6h8v1h-8z"/><path fill="#b79bff" d="M10 6h1v1h-1z"/><path fill="#b79bff" d="M1 7h10v1h-10z"/><path fill="#6f54c4" d="M4 8h4v1h-4z"/><path fill="#b79bff" d="M3 9h6v1h-6z"/><path fill="#6f54c4" d="M2 10h8v1h-8z"/></svg><b>The workshop</b><span>agents and robotics</span></a>
         <a class="sign s-desk" href="#helpdesk"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#fff3dc" d="M2 1h8v1h-8z"/><path fill="#fff3dc" d="M2 2h1v1h-1z"/><path fill="#3a6fd0" d="M3 2h6v1h-6z"/><path fill="#fff3dc" d="M9 2h1v1h-1z"/><path fill="#fff3dc" d="M2 3h1v1h-1z"/><path fill="#3a6fd0" d="M3 3h1v1h-1z"/><path fill="#fff3dc" d="M4 3h4v1h-4z"/><path fill="#3a6fd0" d="M8 3h1v1h-1z"/><path fill="#fff3dc" d="M9 3h1v1h-1z"/><path fill="#fff3dc" d="M2 4h1v1h-1z"/><path fill="#3a6fd0" d="M3 4h1v1h-1z"/><path fill="#fff3dc" d="M4 4h1v1h-1z"/><path fill="#ff6f6f" d="M5 4h2v1h-2z"/><path fill="#fff3dc" d="M7 4h1v1h-1z"/><path fill="#3a6fd0" d="M8 4h1v1h-1z"/><path fill="#fff3dc" d="M9 4h1v1h-1z"/><path fill="#fff3dc" d="M2 5h1v1h-1z"/><path fill="#3a6fd0" d="M3 5h1v1h-1z"/><path fill="#fff3dc" d="M4 5h1v1h-1z"/><path fill="#ff6f6f" d="M5 5h2v1h-2z"/><path fill="#fff3dc" d="M7 5h1v1h-1z"/><path fill="#3a6fd0" d="M8 5h1v1h-1z"/><path fill="#fff3dc" d="M9 5h1v1h-1z"/><path fill="#fff3dc" d="M2 6h1v1h-1z"/><path fill="#3a6fd0" d="M3 6h1v1h-1z"/><path fill="#fff3dc" d="M4 6h4v1h-4z"/><path fill="#3a6fd0" d="M8 6h1v1h-1z"/><path fill="#fff3dc" d="M9 6h1v1h-1z"/><path fill="#fff3dc" d="M2 7h1v1h-1z"/><path fill="#3a6fd0" d="M3 7h1v1h-1z"/><path fill="#fff3dc" d="M4 7h1v1h-1z"/><path fill="#ff6f6f" d="M5 7h2v1h-2z"/><path fill="#fff3dc" d="M7 7h1v1h-1z"/><path fill="#3a6fd0" d="M8 7h1v1h-1z"/><path fill="#fff3dc" d="M9 7h1v1h-1z"/><path fill="#fff3dc" d="M2 8h1v1h-1z"/><path fill="#3a6fd0" d="M3 8h6v1h-6z"/><path fill="#fff3dc" d="M9 8h1v1h-1z"/><path fill="#fff3dc" d="M2 9h3v1h-3z"/><path fill="#1c1a33" d="M5 9h2v1h-2z"/><path fill="#fff3dc" d="M7 9h3v1h-3z"/><path fill="#fff3dc" d="M2 10h8v1h-8z"/></svg><b>The help desk</b><span>apps for worried moments</span></a>
         <a class="sign s-route" href="#work"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#fff3dc" d="M1 2h7v1h-7z"/><path fill="#fff3dc" d="M1 3h2v1h-2z"/><path fill="#ff986f" d="M3 3h3v1h-3z"/><path fill="#fff3dc" d="M6 3h2v1h-2z"/><path fill="#7fd4ff" d="M8 3h3v1h-3z"/><path fill="#fff3dc" d="M1 4h2v1h-2z"/><path fill="#ff986f" d="M3 4h1v1h-1z"/><path fill="#ffd98a" d="M4 4h1v1h-1z"/><path fill="#ff986f" d="M5 4h1v1h-1z"/><path fill="#fff3dc" d="M6 4h2v1h-2z"/><path fill="#7fd4ff" d="M8 4h3v1h-3z"/><path fill="#fff3dc" d="M1 5h2v1h-2z"/><path fill="#ff986f" d="M3 5h3v1h-3z"/><path fill="#fff3dc" d="M6 5h6v1h-6z"/><path fill="#fff3dc" d="M1 6h10v1h-10z"/><path fill="#ffd98a" d="M11 6h1v1h-1z"/><path fill="#c55f3c" d="M1 7h11v1h-11z"/><path fill="#1c1a33" d="M2 8h3v1h-3z"/><path fill="#1c1a33" d="M8 8h3v1h-3z"/><path fill="#1c1a33" d="M2 9h1v1h-1z"/><path fill="#fff3dc" d="M3 9h1v1h-1z"/><path fill="#1c1a33" d="M4 9h1v1h-1z"/><path fill="#1c1a33" d="M8 9h1v1h-1z"/><path fill="#fff3dc" d="M9 9h1v1h-1z"/><path fill="#1c1a33" d="M10 9h1v1h-1z"/><path fill="#1c1a33" d="M2 10h3v1h-3z"/><path fill="#1c1a33" d="M8 10h3v1h-3z"/></svg><b>The route</b><span>my day job</span></a>
       </div>
@@ -67,15 +69,32 @@
     <div class="wrap resume">
       <div class="thread" aria-hidden="true"><i></i></div>
       <section id="town" aria-labelledby="town-title">
-        <div class="section-title"><h2 id="town-title">Around town</h2><p class="hint">Things I make when nobody asks me to.</p></div>
-        <p class="lead-in">I started with electronics in Bengaluru, and now I build from Almere, in the Netherlands. I take on problems that arrive without a map, and I stay until they work and other people can run them.</p>
-        <div class="stop" id="observatory"><div class="place"><span class="plate"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#ffd98a" d="M2 0h1v1h-1z"/><path fill="#ffd98a" d="M1 1h3v1h-3z"/><path fill="#b79bff" d="M8 1h2v1h-2z"/><path fill="#ffd98a" d="M2 2h1v1h-1z"/><path fill="#b79bff" d="M6 2h3v1h-3z"/><path fill="#6f54c4" d="M9 2h1v1h-1z"/><path fill="#b79bff" d="M5 3h4v1h-4z"/><path fill="#6f54c4" d="M9 3h1v1h-1z"/><path fill="#b79bff" d="M5 4h4v1h-4z"/><path fill="#6f54c4" d="M9 4h1v1h-1z"/><path fill="#ffd98a" d="M11 4h1v1h-1z"/><path fill="#b79bff" d="M5 5h5v1h-5z"/><path fill="#6f54c4" d="M10 5h1v1h-1z"/><path fill="#ffd98a" d="M1 6h1v1h-1z"/><path fill="#b79bff" d="M6 6h5v1h-5z"/><path fill="#6f54c4" d="M11 6h1v1h-1z"/><path fill="#6f54c4" d="M7 7h4v1h-4z"/><path fill="#ffd98a" d="M11 8h1v1h-1z"/><path fill="#7fd4ff" d="M0 9h2v1h-2z"/><path fill="#7fd4ff" d="M3 9h9v1h-9z"/><path fill="#7fd4ff" d="M1 10h3v1h-3z"/><path fill="#3a6fd0" d="M4 10h3v1h-3z"/><path fill="#7fd4ff" d="M7 10h4v1h-4z"/><path fill="#7fd4ff" d="M2 11h8v1h-8z"/></svg></span><div><h3>The observatory</h3><p>Where I draw what old Sanskrit texts say the universe looks like.</p></div></div>
-          <article class="feature row flip" id="brahmanda" aria-labelledby="brahmanda-heading">
+        <div class="section-title"><h2 id="town-title">What I build</h2><p class="hint">Four interests, from the degree I started with to what I’m learning now.</p></div>
+        <p class="lead-in">My first degree was in electronics and my second in computer applications. I’ve moved between the physical and the digital ever since: boards and sensors, servers and agents, and the physics underneath. I take on problems that arrive without a map, and I stay until they work and other people can run them.</p>
+        <div class="stop" id="greenhouse"><div class="place"><span class="plate"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#ffd98a" d="M3 0h1v2h-1z"/><path fill="#ffd98a" d="M3 10h1v2h-1z"/><path fill="#ffd98a" d="M5 0h1v2h-1z"/><path fill="#ffd98a" d="M5 10h1v2h-1z"/><path fill="#ffd98a" d="M8 0h1v2h-1z"/><path fill="#ffd98a" d="M8 10h1v2h-1z"/><path fill="#ffd98a" d="M0 3h2v1h-2z"/><path fill="#ffd98a" d="M10 3h2v1h-2z"/><path fill="#ffd98a" d="M0 5h2v1h-2z"/><path fill="#ffd98a" d="M10 5h2v1h-2z"/><path fill="#ffd98a" d="M0 8h2v1h-2z"/><path fill="#ffd98a" d="M10 8h2v1h-2z"/><path fill="#69d38b" d="M2 2h8v8h-8z"/><path fill="#2f8f5b" d="M3 3h6v6h-6z"/><path fill="#1c1a33" d="M4 4h4v4h-4z"/><path fill="#fff3dc" d="M4 4h1v1h-1z"/></svg></span><div><h3>The bench</h3><p>Electronics, sensors and connected devices.</p></div></div>
+          <article class="row item">
+            <div class="lab" data-lab="circuit"><canvas aria-hidden="true"></canvas><div class="lab-controls" role="group" aria-label="Sensors in the circuit drawing" hidden></div><p class="lab-say" role="status">A drawing of the parts I like to work with.</p></div>
+            <div class="words"><h4>Where I started</h4><p>I studied electronics before I wrote software for a living, and I never put the soldering iron down. I work with Arduino and Raspberry Pi boards, sensors, ICs and circuit boards.</p></div>
+          </article>
+          <article class="row flip item" id="garden">
+          <div class="scenery grow-bed" data-scene="garden">
+            <img loading="lazy" src="assets/garden.webp" alt="" width="660" height="569">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="words">
+            <h4>An indoor garden, wired up</h4>
+            <p>pH, temperature, nutrient and water-level sensors feed a Python service and a live Django dashboard.</p>
+            <p>I built <a href="https://github.com/datareaper247/sensor-replay">Sensor replay<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> in Kotlin. It uses sample data to show how late readings fill gaps in the history.</p>
+          </div>
+        </article>
+          <dl class="roots"><div><dt>Foundation</dt><dd>B.Sc. in Electronics, Jain University, Bengaluru.</dd></div><div><dt>Hands-on</dt><dd>Arduino, Raspberry Pi, sensors, ICs, circuit boards and soldering.</dd></div><div><dt>At work</dt><dd>More than four years at Texas Instruments, including work on its global online chip store.</dd></div></dl></div>
+        <div class="stop" id="observatory"><div class="place"><span class="plate"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#ffd98a" d="M2 0h1v1h-1z"/><path fill="#ffd98a" d="M1 1h3v1h-3z"/><path fill="#b79bff" d="M8 1h2v1h-2z"/><path fill="#ffd98a" d="M2 2h1v1h-1z"/><path fill="#b79bff" d="M6 2h3v1h-3z"/><path fill="#6f54c4" d="M9 2h1v1h-1z"/><path fill="#b79bff" d="M5 3h4v1h-4z"/><path fill="#6f54c4" d="M9 3h1v1h-1z"/><path fill="#b79bff" d="M5 4h4v1h-4z"/><path fill="#6f54c4" d="M9 4h1v1h-1z"/><path fill="#ffd98a" d="M11 4h1v1h-1z"/><path fill="#b79bff" d="M5 5h5v1h-5z"/><path fill="#6f54c4" d="M10 5h1v1h-1z"/><path fill="#ffd98a" d="M1 6h1v1h-1z"/><path fill="#b79bff" d="M6 6h5v1h-5z"/><path fill="#6f54c4" d="M11 6h1v1h-1z"/><path fill="#6f54c4" d="M7 7h4v1h-4z"/><path fill="#ffd98a" d="M11 8h1v1h-1z"/><path fill="#7fd4ff" d="M0 9h2v1h-2z"/><path fill="#7fd4ff" d="M3 9h9v1h-9z"/><path fill="#7fd4ff" d="M1 10h3v1h-3z"/><path fill="#3a6fd0" d="M4 10h3v1h-3z"/><path fill="#7fd4ff" d="M7 10h4v1h-4z"/><path fill="#7fd4ff" d="M2 11h8v1h-8z"/></svg></span><div><h3>The observatory</h3><p>Physics, fundamental science and very old questions.</p></div></div>
+          <article class="feature row flip item" id="brahmanda" aria-labelledby="brahmanda-heading">
             <a class="art sky" href="assets/screens/brahmanda-rings.webp" aria-label="View Brahmāṇḍa gallery"><span class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><img src="assets/rings-sky.webp" alt="" width="930" height="650" loading="lazy"></a>
             <div class="words">
-              <h3 id="brahmanda-heading">Brahmāṇḍa</h3>
+              <h4 id="brahmanda-heading">Brahmāṇḍa</h4>
               <p class="what">A 3D atlas of the universe as Sanskrit texts describe it.</p>
-              <p>Drawing a verse in 3D means inventing what it leaves out. I marked every claim as stated, worked out or chosen, and added a switch that hides the guesswork.</p>
+              <p>My interest in physics and the fundamental sciences led me here. Drawing a verse in 3D means inventing what it leaves out. I marked every claim as stated, worked out or chosen, and added a switch that hides the guesswork.</p>
               <figure class="quote"><blockquote>Who verily knows and who can here declare it, whence it was born and whence comes this creation?</blockquote><figcaption>Rig Veda 10.129, translated by Ralph T. H. Griffith. The atlas keeps that doubt visible.</figcaption></figure>
               <p class="stack">Built with TypeScript, Three.js and GLSL.</p>
               <div class="links"><a href="https://datareaper247.github.io/brahmanda/">Open the atlas</a> <a href="https://github.com/datareaper247/brahmanda">Source</a> <button type="button" class="view" aria-label="View 12 screens for Brahmāṇḍa" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg> 12 screens</button></div>
@@ -95,12 +114,71 @@
                 <a href="assets/screens/brahmanda-om.webp" data-caption="Waking, from the Māṇḍūkya Upaniṣad. The flower closes for dreaming and deep sleep, and is gone in the fourth state." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Follow one syllable</a>
               </div>
             </div>
-          </article></div>
+          </article>
+          <article class="row item">
+            <div class="lab" data-lab="slit"><canvas aria-hidden="true"></canvas><div class="lab-controls" role="group" aria-label="Double-slit simulation" hidden></div><p class="lab-say" role="status">Two slits, one screen: particles land one at a time and slowly build up stripes.</p></div>
+            <div class="words"><h4>One particle at a time</h4><p>In the double-slit experiment, each particle lands in one spot, seemingly at random. Together they draw stripes that only waves should make. Quantum physics is full of results like this, and it’s why I keep reading.</p><p class="stack">A small simulation of the double-slit experiment, running in your browser.</p></div>
+          </article>
+          <dl class="roots"><div><dt>Interests</dt><dd>Physics, quantum physics and the fundamental sciences.</dd></div><div><dt>What I made</dt><dd>Brahmāṇḍa, with every claim marked as stated, worked out or chosen.</dd></div></dl></div>
+        <div class="stop" id="workshop"><div class="place"><span class="plate"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#b79bff" d="M1 1h10v1h-10z"/><path fill="#b79bff" d="M1 2h1v1h-1z"/><path fill="#1c1a33" d="M2 2h8v1h-8z"/><path fill="#b79bff" d="M10 2h1v1h-1z"/><path fill="#b79bff" d="M1 3h1v1h-1z"/><path fill="#1c1a33" d="M2 3h1v1h-1z"/><path fill="#69d38b" d="M3 3h1v1h-1z"/><path fill="#1c1a33" d="M4 3h6v1h-6z"/><path fill="#b79bff" d="M10 3h1v1h-1z"/><path fill="#b79bff" d="M1 4h1v1h-1z"/><path fill="#1c1a33" d="M2 4h2v1h-2z"/><path fill="#69d38b" d="M4 4h1v1h-1z"/><path fill="#1c1a33" d="M5 4h1v1h-1z"/><path fill="#ffd98a" d="M6 4h2v1h-2z"/><path fill="#1c1a33" d="M8 4h2v1h-2z"/><path fill="#b79bff" d="M10 4h1v1h-1z"/><path fill="#b79bff" d="M1 5h1v1h-1z"/><path fill="#1c1a33" d="M2 5h1v1h-1z"/><path fill="#69d38b" d="M3 5h1v1h-1z"/><path fill="#1c1a33" d="M4 5h6v1h-6z"/><path fill="#b79bff" d="M10 5h1v1h-1z"/><path fill="#b79bff" d="M1 6h1v1h-1z"/><path fill="#1c1a33" d="M2 6h8v1h-8z"/><path fill="#b79bff" d="M10 6h1v1h-1z"/><path fill="#b79bff" d="M1 7h10v1h-10z"/><path fill="#6f54c4" d="M4 8h4v1h-4z"/><path fill="#b79bff" d="M3 9h6v1h-6z"/><path fill="#6f54c4" d="M2 10h8v1h-8z"/></svg></span><div><h3>The workshop</h3><p>Agentic engineering and robotics, with a way to check the work.</p></div></div>
+          <article class="row item">
+            <div class="lab" data-lab="loop"><canvas aria-hidden="true"></canvas><div class="lab-controls" role="group" aria-label="Robot build and check drawing" hidden></div><p class="lab-say" role="status">A drawing of the loop: a robot reads the spec, builds a windmill and checks it against the spec.</p></div>
+            <div class="words"><h4>Spec, build, check</h4><p>With coding agents, I write the specification first, let the agent build from it, then check the result against it. Robotics draws me for a related reason: it’s software that has to act in the real world.</p></div>
+          </article>
+          <div class="row flip item"><div class="desk-frame"><div class="scenery desk" data-scene="workbench">
+              <img src="assets/workbench.webp" width="924" height="924" loading="lazy" alt="Pixel illustration of a programming desk overlooking the canal at night.">
+              <canvas aria-hidden="true"></canvas>
+            </div></div><div class="words">
+            <h4>My home lab</h4>
+            <ul class="points one"><li>A <strong>Proxmox server</strong> with LXC, Docker, separate networks, automated backups and monitoring.</li><li>A <strong>multi-agent setup</strong> with a model gateway, tracing and guardrails.</li><li><strong>Frigate</strong> for the home cameras.</li></ul>
+            <h5>Throwaway build machines</h5>
+            <ul class="points one"><li>Each GitHub Actions job gets a <strong>fresh Linux VM</strong> through Lima, with no host folders mounted.</li><li>I check that the runner and the VM <strong>are gone afterwards</strong>.</li></ul>
+          <div class="links"><a class="button" href="https://github.com/datareaper247?tab=repositories">All code on GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+          </div></div>
+          <dl class="roots"><div><dt>Learning</dt><dd>GitHub Certified: Agentic AI Developer, July 2026.</dd></div><div><dt>Hands-on</dt><dd>A multi-agent setup in my home lab, with a model gateway, tracing and guardrails.</dd></div><div><dt>At work</dt><dd>Built Atlas, a prototype that helps ReBound’s coding agents find service docs and recovery steps. I was then asked to lead the MVP.</dd></div></dl>
+          <div class="projects rows" id="projects">
+          <h4>More from the workshop</h4>
+          <a href="https://github.com/datareaper247/pg-restore-check">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+            <h5>pg-restore-check</h5>
+            <p>I restore a backup into a temporary PostgreSQL cluster and test whether records such as the last paid order survived.</p>
+            <span>Python, PostgreSQL</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+          <a href="https://github.com/datareaper247/independent-ci-verification">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></svg>
+            <h5>Independent CI checks</h5>
+            <p>A separate browser test caught a broken mobile menu after a green build. My verifier blocks merges on missing or skipped checks and changed commits.</p>
+            <span>Playwright, Python, GitHub Actions</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+          <a href="https://github.com/datareaper247/settlement-diff">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
+            <h5>Settlement diff</h5>
+            <p>Compare synthetic payment statements, replay a discrepancy and see which revision fixed it.</p>
+            <span>Java, Spring Boot, PostgreSQL</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+          <a href="https://github.com/datareaper247/agent-worker-recovery">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+            <h5>Agent worker recovery</h5>
+            <p>Eight threads race to take over an expired job. Only one wins, and an attempt number prevents the previous worker from overwriting the result.</p>
+            <span>Python, SQLite</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+          <a href="https://github.com/datareaper247/vendor-link">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+            <h5>Vendor Link</h5>
+            <p>On 20 synthetic cases, my supplier matcher found 6 of 16 known matches with no false links. The rest needed review.</p>
+            <span>Python, PostgreSQL, pg_trgm</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+        </div></div>
         <div class="stop" id="helpdesk"><div class="place"><span class="plate"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#fff3dc" d="M2 1h8v1h-8z"/><path fill="#fff3dc" d="M2 2h1v1h-1z"/><path fill="#3a6fd0" d="M3 2h6v1h-6z"/><path fill="#fff3dc" d="M9 2h1v1h-1z"/><path fill="#fff3dc" d="M2 3h1v1h-1z"/><path fill="#3a6fd0" d="M3 3h1v1h-1z"/><path fill="#fff3dc" d="M4 3h4v1h-4z"/><path fill="#3a6fd0" d="M8 3h1v1h-1z"/><path fill="#fff3dc" d="M9 3h1v1h-1z"/><path fill="#fff3dc" d="M2 4h1v1h-1z"/><path fill="#3a6fd0" d="M3 4h1v1h-1z"/><path fill="#fff3dc" d="M4 4h1v1h-1z"/><path fill="#ff6f6f" d="M5 4h2v1h-2z"/><path fill="#fff3dc" d="M7 4h1v1h-1z"/><path fill="#3a6fd0" d="M8 4h1v1h-1z"/><path fill="#fff3dc" d="M9 4h1v1h-1z"/><path fill="#fff3dc" d="M2 5h1v1h-1z"/><path fill="#3a6fd0" d="M3 5h1v1h-1z"/><path fill="#fff3dc" d="M4 5h1v1h-1z"/><path fill="#ff6f6f" d="M5 5h2v1h-2z"/><path fill="#fff3dc" d="M7 5h1v1h-1z"/><path fill="#3a6fd0" d="M8 5h1v1h-1z"/><path fill="#fff3dc" d="M9 5h1v1h-1z"/><path fill="#fff3dc" d="M2 6h1v1h-1z"/><path fill="#3a6fd0" d="M3 6h1v1h-1z"/><path fill="#fff3dc" d="M4 6h4v1h-4z"/><path fill="#3a6fd0" d="M8 6h1v1h-1z"/><path fill="#fff3dc" d="M9 6h1v1h-1z"/><path fill="#fff3dc" d="M2 7h1v1h-1z"/><path fill="#3a6fd0" d="M3 7h1v1h-1z"/><path fill="#fff3dc" d="M4 7h1v1h-1z"/><path fill="#ff6f6f" d="M5 7h2v1h-2z"/><path fill="#fff3dc" d="M7 7h1v1h-1z"/><path fill="#3a6fd0" d="M8 7h1v1h-1z"/><path fill="#fff3dc" d="M9 7h1v1h-1z"/><path fill="#fff3dc" d="M2 8h1v1h-1z"/><path fill="#3a6fd0" d="M3 8h6v1h-6z"/><path fill="#fff3dc" d="M9 8h1v1h-1z"/><path fill="#fff3dc" d="M2 9h3v1h-3z"/><path fill="#1c1a33" d="M5 9h2v1h-2z"/><path fill="#fff3dc" d="M7 9h3v1h-3z"/><path fill="#fff3dc" d="M2 10h8v1h-8z"/></svg></span><div><h3>The help desk</h3><p>Two apps for moments when a phone feels confusing or a message feels wrong.</p></div></div>
-          <article class="feature row" id="phone-lessons" aria-labelledby="phone-lessons-heading">
+          <article class="feature row flip item" id="phone-lessons" aria-labelledby="phone-lessons-heading">
             <a class="art phones" href="assets/screens/phone-keypad.webp" aria-label="View Phone Lessons gallery"><img class="phone" src="assets/screens/phone-keypad.webp" alt="" width="700" height="1349" loading="eager"><img class="phone" src="assets/screens/phone-camera.webp" alt="" width="700" height="1349" loading="eager"></a>
             <div class="words">
-              <h3 id="phone-lessons-heading">Phone Lessons</h3>
+              <h4 id="phone-lessons-heading">Phone Lessons</h4>
               <p class="what">An iPhone practice space for older adults.</p>
               <p>A missed tap reveals a hint. I built the lessons to work offline, so learners can practise calls, photos and scam checks without an account.</p>
               <p class="stack">Built with React Native, Expo and TypeScript.</p>
@@ -120,10 +198,10 @@
               </div>
             </div>
           </article>
-          <article class="feature row flip" id="scam-advisor" aria-labelledby="scam-advisor-heading">
+          <article class="feature row item" id="scam-advisor" aria-labelledby="scam-advisor-heading">
             <a class="art phones" href="assets/screens/scam-advisor-request.webp" aria-label="View Scam Advisor gallery"><img class="phone" src="assets/screens/scam-advisor-result.webp" alt="" width="860" height="1864" loading="eager"><img class="phone" src="assets/screens/scam-advisor-help.webp" alt="" width="860" height="1864" loading="eager"></a>
             <div class="words">
-              <h3 id="scam-advisor-heading">Scam Advisor</h3>
+              <h4 id="scam-advisor-heading">Scam Advisor</h4>
               <p class="what">Scam checks for links, messages and phone numbers.</p>
               <p>I built a shared Node.js API for web and mobile. The app explains suspicious wording and guides people who have already sent money.</p>
               <p class="stack">Built with React, Next.js, React Native and Fastify.</p>
@@ -138,73 +216,12 @@
               </div>
             </div>
           </article></div>
-        <div class="stop" id="greenhouse"><div class="place"><span class="plate"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#69d38b" d="M2 1h2v1h-2z"/><path fill="#69d38b" d="M8 1h2v1h-2z"/><path fill="#69d38b" d="M1 2h1v1h-1z"/><path fill="#2f8f5b" d="M2 2h2v1h-2z"/><path fill="#69d38b" d="M4 2h1v1h-1z"/><path fill="#69d38b" d="M7 2h1v1h-1z"/><path fill="#2f8f5b" d="M8 2h2v1h-2z"/><path fill="#69d38b" d="M10 2h1v1h-1z"/><path fill="#69d38b" d="M1 3h1v1h-1z"/><path fill="#2f8f5b" d="M2 3h3v1h-3z"/><path fill="#69d38b" d="M5 3h2v1h-2z"/><path fill="#2f8f5b" d="M7 3h3v1h-3z"/><path fill="#69d38b" d="M10 3h1v1h-1z"/><path fill="#69d38b" d="M2 4h1v1h-1z"/><path fill="#2f8f5b" d="M3 4h6v1h-6z"/><path fill="#69d38b" d="M9 4h1v1h-1z"/><path fill="#69d38b" d="M4 5h1v1h-1z"/><path fill="#2f8f5b" d="M5 5h2v1h-2z"/><path fill="#69d38b" d="M7 5h1v1h-1z"/><path fill="#2f8f5b" d="M5 6h2v1h-2z"/><path fill="#ff986f" d="M2 7h8v1h-8z"/><path fill="#c55f3c" d="M2 8h1v1h-1z"/><path fill="#ff986f" d="M3 8h6v1h-6z"/><path fill="#c55f3c" d="M9 8h1v1h-1z"/><path fill="#ff986f" d="M3 9h6v1h-6z"/><path fill="#c55f3c" d="M3 10h1v1h-1z"/><path fill="#ff986f" d="M4 10h4v1h-4z"/><path fill="#c55f3c" d="M8 10h1v1h-1z"/></svg></span><div><h3>The garden</h3><p>It grows indoors, in water, and reports on itself.</p></div></div>
-          <article class="row" id="garden">
-          <div class="scenery grow-bed" data-scene="garden">
-            <img loading="lazy" src="assets/garden.webp" alt="" width="660" height="569">
-            <canvas aria-hidden="true"></canvas>
-          </div>
-          <div class="words">
-            <h3>Sensors in the water</h3>
-            <p>In my hydroponic garden, sensors feed pH, temperature, nutrient and water levels to a Python service and a Django dashboard.</p>
-            <p>I built <a href="https://github.com/datareaper247/sensor-replay">Sensor replay<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> in Kotlin. It uses sample data to show how late readings fill gaps in the history.</p>
-          </div>
-        </article></div>
-        <div class="stop" id="workshop"><div class="place"><span class="plate"><svg class="px" aria-hidden="true" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#b79bff" d="M1 1h10v1h-10z"/><path fill="#b79bff" d="M1 2h1v1h-1z"/><path fill="#1c1a33" d="M2 2h8v1h-8z"/><path fill="#b79bff" d="M10 2h1v1h-1z"/><path fill="#b79bff" d="M1 3h1v1h-1z"/><path fill="#1c1a33" d="M2 3h1v1h-1z"/><path fill="#69d38b" d="M3 3h1v1h-1z"/><path fill="#1c1a33" d="M4 3h6v1h-6z"/><path fill="#b79bff" d="M10 3h1v1h-1z"/><path fill="#b79bff" d="M1 4h1v1h-1z"/><path fill="#1c1a33" d="M2 4h2v1h-2z"/><path fill="#69d38b" d="M4 4h1v1h-1z"/><path fill="#1c1a33" d="M5 4h1v1h-1z"/><path fill="#ffd98a" d="M6 4h2v1h-2z"/><path fill="#1c1a33" d="M8 4h2v1h-2z"/><path fill="#b79bff" d="M10 4h1v1h-1z"/><path fill="#b79bff" d="M1 5h1v1h-1z"/><path fill="#1c1a33" d="M2 5h1v1h-1z"/><path fill="#69d38b" d="M3 5h1v1h-1z"/><path fill="#1c1a33" d="M4 5h6v1h-6z"/><path fill="#b79bff" d="M10 5h1v1h-1z"/><path fill="#b79bff" d="M1 6h1v1h-1z"/><path fill="#1c1a33" d="M2 6h8v1h-8z"/><path fill="#b79bff" d="M10 6h1v1h-1z"/><path fill="#b79bff" d="M1 7h10v1h-10z"/><path fill="#6f54c4" d="M4 8h4v1h-4z"/><path fill="#b79bff" d="M3 9h6v1h-6z"/><path fill="#6f54c4" d="M2 10h8v1h-8z"/></svg></span><div><h3>The workshop</h3><p>A home server, throwaway machines and small tools that check my work.</p></div></div>
-          <div class="row flip"><div class="desk-frame"><div class="scenery desk" data-scene="workbench">
-              <img src="assets/workbench.webp" width="924" height="924" loading="lazy" alt="Pixel illustration of a programming desk overlooking the canal at night.">
-              <canvas aria-hidden="true"></canvas>
-            </div></div><div class="words">
-            <h4>My home lab</h4>
-            <ul class="points one"><li>A <strong>Proxmox server</strong> with LXC, Docker, separate networks, automated backups and monitoring.</li><li>A <strong>multi-agent setup</strong> with a model gateway, tracing and guardrails.</li><li><strong>Frigate</strong> for the home cameras.</li></ul>
-            <h4>Throwaway build machines</h4>
-            <ul class="points one"><li>Each GitHub Actions job gets a <strong>fresh Linux VM</strong> through Lima, with no host folders mounted.</li><li>I check that the runner and the VM <strong>are gone afterwards</strong>.</li></ul>
-          <div class="links"><a class="button" href="https://github.com/datareaper247?tab=repositories">All code on GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
-          </div></div>
-          <div class="projects rows" id="projects">
-          <h4>Also made at the bench</h4>
-          <a href="https://github.com/datareaper247/pg-restore-check">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
-            <h3>pg-restore-check</h3>
-            <p>I restore a backup into a temporary PostgreSQL cluster and test whether records such as the last paid order survived.</p>
-            <span>Python, PostgreSQL</span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-          <a href="https://github.com/datareaper247/independent-ci-verification">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></svg>
-            <h3>Independent CI checks</h3>
-            <p>A separate browser test caught a broken mobile menu after a green build. My verifier blocks merges on missing or skipped checks and changed commits.</p>
-            <span>Playwright, Python, GitHub Actions</span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-          <a href="https://github.com/datareaper247/settlement-diff">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
-            <h3>Settlement diff</h3>
-            <p>Compare synthetic payment statements, replay a discrepancy and see which revision fixed it.</p>
-            <span>Java, Spring Boot, PostgreSQL</span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-          <a href="https://github.com/datareaper247/agent-worker-recovery">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
-            <h3>Agent worker recovery</h3>
-            <p>Eight threads race to take over an expired job. Only one wins, and an attempt number prevents the previous worker from overwriting the result.</p>
-            <span>Python, SQLite</span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-          <a href="https://github.com/datareaper247/vendor-link">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
-            <h3>Vendor Link</h3>
-            <p>On 20 synthetic cases, my supplier matcher found 6 of 16 known matches with no false links. The rest needed review.</p>
-            <span>Python, PostgreSQL, pg_trgm</span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-        </div></div>
       </section>
       <section id="compass" aria-labelledby="compass-title">
         <div class="section-title"><h2 id="compass-title">How I work</h2><p class="hint">Six habits, each with a story behind it.</p></div>
         <ul class="habits">
           <li><a href="#billing"><span class="stamp c0" aria-hidden="true"></span><h3>Start where it’s unclear</h3><p>Billing reached me as a commercial brief. I agreed the rules with five departments, wrote most of the specifications and took it to production.</p><strong>4+ weeks of monthly Finance work became under 1</strong></a></li>
-          <li><a href="#reconciliation"><span class="stamp c12" aria-hidden="true"></span><h3>Bring data to the debate</h3><p>Lambda or ECS? I brought figures on event volumes, arrival times and processing windows, and the team agreed.</p><strong>The argument ended with evidence</strong></a></li>
+          <li><a href="#reconciliation"><span class="stamp c12" aria-hidden="true"></span><h3>Bring data to the debate</h3><p>Lambda or ECS? I brought figures on event volumes, arrival times and processing windows, and let them settle it.</p><strong>The team agreed on Lambda</strong></a></li>
           <li><a href="#on-call"><span class="stamp c9" aria-hidden="true"></span><h3>Plan for the bad day</h3><p>A feed can fail and retry alone, a repeated event can’t charge twice, and alerts show when charging goes wrong.</p><strong>Real charging errors caught as they happened</strong></a></li>
           <li><a href="#leadership"><span class="stamp c4" aria-hidden="true"></span><h3>Leave people stronger</h3><p>I teach, pair and write things down, so a service doesn’t depend on me being in the room.</p><strong>6+ engineers mentored across two squads</strong></a></li>
           <li><a href="#atlas"><span class="stamp c13" aria-hidden="true"></span><h3>Speak up early</h3><p>I suggested AI adoption in team retrospectives. It grew into a prototype, then a demo for the VP.</p><strong>Asked to lead the MVP</strong></a></li>
@@ -218,7 +235,8 @@
         <ol class="journey"><li><time>2012</time><strong>Electronics</strong><span>B.Sc. at Jain University, Bengaluru</span></li><li><time>2015</time><strong>Computers</strong><span>Master of Computer Applications, R. V. College of Engineering, Bengaluru</span></li><li><time>2018</time><strong>Texas Instruments</strong><span>Intern, then application developer, then the global online store</span></li><li><time>2022</time><strong>The Netherlands</strong><span>ReBound in Utrecht, starting with labels and carriers</span></li><li><time>2025</time><strong>First Mile</strong><span>Helped set up a new squad and became its acting tech lead</span></li><li><time>2026</time><strong>Agents</strong><span>GitHub Certified: Agentic AI Developer</span></li></ol>
       </section>
       <section id="work" aria-labelledby="work-title">
-        <div class="section-title"><h2 id="work-title">My day job</h2><p class="aside">Over eight years in logistics and e-commerce. Open whichever story catches your eye. <a href="https://www.linkedin.com/in/ashwinspurohit/">LinkedIn</a> has the formal version.</p><button hidden id="expand"><span>Expand all</span> <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5" /><path d="m7 9 5-5 5 5" /></svg><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 20 5-5 5 5" /><path d="m7 4 5 5 5-5" /></svg></button></div>
+        <div class="section-title"><h2 id="work-title">My day job</h2><p class="aside">Open whichever story catches your eye. <a href="https://www.linkedin.com/in/ashwinspurohit/">LinkedIn</a> has the formal version.</p><button hidden id="expand"><span>Expand all</span> <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5" /><path d="m7 9 5-5 5 5" /></svg><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 20 5-5 5 5" /><path d="m7 4 5 5 5-5" /></svg></button></div>
+        <ul class="figures"><li><b>8+ years</b> <span>in logistics and e-commerce</span></li><li><b>50+ carriers</b> <span>in 30+ countries, on one platform</span></li><li><b>4+ weeks to under 1</b> <span>of Finance’s monthly billing work</span></li><li><b>Fortnightly to daily</b> <span>releases for Texas Instruments’ online store</span></li></ul>
         <div id="experience">
         <article class="employer rebound" id="rebound" aria-labelledby="rebound-title">
           <div class="employer-title"><div class="scenery cityscape" data-scene="utrecht">
@@ -334,6 +352,7 @@
         <div class="section-title"><h2 id="skills-title">The toolbox</h2><button hidden id="tools" aria-expanded="false" aria-controls="skills-list"><span>All tools</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
         <dl id="skills-list">
             <div><dt>Languages</dt><dd>Java 8 to 21, TypeScript, JavaScript, Python<span class="additional">, SQL, C#, Kotlin (personal projects)</span></dd><dd class="example"><a href="#labels" aria-label="See languages at work">See it at work</a></dd></div>
+            <div><dt>Electronics and IoT</dt><dd>Arduino, Raspberry Pi, sensors, ICs, circuit boards, soldering</dd><dd class="example"><a href="#greenhouse" aria-label="See the bench: electronics and IoT">See the bench</a></dd></div>
             <div><dt>Backend and APIs</dt><dd>Spring Boot, Node.js, GraphQL, REST<span class="additional">, Spring MVC, Spring Cloud Function, Spring Security, Spring Data JPA, Hibernate, Maven, Fastify, Django, SOAP, OpenAPI</span></dd><dd class="example"><a href="#routing" aria-label="See backend and apis at work">See it at work</a></dd></div>
             <div><dt>Architecture</dt><dd>Event-driven and serverless systems, microservices, domain-driven design<span class="additional">, distributed systems, Kafka-style event streaming with Kinesis, API gateways, load balancing, asynchronous processing, idempotency, retries and DLQs, fault isolation, circuit breakers, caching, design patterns, performance engineering, NFRs, ADRs</span></dd><dd class="example"><a href="#reconciliation" aria-label="See architecture at work">See it at work</a></dd></div>
             <div><dt>Cloud</dt><dd>AWS Lambda, ECS Fargate, SQS, EventBridge<span class="additional">, EC2, SNS, Kinesis, Firehose, Glue, Athena, RDS, S3, KMS, CloudFormation, CDK, GCP, Azure, Docker, Linux, Kubernetes (home lab)</span></dd><dd class="example"><a href="#infrastructure" aria-label="See cloud at work">See it at work</a></dd></div>
@@ -357,7 +376,7 @@
     <div class="wrap">
       <h2>Come and say hello</h2>
       <p class="print-only">linkedin.com/in/ashwinspurohit, github.com/datareaper247</p>
-      <p>Building something, curious about the atlas, or just like plants? Send me a note on LinkedIn.</p>
+      <p>Working on devices, agents, logistics or something harder to name? Send me a note on LinkedIn.</p>
       <div class="actions">
         <a class="button primary" href="https://www.linkedin.com/in/ashwinspurohit/">Connect on LinkedIn</a>
       </div>

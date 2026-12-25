@@ -1,12 +1,19 @@
 # Ashwin Purohit
 
-> Software engineer and maker in Almere, Netherlands. Draws old universes in 3D, grows plants in water and helps parcels find their way home.
+> Senior Software Engineer and acting tech lead in Almere, Netherlands. Has gone from soldering circuits to designing cloud systems and still does both.
+
+## Interests and background
+- Electronics and IoT: B.Sc. in Electronics (Jain University); Arduino, Raspberry Pi, sensors, ICs, circuit boards, soldering.
+- Physics, quantum physics and the fundamental sciences.
+- Agentic engineering and robotics: GitHub Certified: Agentic AI Developer (July 2026); built Atlas, a prototype that helps coding agents find service docs and recovery steps, then asked to lead the MVP.
+- Also holds a Master of Computer Applications (R. V. College of Engineering).
 
 ## Personal projects
 - Brahmāṇḍa: a 3D atlas of the universe as Sanskrit texts describe it. https://datareaper247.github.io/brahmanda/
 - Phone Lessons: an offline iPhone practice app for older adults.
 - Scam Advisor: checks suspicious links, messages and phone numbers.
-- An indoor hydroponic garden with sensors, and a Proxmox home lab.
+- An indoor hydroponic garden: pH, temperature, nutrient and water-level sensors, a Python service and a Django dashboard.
+- A Proxmox home lab with a multi-agent setup.
 
 ## Work
 - Senior Software Engineer at ReBound (Utrecht) since September 2022, joined as Full Stack Engineer; acting tech lead of the First Mile squad.

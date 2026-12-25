@@ -242,7 +242,7 @@ if (typeof gallery.showModal === 'function') {
   for (const project of document.querySelectorAll('.feature')) {
     const links = [...project.querySelectorAll('.shots a')];
     const shortcuts = project.querySelector('.shortcuts');
-    const name = project.querySelector('h3').textContent;
+    const name = project.querySelector('h4').textContent;
     links.forEach((link, i) => {
       if (!link.dataset.jump) return;
       const button = document.createElement('button');

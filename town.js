@@ -33,6 +33,16 @@
   tell();
   setInterval(tell, 30000);
 
+  // A place's icon wakes as you reach it, and the results draw their line, once.
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.closest('.stop,.figures').classList.add('here');
+      seen.unobserve(entry.target);
+    }), {rootMargin: '0px 0px -25% 0px'});
+    document.querySelectorAll('.stop>.place,.figures').forEach(el => seen.observe(el));
+  }
+
   // The launch sails the route as you read it, and each stop it passes lights up.
   const voyage = document.querySelector('.voyage');
   if (!voyage) return;
