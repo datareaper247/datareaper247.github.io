@@ -70,7 +70,7 @@ function revealTopic(hash) {
 }
 document.querySelectorAll('.example a').forEach(link => {
   link.addEventListener('click', event => {
-    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) revealTopic(link.hash);
+    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) requestAnimationFrame(() => revealTopic(link.hash));
   });
 });
 window.addEventListener('hashchange', () => revealTopic(location.hash));

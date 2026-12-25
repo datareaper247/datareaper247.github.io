@@ -33,18 +33,25 @@
   tell();
   setInterval(tell, 30000);
 
-  // Sections rise in once. Anything already on screen is left alone.
-  if (calm.matches || !('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) {
-      e.target.classList.add('shown');
-      observer.unobserve(e.target);
-    }
-  }, {rootMargin: '0px 0px -8% 0px'});
-  for (const item of document.querySelectorAll('.journey li,.employer-title,.feature,.garden,.bench,.place,.projects a')) {
-    if (item.getBoundingClientRect().top < innerHeight) continue;
-    item.classList.add('reveal');
-    observer.observe(item);
+  // The launch sails the route as you read it, and each stop it passes lights up.
+  const voyage = document.querySelector('.voyage');
+  if (!voyage) return;
+  const boat = voyage.querySelector('img');
+  const stops = [...document.querySelectorAll('.journey li')];
+  const road = document.querySelector('#road');
+  function sail() {
+    const still = calm.matches || document.querySelector('#still-scenes')?.checked;
+    const box = road.getBoundingClientRect();
+    const p = still ? 1 : Math.min(1, Math.max(0, (innerHeight * .9 - box.top) / (box.height * .9)));
+    boat.style.setProperty('--sail', (voyage.clientWidth - boat.offsetWidth) * p + 'px');
+    const stacked = matchMedia('(max-width: 760px)').matches;
+    stops.forEach((stop, i) => stop.classList.toggle('passed', stacked
+      ? still || stop.getBoundingClientRect().top < innerHeight * .65
+      : p >= i / stops.length));
   }
-  addEventListener('beforeprint', () => document.querySelectorAll('.reveal').forEach(e => e.classList.add('shown')));
+  addEventListener('scroll', sail, {passive: true});
+  addEventListener('resize', sail);
+  calm.addEventListener('change', sail);
+  document.querySelector('#still-scenes')?.addEventListener('change', sail);
+  sail();
 })();

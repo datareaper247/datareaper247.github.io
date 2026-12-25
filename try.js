@@ -40,7 +40,7 @@
     const parcel = document.createElement('i');
     parcel.textContent = id;
     lane.append(parcel);
-    const far = lane.clientWidth - 34;
+    const far = lane.clientWidth - 40;
     const run = parcel.animate(
       [0, .333, .333, .667, .667, 1].map((x, i) => ({transform: `translateX(${far * x}px)`, offset: [0, .28, .36, .64, .72, 1][i]})),
       {duration: 2200, delay, easing: 'ease-in-out', fill: 'both'});
