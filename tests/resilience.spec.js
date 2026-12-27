@@ -9,6 +9,7 @@ test('a failed artwork import leaves the menu, gallery and other labs usable', a
   await blocked;
   await expect(page.locator('#rhythm .view img')).toBeVisible();
   await expect(page.locator('#rhythm .controls')).toBeHidden();
+  await expect(page.locator('#rhythm .controls')).toHaveCSS('display', 'none');
   await expect(page.locator('#rhythm .say')).toBeHidden();
   await page.locator('#brahmanda button.gallery-open').click();
   await expect(page.locator('#screen-list button')).toHaveCount(12);
@@ -65,6 +66,18 @@ test('the rhythm module loads near the observatory', async ({page}) => {
   await expect(page.locator('#rhythm .controls')).toBeVisible();
   expect(scripts).toContain('/js/labs/rhythm.js');
   expect(scripts).not.toContain('/js/conveyor.js');
+});
+
+test('loading beat controls after the work highlights keeps the gallery in place', async ({page}) => {
+  await page.goto('/#work');
+  const picture = page.locator('#brahmanda .view-open');
+  await expect(picture).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const position = () => picture.evaluate(link => link.getBoundingClientRect().top + window.scrollY);
+  const before = await position();
+  await picture.scrollIntoViewIfNeeded();
+  await expect(page.locator('#rhythm .controls')).toBeVisible();
+  expect(Math.abs((await position()) - before)).toBeLessThan(2);
 });
 
 test('mobile smoke test for the demo, pause controls and gallery', async ({page}) => {

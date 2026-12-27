@@ -217,6 +217,10 @@
 .music h3 { line-height: 1.04; }
 .music p, #compass p + p { margin-top: var(--s2); }
 .music .controls p, .music .say, .more-atlas p, #compass p + p { color: var(--muted); }
+/* Let the lazy controls take their natural space without moving the next gallery. */
+@media screen {
+  .music .controls.pending[hidden] { display: block !important; visibility: hidden; }
+}
 .music .controls p { line-height: 1.45; }
 .beats { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 7px; margin-block: 18px; }
 .beats button { display: flex; align-items: center; justify-content: flex-end; flex-direction: column; gap: 7px; font-size: 15px; line-height: 1; background: var(--ink); color: var(--water); border: 1px solid var(--rule); border-bottom: 3px solid currentColor; padding: 9px 0; height: 70px; }
