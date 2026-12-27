@@ -54,7 +54,8 @@ test('the town sign leads to four work highlights', async ({page}) => {
   const cards = page.locator('#work .strengths > li > a:visible');
   await expect(cards).toHaveCount(4);
   const links = await cards.evaluateAll(items => items.map(item => item.pathname + item.hash));
-  expect(links.sort()).toEqual(['/work/#billing', '/work/#coordination', '/work/#labels', '/work/#releases']);
+  await expect(page.locator('#road a[href="work/#coordination"]')).toBeVisible();
+  expect(links.sort()).toEqual(['/work/#billing', '/work/#commerce', '/work/#labels', '/work/#releases']);
 });
 
 test('keyboard navigation through the phone menu lands on the same highlights', async ({page}) => {
@@ -77,7 +78,7 @@ test('both shortcuts are accessible in the phone introduction', async ({page}) =
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/');
   const intro = page.locator('.hero-words');
-  const highlights = intro.getByRole('link', {name: 'Work highlights'});
+  const highlights = intro.getByRole('link', {name: 'Selected work'});
   const demo = intro.getByRole('link', {name: 'Try the parcel demo'});
   await expect(highlights).toBeInViewport({ratio: 1});
   await expect(demo).toBeInViewport({ratio: 1});
@@ -88,6 +89,14 @@ test('both shortcuts are accessible in the phone introduction', async ({page}) =
   await demo.click();
   await expect(page).toHaveURL('/work/#try-it');
   await expectClearLanding(page.locator('#try-it h4'));
+});
+
+test('a direct project link opens its native drawer', async ({page}) => {
+  await page.goto('/#phone-lessons');
+  const drawer = page.locator('#helpdesk');
+  await expect(drawer).toHaveAttribute('open', '');
+  await expect(page.locator('#phone-lessons')).toBeInViewport();
+  await expect(page.locator('#phone-lessons .view img').first()).toBeVisible();
 });
 
 test('all 24 stories and the parcel demo remain in both indexes', async ({page}) => {

@@ -9,6 +9,7 @@
 - Also holds a Master of Computer Applications (R. V. College of Engineering).
 
 ## Personal projects
+- Eight beats, 256 patterns. An interactive flower inspired by the Sanskrit metre chapter of Brahmāṇḍa. https://datareaper247.github.io/#rhythm
 - Brahmāṇḍa, a universe you can walk through, drawn from Sanskrit texts. https://datareaper247.github.io/brahmanda/
 - Phone Lessons: an offline iPhone practice app for older adults.
 - Scam Advisor is a pre-launch tool for checking suspicious links and messages.

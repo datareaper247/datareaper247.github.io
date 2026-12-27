@@ -46,11 +46,9 @@
         <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
       </button>
       <nav id="sections" aria-label="Main">
+        <a href="#work">Selected work</a>
         <a href="#build">What I build</a>
-        <a href="#work">My day job</a>
-        <a href="#code">Code</a>
-        <a href="#compass">How I work</a>
-        <a href="#road">The road here</a>
+        <a href="#road">About me</a>
         <a href="https://github.com/datareaper247">GitHub<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
       </nav>
       <a class="button button-main say-hello" href="https://www.linkedin.com/in/ashwinspurohit/">LinkedIn<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
@@ -69,10 +67,10 @@
       <div class="wrap hero-words">
         <h1 id="name">
           <span>Hi, I’m Ashwin.</span>
-          <small>I’ve gone from soldering circuits to designing cloud systems, and I still do both.</small>
+          <small>I design cloud systems and still solder my own circuits.</small>
         </h1>
         <p class="hero-intro">Senior Software Engineer and acting tech lead at ReBound. Java backend with Spring Boot, AWS, TypeScript and Node.js.</p>
-        <p class="hero-links"><a href="#work">Work highlights</a><a href="work/#try-it">Try the parcel demo</a></p>
+        <p class="hero-links"><a href="#work">Selected work</a><a href="work/#try-it">Try the parcel demo</a></p>
         <p class="hero-result">I led the work that cut Finance’s monthly billing effort from 4+ weeks to under one week.</p>
       </div>
       <!-- A pin in the painting, on the far shore's skyline. -->
@@ -82,27 +80,14 @@
           <svg aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>
         </p>
       </div>
-      <!-- In page order, and left to right across the painting. -->
       <nav class="signs" aria-label="Places in town">
-        <a class="sign sign-bench" href="#bench">
-          <svg aria-hidden="true"><use href="assets/icons.svg#bench"/></svg>
-          <b>The bench</b><span>electronics and IoT</span>
-        </a>
-        <a class="sign sign-observatory" href="#observatory">
-          <svg aria-hidden="true"><use href="assets/icons.svg#observatory"/></svg>
-          <b>The observatory</b><span>physics and old skies</span>
-        </a>
-        <a class="sign sign-workshop" href="#workshop">
-          <svg aria-hidden="true"><use href="assets/icons.svg#workshop"/></svg>
-          <b>The workshop</b><span>agents and robotics</span>
-        </a>
-        <a class="sign sign-helpdesk" href="#helpdesk">
-          <svg aria-hidden="true"><use href="assets/icons.svg#helpdesk"/></svg>
-          <b>The help desk</b><span>apps for worried moments</span>
-        </a>
         <a class="sign sign-route" href="#work">
           <svg aria-hidden="true"><use href="assets/icons.svg#route"/></svg>
-          <b>My day job</b><span>parcels and chips</span>
+          <b>Selected work</b><span>parcels and payments</span>
+        </a>
+        <a class="sign sign-observatory" href="#rhythm">
+          <svg aria-hidden="true"><use href="assets/icons.svg#observatory"/></svg>
+          <b>Verse and rhythm</b><span>play with eight beats</span>
         </a>
       </nav>
       <div class="hero-tools">
@@ -113,18 +98,100 @@
       </div>
     </section>
 
-    <section class="section wrap" id="build" aria-labelledby="build-title">
-      <header class="section-head">
-        <h2 id="build-title">What I build</h2>
-        <p>After hours I build devices, agents and a universe drawn from Sanskrit texts. You’ll also find physics experiments, robotics and two apps for people who need a hand.</p>
-      </header>
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <p class="links"><a href="work/">All 24 work stories</a><a href="work/#skills">Technical skills</a></p>
+      </div>
+      <div class="career">
+        <div class="city" id="day-rebound">
+          <img src="assets/utrecht.webp" alt="" width="740" height="524" loading="lazy">
+          <h3>ReBound</h3>
+          <p>Utrecht, 2022 to present</p>
+        </div>
+        <ul class="strengths">
+          <li><a href="work/#billing"><strong>When is a return billable?</strong><span>I agreed billing rules with five teams. We checked earlier invoices to guard against duplicate charges.</span></a></li>
+          <li><a href="work/#labels"><strong>Adding a carrier</strong><span>I redesigned two label services so adding a carrier didn’t mean rewriting the workflow. The platform covers 50+ carriers in 30+ countries.</span></a></li>
+        </ul>
+        <div class="city" id="day-ti">
+          <img src="assets/bengaluru.webp" alt="" width="740" height="524" loading="lazy">
+          <h3>Texas Instruments</h3>
+          <p>Bengaluru, 2018 to 2022</p>
+        </div>
+        <ul class="strengths">
+          <li><a href="work/#releases"><strong>Daily deployments</strong><span>I rebuilt CI/CD pipelines and automated end-to-end tests, helping the team move from fortnightly releases to daily deployments.</span></a></li>
+          <li><a href="work/#commerce"><strong>When checkout fails</strong><span>I integrated Adyen and PayPal and handled duplicate callbacks and partial refunds.</span></a></li>
+        </ul>
+      </div>
+    </section>
 
-      <section class="place" id="bench" aria-labelledby="bench-title">
-        <header class="place-head">
-          <svg class="place-icon" aria-hidden="true"><use href="assets/icons.svg#bench"/></svg>
-          <h3 id="bench-title">The bench</h3>
-          <p>My first degree was in electronics, and I still work with Arduino and Raspberry Pi boards, sensors, ICs and circuit boards, soldering iron included. <mark>I spent more than four years writing software at Texas Instruments</mark>, including for the online store that sells its chips.</p>
-        </header>
+    <section class="section wrap" id="build" aria-labelledby="build-title">
+      <div class="section-head">
+        <h2 id="build-title">What I build</h2>
+      </div>
+      <div id="observatory">
+        <article class="exhibit instrument" id="rhythm" aria-labelledby="rhythm-title">
+          <div class="view" data-lab="rhythm">
+            <img src="assets/lab-rhythm.webp" alt="An eight-petal flower above the canal. Short beats are turquoise, long beats are gold." width="620" height="440" loading="lazy">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="music" id="observatory-title">
+            <h3 id="rhythm-title">Eight beats, 256 patterns</h3>
+            <p>The light and heavy syllables in <a data-metre href="assets/screens/brahmanda-metre.webp">Brahmāṇḍa’s guide to Sanskrit verse</a> inspired this flower. I store each rhythm in one byte, one bit per petal.</p>
+            <div class="controls" hidden>
+              <p>Tap a petal or a key. A dot lasts one unit, a bar lasts two. Start at the top and go clockwise.</p>
+              <div role="group" aria-label="Eight beats, clockwise from the top" class="beats">
+                <button type="button" data-beat="0"><span>1</span></button>
+                <button type="button" data-beat="1"><span>2</span></button>
+                <button type="button" data-beat="2"><span>3</span></button>
+                <button type="button" data-beat="3"><span>4</span></button>
+                <button type="button" data-beat="4"><span>5</span></button>
+                <button type="button" data-beat="5"><span>6</span></button>
+                <button type="button" data-beat="6"><span>7</span></button>
+                <button type="button" data-beat="7"><span>8</span></button>
+              </div>
+              <div class="playback">
+                <button type="button" class="button button-main" data-act="play">Play rhythm</button>
+                <button type="button" class="button" data-act="reset">Reset</button>
+                <div class="readout"><span class="say" role="status" aria-live="polite"></span><code aria-label="Pattern in binary"></code></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <article class="exhibit more-atlas" id="brahmanda">
+        <figure class="frame">
+          <div class="view">
+            <img src="assets/rings-sky.webp" alt="Mount Meru and rings of land and sea in Brahmāṇḍa." width="930" height="660" loading="lazy">
+            <a class="gallery-open view-open" href="assets/screens/brahmanda-rings.webp" tabindex="-1" aria-hidden="true" hidden></a>
+          </div>
+          <figcaption>
+            <h4>Brahmāṇḍa</h4>
+            <p>My 3D atlas of Indian cosmology, philosophy and science. One switch hides my guesswork.</p>
+          </figcaption>
+          <div class="atlas-actions">
+            <a class="button button-main" href="https://datareaper247.github.io/brahmanda/">Open Brahmāṇḍa<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+            <div class="controls" hidden><button type="button" class="button gallery-open" aria-haspopup="dialog" aria-label="See 12 screens of Brahmāṇḍa">See 12 screens</button></div>
+          </div>
+        </figure>
+            <div class="shots">
+              <a href="assets/screens/brahmanda-net.webp" data-caption="Indra’s net: 214 entries on texts, people and ideas, one petal for each subject, joined by 386 connections." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Net">Pull a thread</a>
+              <a href="assets/screens/brahmanda-akka.webp" data-caption="Each entry opens with one line written for the atlas, then the commentary, what is disputed, and links to the sources. This one is the Kannada poet Akka Mahādēvi." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Read an entry</a>
+              <a href="assets/screens/brahmanda-rings.webp" data-caption="Two Purāṇas agree on five oceans and swap the other two. Switching from the Bhāgavata to the Viṣṇu makes milk and curds change places." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Worlds">Compare two accounts</a>
+              <a href="assets/screens/brahmanda-meru.webp" data-caption="Mount Meru drawn to the Viṣṇu Purāṇa’s measurements: 84,000 yojanas high, and twice as wide at the summit as at the root." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Look up at Meru</a>
+              <a href="assets/screens/brahmanda-moon.webp" data-caption="The same instrument from the inside, with the Moon in its nakṣatra." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Stand inside the wheel</a>
+              <a href="assets/screens/brahmanda-mars.webp" data-caption="Mars runs backwards against the stars from 10 January to 1 April 2027. The sightlines show Earth overtaking it." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Watch Mars turn back</a>
+              <a href="assets/screens/brahmanda-time.webp" data-caption="Time in the Viṣṇu Purāṇa, as wheels that each drive a larger one. The four ages stand as walls in the ratio 4 : 3 : 2 : 1." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Time and reason">Fall through time</a>
+              <a href="assets/screens/brahmanda-sound.webp" data-caption="The Sanskrit alphabet laid out by where the mouth makes each sound, from the throat to the lips." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Say the alphabet</a>
+              <a href="assets/screens/brahmanda-metre.webp" data-caption="Every pattern of light and heavy syllables, and the triangle Sanskrit prosodists used to count them." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Count a verse</a>
+              <a href="assets/screens/brahmanda-reason.webp" data-caption="Smoke on a hill proves a fire nobody can see. Pick a bad reason and the argument breaks where Nyāya says it should." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Test an argument</a>
+              <a href="assets/screens/brahmanda-samkhya.webp" data-caption="The Sāṃkhyakārikā’s twenty-four parts of nature open as a lotus. The twenty-fifth, the witness, stays apart." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Philosophy">Unfold the lotus</a>
+              <a href="assets/screens/brahmanda-bare.webp" data-caption="“Hide the guesswork” removes most of what I had to invent. The order and grouping from the text remain." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Hide the guesswork</a>
+            </div>
+      </article>
+      <details class="drawer" id="bench">
+        <summary id="bench-title"><svg aria-hidden="true"><use href="assets/icons.svg#bench"/></svg><strong>Electronics and the garden</strong><span>Tracking pH and water levels</span></summary>
+        <p>I still work with Arduino and Raspberry Pi boards, sensors and a soldering iron.</p>
         <div class="pair">
           <article class="exhibit" id="circuit">
             <figure class="frame">
@@ -168,84 +235,10 @@
             <ul class="tags" aria-label="Built with"><li>Python</li><li>Django</li><li>Kotlin</li></ul>
           </article>
         </div>
-      </section>
-
-      <section class="place" id="observatory" aria-labelledby="observatory-title">
-        <header class="place-head">
-          <svg class="place-icon" aria-hidden="true"><use href="assets/icons.svg#observatory"/></svg>
-          <h3 id="observatory-title">The observatory</h3>
-          <p>Physics, quantum physics and the fundamental sciences are a lasting interest, and so is the way far older texts measured the universe.</p>
-        </header>
-        <div class="pair">
-          <article class="exhibit" id="brahmanda">
-            <figure class="frame">
-              <div class="view view-stars">
-                <img src="assets/rings-sky.webp" alt="Brahmāṇḍa: ring-shaped continents and oceans around Mount Meru." width="930" height="660" loading="lazy">
-                <a class="gallery-open view-open" href="assets/screens/brahmanda-rings.webp" tabindex="-1" aria-hidden="true" hidden></a>
-              </div>
-              <figcaption class="bar project-actions">
-                <a class="button button-main" href="https://datareaper247.github.io/brahmanda/">Open Brahmāṇḍa<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
-                <div class="controls" role="group" aria-label="Brahmāṇḍa screens" hidden>
-                  <button type="button" class="button gallery-open" aria-haspopup="dialog" aria-label="See 12 screens of Brahmāṇḍa">See 12 screens</button>
-                </div>
-              </figcaption>
-            </figure>
-            <h4>Brahmāṇḍa</h4>
-            <div class="about">
-              <p class="lead">What would the universe look like if you could walk into a verse about it?</p>
-              <p>Brahmāṇḍa is the Sanskrit word for the whole cosmos, pictured as an egg. I built it as eleven worlds to walk through and a net of 214 sourced entries. A verse can leave things unsaid and a 3D model can’t, so <mark>every claim is marked as stated, worked out or chosen</mark>, and one switch hides my guesswork.</p>
-              <figure class="quote">
-                <blockquote>Who verily knows and who can here declare it, whence it was born and whence comes this creation?</blockquote>
-                <figcaption>Rig Veda 10.129, translated by Ralph T. H. Griffith.</figcaption>
-              </figure>
-            </div>
-            <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>Three.js</li><li>GLSL</li></ul>
-            <p class="links">
-              <a href="https://github.com/datareaper247/brahmanda">Source<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
-            </p>
-            <div class="shots">
-              <a href="assets/screens/brahmanda-net.webp" data-caption="Indra’s net: 214 entries on texts, people and ideas, one petal for each subject, joined by 386 connections." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Net">Pull a thread</a>
-              <a href="assets/screens/brahmanda-akka.webp" data-caption="Each entry opens with one line written for the atlas, then the commentary, what is disputed, and links to the sources. This one is the Kannada poet Akka Mahādēvi." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Read an entry</a>
-              <a href="assets/screens/brahmanda-rings.webp" data-caption="Two Purāṇas agree on five oceans and swap the other two. Switching from the Bhāgavata to the Viṣṇu makes milk and curds change places." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Worlds">Compare two accounts</a>
-              <a href="assets/screens/brahmanda-meru.webp" data-caption="Mount Meru drawn to the Viṣṇu Purāṇa’s measurements: 84,000 yojanas high, and twice as wide at the summit as at the root." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Look up at Meru</a>
-              <a href="assets/screens/brahmanda-moon.webp" data-caption="The same instrument from the inside, with the Moon in its nakṣatra." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Stand inside the wheel</a>
-              <a href="assets/screens/brahmanda-mars.webp" data-caption="Mars runs backwards against the stars from 10 January to 1 April 2027. The sightlines show Earth overtaking it." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Watch Mars turn back</a>
-              <a href="assets/screens/brahmanda-time.webp" data-caption="Time in the Viṣṇu Purāṇa, as wheels that each drive a larger one. The four ages stand as walls in the ratio 4 : 3 : 2 : 1." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Time and reason">Fall through time</a>
-              <a href="assets/screens/brahmanda-sound.webp" data-caption="The Sanskrit alphabet laid out by where the mouth makes each sound, from the throat to the lips." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Say the alphabet</a>
-              <a href="assets/screens/brahmanda-metre.webp" data-caption="Every pattern of light and heavy syllables, and the triangle Sanskrit prosodists used to count them." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Count a verse</a>
-              <a href="assets/screens/brahmanda-reason.webp" data-caption="Smoke on a hill proves a fire nobody can see. Pick a bad reason and the argument breaks where Nyāya says it should." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Test an argument</a>
-              <a href="assets/screens/brahmanda-samkhya.webp" data-caption="The Sāṃkhyakārikā’s twenty-four parts of nature open as a lotus. The twenty-fifth, the witness, stays apart." data-source="Brahmāṇḍa, desktop web" data-layout="landscape" data-jump="Philosophy">Unfold the lotus</a>
-              <a href="assets/screens/brahmanda-bare.webp" data-caption="“Hide the guesswork” removes most of what I had to invent. The order and grouping from the text remain." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Hide the guesswork</a>
-            </div>
-          </article>
-          <article class="exhibit" id="slits">
-            <figure class="frame">
-              <div class="view" data-lab="slits">
-                <img src="assets/lab-slits.webp" alt="Drawing of the double-slit experiment: a source, two slits and stripes building up on a screen." width="620" height="440" loading="lazy">
-                <canvas aria-hidden="true"></canvas>
-              </div>
-              <figcaption class="bar">
-                <p class="say" role="status">Both slits open.</p>
-                <div class="controls" role="group" aria-label="Double-slit simulation" hidden>
-                  <button type="button" class="button" data-act="toggle">Close one slit</button>
-                  <button type="button" class="button" data-act="restart">Start again</button>
-                </div>
-              </figcaption>
-            </figure>
-            <h4>One particle at a time</h4>
-            <div class="about">
-              <p>Will closing one slit erase half the stripes? Each dot marks where a particle landed. The orange bars count the hits at each height.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="place" id="workshop" aria-labelledby="workshop-title">
-        <header class="place-head">
-          <svg class="place-icon" aria-hidden="true"><use href="assets/icons.svg#workshop"/></svg>
-          <h3 id="workshop-title">The workshop</h3>
-          <p>I hold the GitHub Certified: Agentic AI Developer certification. At ReBound I built <a href="work/#atlas">Atlas</a>, a prototype that helps coding agents find service docs and recovery steps, and <mark>was then asked to lead the MVP</mark>. Robotics interests me too, because there the software has to act in the real world.</p>
-        </header>
+      </details>
+      <details class="drawer" id="workshop">
+        <summary id="workshop-title"><svg aria-hidden="true"><use href="assets/icons.svg#workshop"/></svg><strong>AI tools and my home lab</strong><span>Checking what coding agents build</span></summary>
+        <p>At ReBound I built <a href="work/#atlas">Atlas</a>, a prototype that helps coding agents find service docs and recovery steps. I was asked to lead the MVP.</p>
         <div class="pair">
           <article class="exhibit" id="loop">
             <figure class="frame">
@@ -286,14 +279,9 @@
             </div>
           </article>
         </div>
-      </section>
-
-      <section class="place" id="helpdesk" aria-labelledby="helpdesk-title">
-        <header class="place-head">
-          <svg class="place-icon" aria-hidden="true"><use href="assets/icons.svg#helpdesk"/></svg>
-          <h3 id="helpdesk-title">The help desk</h3>
-          <p>Two apps for moments when a phone feels confusing or a message feels wrong.</p>
-        </header>
+      </details>
+      <details class="drawer" id="helpdesk">
+        <summary id="helpdesk-title"><svg aria-hidden="true"><use href="assets/icons.svg#helpdesk"/></svg><strong>Phone Lessons and Scam Advisor</strong><span>Learning to spot suspicious messages</span></summary>
         <div class="pair">
           <article class="exhibit" id="phone-lessons">
             <figure class="frame">
@@ -357,65 +345,9 @@
             </div>
           </article>
         </div>
-      </section>
-
-    </section>
-
-    <section class="section wrap" id="work" aria-labelledby="work-title">
-      <header class="section-head">
-        <h2 id="work-title">My day job</h2>
-        <p>I have over eight years in software engineering, including e-commerce, logistics and enterprise applications.</p>
-        <p class="aside">Mostly Java backend services, Spring Boot REST APIs, TypeScript, Node.js and AWS. <a href="work/">All 24 work stories</a> · <a href="work/#skills">The full toolbox</a></p>
-      </header>
-      <ul class="strengths">
-        <li><a href="work/#billing"><span class="figure"><b class="statement">From brief<br>to billing</b></span> <strong>Event-driven billing</strong> <span class="text">I worked with five teams to agree when a return should be billed. Finance identified and invoiced previously missed charges.</span></a></li>
-        <li><a href="work/#labels"><span class="figure"><b class="number">50+ <span class="unit">carriers</span></b> <span class="cap">in 30+ countries</span></span> <strong>Adding a carrier</strong> <span class="text">I redesigned two label services so the team could add carriers without rebuilding the workflow.</span></a></li>
-        <li><a href="work/#coordination"><span class="figure"><b class="number">6+ <span class="unit">engineers</span></b> <span class="cap">mentored across two squads</span></span> <strong>Technical leadership</strong> <span class="text">I helped set up the First Mile squad. As acting tech lead, I take projects from discovery through release.</span></a></li>
-        <li><a href="work/#releases"><span class="figure"><b class="statement">Fortnightly<br>to daily</b><span class="visually-hidden">Team cadence moved from fortnightly releases to daily deployments</span> <span class="cap">team releases to deployments</span></span> <strong>Releases at Texas Instruments</strong> <span class="text">I rebuilt the CI/CD pipelines and automated end-to-end tests, helping the team move from fortnightly releases to daily deployments.</span></a></li>
-      </ul>
-      <div class="employers">
-        <section class="chapter" aria-labelledby="day-rebound">
-          <div class="chapter-head">
-            <figure class="frame">
-              <div class="view view-rebound" data-scene="rebound">
-                <img src="assets/utrecht.webp" alt="" width="740" height="524" loading="lazy">
-                <canvas aria-hidden="true"></canvas>
-              </div>
-              <figcaption class="bar"><p class="say">September 2022 to present</p></figcaption>
-            </figure>
-            <div class="chapter-words">
-              <h3 id="day-rebound">ReBound</h3>
-              <p class="role">Utrecht. I joined as a Full Stack Engineer. Today I’m a Senior Software Engineer and acting tech lead.</p>
-              <p class="lead">Returns for large retailers: which carrier, which label, which bill. <mark>Millions of returns a year.</mark></p>
-            </div>
-          </div>
-          <p class="links"><a class="button" href="work/#rebound">Read all ReBound stories</a></p>
-        </section>
-        <section class="chapter" aria-labelledby="day-ti">
-          <div class="chapter-head">
-            <figure class="frame">
-              <div class="view view-bengaluru" data-scene="bengaluru">
-                <img src="assets/bengaluru.webp" alt="" width="740" height="524" loading="lazy">
-                <canvas aria-hidden="true"></canvas>
-              </div>
-              <figcaption class="bar"><p class="say">January 2018 to August 2022</p></figcaption>
-            </figure>
-            <div class="chapter-words">
-              <h3 id="day-ti">Texas Instruments</h3>
-              <p class="role">Bengaluru. Information Technology Intern, then Application Developer, then SAP Hybris Developer.</p>
-              <p class="lead">I built tools for Sales, worked on React front ends for business applications and integrated <mark>Adyen and PayPal</mark> into checkout for the global chip store.</p>
-            </div>
-          </div>
-          <p class="links"><a class="button" href="work/#texas">Read all Texas Instruments stories</a></p>
-        </section>
-      </div>
-    </section>
-
-    <section class="section wrap" id="code" aria-labelledby="code-title">
-      <header class="section-head">
-        <h2 id="code-title">Code you can read</h2>
-        <p>Five featured repositories, each about one problem. <a href="https://github.com/datareaper247?tab=repositories">All code on GitHub<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></p>
-      </header>
+      </details>
+      <details class="drawer" id="code">
+        <summary id="code-title"><svg aria-hidden="true"><use href="assets/icons.svg#workshop"/></svg><strong>Code you can read</strong><span>Five projects with source code</span></summary>
       <ul class="ledger">
         <li>
           <h3><a href="https://github.com/datareaper247/settlement-diff">Settlement diff · Java 17<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></h3>
@@ -443,51 +375,15 @@
           <p>A separate browser test caught a broken mobile menu after a green build. My checker reports missing, skipped or stale results and flags a changed commit.</p>
         </li>
       </ul>
-    </section>
-
-    <section class="section wrap" id="compass" aria-labelledby="compass-title">
-      <header class="section-head">
-        <h2 id="compass-title">How I work</h2>
-        <p>I take on problems that arrive without a map, and I stay until they work and other people can run them. Six habits, each with a story behind it.</p>
-      </header>
-      <ul class="habits">
-        <li class="habit-unclear"><i aria-hidden="true"></i>
-          <h3>Start where it’s unclear</h3>
-          <p>Billing reached me as a commercial brief. I agreed the rules with five departments, wrote most of the specifications and took it to production.</p>
-          <a href="work/#billing">Billing, from a commercial brief to production</a></li>
-        <li class="habit-data"><i aria-hidden="true"></i>
-          <h3>Bring data to the debate</h3>
-          <p>Lambda or ECS? I brought figures on event volumes, arrival times and processing windows and let them settle it, and the team agreed on Lambda.</p>
-          <a href="work/#reconciliation">Distributed billing where one failure stays small</a></li>
-        <li class="habit-bad-day"><i aria-hidden="true"></i>
-          <h3>Plan for the bad day</h3>
-          <p>I isolate billing feeds so each can retry on its own. When a classification rule caused incorrect charges, our alerts helped us trace the problem.</p>
-          <a href="work/#on-call">Observability other squads adopted, and 24/7 on-call</a></li>
-        <li class="habit-people"><i aria-hidden="true"></i>
-          <h3>Leave people stronger</h3>
-          <p>Across two squads I have mentored engineers by teaching, pairing and writing things down, so a service doesn’t depend on me being in the room.</p>
-          <a href="work/#leadership">Mentoring engineers so knowledge is shared</a></li>
-        <li class="habit-speak"><i aria-hidden="true"></i>
-          <h3>Speak up early</h3>
-          <p>I suggested AI adoption in team retrospectives. It grew into a prototype, which I presented to the VP and senior engineers, and I was asked to lead the MVP.</p>
-          <a href="work/#atlas">Atlas, the prototype I was asked to take to MVP</a></li>
-        <li class="habit-unknown"><i aria-hidden="true"></i>
-          <h3>Show what you don’t know</h3>
-          <p>In Brahmāṇḍa, one switch hides my own guesswork. Vendor Link, my supplier matcher, leaves uncertain matches unlinked.</p>
-          <a href="#observatory">Brahmāṇḍa, in the observatory<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#up"/></svg></a></li>
-      </ul>
-      <figure class="quote">
-        <blockquote>That which is an obstacle on the road helps us on this road.</blockquote>
-        <figcaption>Marcus Aurelius, Meditations 5.20, translated by George Long.</figcaption>
-      </figure>
+      </details>
     </section>
 
     <section class="section wrap" id="road" aria-labelledby="road-title">
-      <header class="section-head">
-        <h2 id="road-title">The road here</h2>
-        <p>From circuits in Bengaluru to parcels in Utrecht, back and forth between the physical and the digital.</p>
-      </header>
-      <div class="voyage" aria-hidden="true"><img src="assets/launch.webp" alt="" width="400" height="121" loading="lazy"></div>
+      <h2 id="road-title">About me</h2>
+      <div id="compass">
+        <p id="compass-title">I studied electronics and computer applications in Bengaluru. I moved from building software for a chip store to <a href="work/#coordination">helping start the First Mile squad</a> at ReBound in the Netherlands.</p>
+        <p>I’ve <a href="work/#leadership">mentored 6+ engineers across two squads</a>. I pair with new teammates and write recovery guides for the next person on call.</p>
+        <details class="milestones"><summary>My path since 2012</summary>
       <ol class="journey">
         <li><time>2012</time><strong>Electronics</strong><span>B.Sc. at Jain University, Bengaluru</span></li>
         <li><time>2015</time><strong>Computers</strong><span>Master of Computer Applications, R. V. College of Engineering, Bengaluru</span></li>
@@ -496,6 +392,8 @@
         <li><time>2025</time><strong>First Mile</strong><span>Helped set up a new squad and became its acting tech lead</span></li>
         <li><time>2026</time><strong>Agentic AI</strong><span>GitHub Certified: Agentic AI Developer, July 2026</span></li>
       </ol>
+        </details>
+      </div>
     </section>
   </main>
   <footer class="nightfall" id="contact">
@@ -505,7 +403,7 @@
     </div>
     <div class="wrap nightfall-words">
       <h2>Come and say hello</h2>
-      <p>Working on devices, agents, logistics or something harder to name? Send me a note on LinkedIn.</p>
+      <p>If you’re building something I’d enjoy, I’d love to hear about it.</p>
       <p class="print-only">linkedin.com/in/ashwinspurohit, github.com/datareaper247</p>
       <p><a class="button button-main" href="https://www.linkedin.com/in/ashwinspurohit/">Connect on LinkedIn<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></p>
     </div>

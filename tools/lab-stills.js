@@ -16,7 +16,7 @@ const server = spawn('node', ['tests/serve.js'], {cwd: root, env: {...process.en
 const STILLS = [
   {name: 'circuit', path: '/', view: '[data-lab="circuit"]'},
   {name: 'garden', path: '/', view: '[data-scene="garden"]', file: 'garden.webp'},
-  {name: 'slits', path: '/', view: '[data-lab="slits"]'},
+  {name: 'rhythm', path: '/#rhythm', view: '[data-lab="rhythm"]'},
   {name: 'loop', path: '/', view: '[data-lab="loop"]'},
   {name: 'conveyor', path: '/work/', view: '[data-toy="conveyor"]', press: ['send', 'send']},
 ];
@@ -26,14 +26,14 @@ try {
   const browser = await chromium.launch();
   // Wide enough for a 6 column exhibit, whose view is then scaled to 620 px.
   const page = await browser.newPage({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'});
-  // The double slit scatters its hits at random; seeded, every run paints the same.
-  await page.addInitScript(() => {
-    let seed = 1;
-    Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  });
   for (const {name, path, view, press = [], file = `lab-${name}.webp`} of STILLS) {
+    if (process.argv[2] && process.argv[2] !== name) continue;
     await page.goto(site + path);
     const element = page.locator(view);
+    await element.evaluate(node => {
+      const drawer = node.closest('details');
+      if (drawer) drawer.open = true;
+    });
     await element.evaluate(node => (node.style.width = '620px'));
     await element.scrollIntoViewIfNeeded();
     const exhibit = page.locator('.exhibit', {has: element});

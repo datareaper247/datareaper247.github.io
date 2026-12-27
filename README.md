@@ -1,7 +1,7 @@
 # datareaper247.github.io
 
 Ashwin Purohit's personal site. A home page about what I build and how I work, and
-a second page with the day job in full. Static HTML, CSS and ES modules: no
+an optional archive with the day job in full. Static HTML, CSS and ES modules: no
 framework, no build step, no runtime dependencies, no external requests.
 
 ## Structure
@@ -14,12 +14,11 @@ css/                design tokens, base, components, one sheet per page, print
 js/main.js          entry point for every page
 js/motion.js        the one place that decides whether anything moves
 js/scenes.js        mounts the painted scenes in js/scenes/
-js/labs/            drawings painted in code: circuit, garden, double slit, workshop
+js/labs/            drawings painted in code: circuit, garden, rhythm, workshop
 js/nav.js           phone menu, and the one spy that marks where the reader is
 js/spy.js           which section is being read, free of the DOM
 js/gallery.js       the screen viewer
 js/clock.js         Almere time, and the hero's night
-js/voyage.js        the launch on "The road here"
 js/exhibit.js       an exhibit's buttons and status line
 js/conveyor*.js     the parcel toy: rules, painting and wiring
 js/forward.js       sends the home page's old anchors to their new place
@@ -38,8 +37,18 @@ Without JavaScript the image stands on its own; print leaves the pictures out.
   copy of the hero, which is scaled back up to those coordinates.
 - **Labs and the toy** are painted in code on a 310 x 220 sheet, enlarged without
   smoothing. Fixed scenery is painted once; each frame adds what moves.
-- **The double-slit drawing** draws each landing spot by rejection sampling from
-  the Fraunhofer intensity (`js/labs/interference.js`).
+- **Eight beats, 256 patterns** represents a sequence in one byte. Clockwise
+  from the top, zero is a short petal and one is long. The light and heavy
+  syllables in the [metre chapter](assets/screens/brahmanda-metre.webp) of
+  Brahmāṇḍa inspired the choice. The flower, binary mapping and playback are
+  a creative interpretation. The toy does not classify Sanskrit verse.
+  [Metrical analysis](https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/books/WSC17book.pdf#page=136)
+  gives the source terminology. Play schedules eight short or long noise
+  bursts on the Web Audio clock. No recorded audio or microphone is used.
+  The static drawing and text survive a failed module or a missing canvas.
+- **The short route** covers four stories, the rhythm experiment and a short
+  biography. Project details are native disclosures. The old `#slits` bookmark
+  leads to `#rhythm`, and links into a project open its enclosing disclosure.
 
 ## Decisions
 
@@ -60,6 +69,7 @@ Without JavaScript the image stands on its own; print leaves the pictures out.
 ## Pictures made by script
 
 ```sh
+node tools/lab-stills.js rhythm  # one drawing only
 node tools/lab-stills.js      # assets/lab-*.webp and garden.webp, after changing a drawing
 node tools/share.js           # assets/share.png (needs Pillow)
 ```

@@ -14,7 +14,6 @@ async function enhance(load) {
 
 if (document.querySelector('#clock')) enhance(async () => (await import('./clock.js')).townClock());
 if (document.querySelector('#gallery')) enhance(async () => (await import('./gallery.js')).gallery());
-if (document.querySelector('.voyage')) enhance(async () => (await import('./voyage.js')).voyage());
 enhance(async () => (await import('./scenes.js')).scenes());
 
 // Prepare drawings shortly before they enter view. Keyboard navigation can
@@ -50,7 +49,7 @@ function prepare(selector, load) {
 prepare('[data-lab="circuit"]', async view => (await import('./labs/circuit.js')).circuit(view));
 prepare('[data-scene="garden"]', async view => (await import('./labs/garden.js')).garden(view));
 prepare('[data-lab="loop"]', async view => (await import('./labs/loop.js')).loop(view));
-prepare('[data-lab="slits"]', async view => (await import('./labs/slits.js')).slits(view));
+prepare('[data-lab="rhythm"]', async view => (await import('./labs/rhythm.js')).rhythm(view));
 prepare('[data-toy="conveyor"]', async view => (await import('./conveyor.js')).conveyor(view));
 
 function prepareForKeyboard(event) {

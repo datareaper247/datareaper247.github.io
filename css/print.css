@@ -81,3 +81,11 @@ h1 { font-size: 30pt; }
 [data-page="home"] #work .section-head::after { content: "Full stories: datareaper247.github.io/work/"; display: block; font-weight: 700; }
 .place-head { display: block; }
 #brahmanda h4::after { content: " (https://datareaper247.github.io/brahmanda/)"; font: 9pt var(--read); }
+
+/* Keep the short home page readable without interactive controls. */
+#rhythm .controls, .city img, .city::before, .drawer summary svg, .drawer summary::after { display: none; }
+.career, .more-atlas .frame, #road, .drawer summary { display: block; }
+.city { display: block; min-height: 0; padding: 6pt 0; }
+.drawer summary span { margin-left: 8pt; }
+.drawer summary { padding: 6pt 0; }
+#work .strengths strong { text-decoration: none; }
