@@ -51,12 +51,11 @@ function moor(index, link) {
   index.scrollTop = Math.max(0, top + link.offsetHeight + 8 - index.clientHeight);
 }
 
-// The phone's line says the squad and the story: "First Mile squad: Billing".
-function lineText(target) {
-  const story = target.closest('.story, .toy')?.querySelector('h4');
-  const squad = target.closest('.squad')?.querySelector('h3');
-  if (story && squad) return `${squad.textContent}: ${story.textContent}`;
-  return (squad ?? target.querySelector('h2') ?? target).textContent.trim();
+// A compact story stays a native disclosure. Follow bookmarks, a repeated
+// click on the same fragment, and history navigation into its full text.
+function revealStory(id) {
+  const target = document.getElementById(id);
+  if (target?.matches('.compact')) target.querySelector('details').open = true;
 }
 
 function storySpy() {
@@ -68,9 +67,35 @@ function storySpy() {
   const summary = line?.querySelector('summary');
   const resting = summary?.textContent;
   const read = reader(targets);
+  const labels = new Map(links.map(link => [targetOf(link), link.textContent.trim()]));
   let shown;
-  line?.addEventListener('click', event => {
-    if (event.target.closest('a')) line.open = false;
+  const followHash = () => revealStory(location.hash.slice(1));
+  followHash();
+  addEventListener('hashchange', followHash);
+  line?.classList.add('ready');
+  line?.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && line.open) {
+      line.open = false;
+      summary.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    const target = targetOf(link);
+    if (!target) return;
+    revealStory(target.id);
+    if (line?.contains(link)) {
+      line.open = false;
+      const focus = target.querySelector(':scope.compact > details > summary') ?? target;
+      if (focus === target) {
+        target.tabIndex = -1;
+        target.addEventListener('blur', () => target.removeAttribute('tabindex'), {once: true});
+      }
+      // Native fragment navigation resets focus after this click handler.
+      requestAnimationFrame(() => focus.focus({preventScroll: true}));
+    }
   });
   return (moved = false) => {
     const current = read();
@@ -83,7 +108,11 @@ function storySpy() {
       const index = link.closest('.index');
       if (on && index) moor(index, link);
     }
-    if (summary) summary.textContent = current ? lineText(current) : resting;
+    if (summary) {
+      const prefix = current?.dataset.context;
+      const label = labels.get(current) ?? resting;
+      summary.textContent = prefix ? `${prefix}: ${label}` : label;
+    }
   };
 }
 

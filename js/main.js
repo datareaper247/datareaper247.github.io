@@ -3,12 +3,12 @@ import {navigation} from './nav.js';
 
 navigation();
 
-// Paper has no disclosure controls. Open the home projects and timeline for
+// Paper has no disclosure controls. Open the projects and work details for
 // printing, then restore just those that were closed before print preview.
-if (document.body.dataset.page === 'home') {
+if (document.querySelector('main details')) {
   const openedForPrint = new Set();
   addEventListener('beforeprint', () => {
-    for (const item of document.querySelectorAll('main details:not([open])')) {
+    for (const item of document.querySelectorAll('main details:not(.index-line, [open])')) {
       openedForPrint.add(item);
       item.open = true;
     }

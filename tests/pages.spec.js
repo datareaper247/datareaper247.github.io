@@ -272,9 +272,7 @@ test('the phone line names the squad and the story', async ({page}) => {
   await page.setViewportSize({width: 390, height: 800});
   await page.goto('/work/');
   await scrollToId(page, 'routing');
-  await expect(page.locator('.index-line summary')).toHaveText(
-    'First Mile squad: Routing rules that change without a release',
-  );
+  await expect(page.locator('.index-line summary')).toHaveText('First Mile squad: Carrier routing');
 });
 
 test('the hero turns to night by the Almere clock', async ({page}) => {
