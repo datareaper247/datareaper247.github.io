@@ -3,6 +3,22 @@ import {navigation} from './nav.js';
 
 navigation();
 
+// Paper has no disclosure controls. Open the home projects and timeline for
+// printing, then restore just those that were closed before print preview.
+if (document.body.dataset.page === 'home') {
+  const openedForPrint = new Set();
+  addEventListener('beforeprint', () => {
+    for (const item of document.querySelectorAll('main details:not([open])')) {
+      openedForPrint.add(item);
+      item.open = true;
+    }
+  });
+  addEventListener('afterprint', () => {
+    for (const item of openedForPrint) item.open = false;
+    openedForPrint.clear();
+  });
+}
+
 async function enhance(load) {
   try {
     await load();
@@ -14,7 +30,6 @@ async function enhance(load) {
 
 if (document.querySelector('#clock')) enhance(async () => (await import('./clock.js')).townClock());
 if (document.querySelector('#gallery')) enhance(async () => (await import('./gallery.js')).gallery());
-if (document.querySelector('.voyage')) enhance(async () => (await import('./voyage.js')).voyage());
 enhance(async () => (await import('./scenes.js')).scenes());
 
 // Prepare drawings shortly before they enter view. Keyboard navigation can
@@ -50,7 +65,7 @@ function prepare(selector, load) {
 prepare('[data-lab="circuit"]', async view => (await import('./labs/circuit.js')).circuit(view));
 prepare('[data-scene="garden"]', async view => (await import('./labs/garden.js')).garden(view));
 prepare('[data-lab="loop"]', async view => (await import('./labs/loop.js')).loop(view));
-prepare('[data-lab="slits"]', async view => (await import('./labs/slits.js')).slits(view));
+prepare('[data-lab="rhythm"]', async view => (await import('./labs/rhythm.js')).rhythm(view));
 prepare('[data-toy="conveyor"]', async view => (await import('./conveyor.js')).conveyor(view));
 
 function prepareForKeyboard(event) {

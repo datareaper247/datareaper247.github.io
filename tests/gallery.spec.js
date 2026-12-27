@@ -1,5 +1,11 @@
 import {expect, test} from '@playwright/test';
 
+async function openDrawer(page, id) {
+  const drawer = page.locator(`details#${id}`);
+  if (!(await drawer.count())) return;
+  if ((await drawer.getAttribute('open')) === null) await drawer.locator('summary').click();
+}
+
 test('gallery overview uses thumbnail files until a screen is chosen', async ({page, request}) => {
   const full = [];
   page.on('request', req => {
@@ -24,6 +30,7 @@ test('gallery overview uses thumbnail files until a screen is chosen', async ({p
   await expect(button).toBeFocused();
 
   for (const id of ['brahmanda', 'phone-lessons', 'scam-advisor']) {
+    if (id !== 'brahmanda') await openDrawer(page, 'helpdesk');
     const opener = page.locator(`#${id} button.gallery-open`);
     await opener.click();
     const images = page.locator('#screen-list img');
@@ -46,6 +53,7 @@ test('each picture opens the matching screen and returns focus to its gallery bu
     ['phone-lessons', ['1 / 10', '5 / 10']],
     ['scam-advisor', ['2 / 5', '4 / 5']],
   ]) {
+    if (id !== 'brahmanda') await openDrawer(page, 'helpdesk');
     const exhibit = page.locator(`#${id}`);
     const pictures = exhibit.locator('.view-open');
     await expect(pictures).toHaveCount(positions.length);
@@ -65,6 +73,7 @@ test('each picture opens the matching screen and returns focus to its gallery bu
 test('chapter ranges have the same high contrast as the selected label', async ({page}) => {
   await page.setViewportSize({width: 1280, height: 900});
   await page.goto('/');
+  await openDrawer(page, 'helpdesk');
   for (const id of ['phone-lessons', 'scam-advisor']) {
     const opener = page.locator(`#${id} button.gallery-open`);
     await opener.click();
@@ -88,6 +97,7 @@ test('all screen links remain available without dialog support', async ({page}) 
     HTMLDialogElement.prototype.showModal = undefined;
   });
   await page.goto('/');
+  await openDrawer(page, 'helpdesk');
   await expect(page.locator('.gallery-open:visible')).toHaveCount(0);
   await expect(page.locator('.shots a:visible')).toHaveCount(27);
 });

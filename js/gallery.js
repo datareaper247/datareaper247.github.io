@@ -34,6 +34,19 @@ function setUpExhibit(exhibit, viewer) {
     const controls = trigger.closest('.controls');
     if (controls) controls.hidden = false;
   }
+  // The rhythm explanation links straight to the relevant atlas screen.
+  if (exhibit.id === 'brahmanda') {
+    const link = document.querySelector('a[data-metre]');
+    const start = links.findIndex(item => item.href === link?.href);
+    if (link && start >= 0) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        viewer.open({name, links, trigger: link, start, overview: false});
+      });
+    }
+  }
   list.hidden = true;
 }
 

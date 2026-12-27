@@ -92,6 +92,11 @@ test.describe('without JavaScript', () => {
       await expect(page.locator('h1')).toBeVisible();
       await expect(page.locator('#sections a').first()).toBeVisible();
       await expect(page.locator('.controls:visible')).toHaveCount(0);
+      // The project lanes are progressive disclosure. Native details still
+      // work without JavaScript, so open them before checking their contents.
+      for (const drawer of await page.locator('details.drawer').all()) {
+        if ((await drawer.getAttribute('open')) === null) await drawer.locator('summary').click();
+      }
       // Nothing may ask for a press that cannot happen, and the screens are listed.
       await expect(page.locator('#menu')).toBeHidden();
       await expect(page.locator('.say[role="status"]:visible')).toHaveCount(0);
@@ -149,6 +154,7 @@ test('pausing freezes the picture, both buttons agree and the choice follows to 
   page,
 }) => {
   await page.goto('/');
+  await page.locator('#workshop > summary').click();
   const canvas = page.locator('#loop canvas');
   await canvas.scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
@@ -169,15 +175,16 @@ test('reduced motion starts paused and the drawings still answer', async ({page}
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/');
   await expect(page.locator('button.motion-toggle').first()).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#bench > summary').click();
   const exhibit = page.locator('#circuit');
   await exhibit.scrollIntoViewIfNeeded();
   await exhibit.locator('[data-act="ph"]').click();
   await expect(exhibit.locator('[data-act="ph"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(exhibit.locator('.say')).toHaveText('The pH signal reaches the screen.');
-  await page.locator('#slits').scrollIntoViewIfNeeded();
-  await page.locator('#slits [data-act="toggle"]').click();
-  await page.locator('#slits [data-act="restart"]').click();
-  await expect(page.locator('#slits .say')).toHaveText('One slit open. The dots form one broad patch.');
+  const rhythm = page.locator('#rhythm');
+  await rhythm.scrollIntoViewIfNeeded();
+  await rhythm.locator('[data-beat="0"]').click();
+  await expect(rhythm.locator('.say')).toContainText('13 units');
 });
 
 test('the parcel toy ships while billing is down, and repeats are ignored', async ({page}) => {
@@ -213,6 +220,7 @@ test('the phone menu opens, closes with Escape and returns focus', async ({page}
 
 test('the screen viewer opens from the button and from the picture', async ({page}) => {
   await page.goto('/');
+  await page.locator('#helpdesk > summary').click();
   const exhibit = page.locator('#phone-lessons');
   const button = exhibit.locator('button.gallery-open');
   await button.click();
@@ -231,8 +239,8 @@ test('the header marks the section being read on both pages, one at a time', asy
   const current = page.locator('header nav a[aria-current]');
   await page.goto('/');
   for (const [id, name] of [
-    ['work', 'My day job'],
-    ['road', 'The road here'],
+    ['work', 'Selected work'],
+    ['road', 'About me'],
     ['build', 'What I build'],
   ]) {
     await scrollToId(page, id);
@@ -241,7 +249,7 @@ test('the header marks the section being read on both pages, one at a time', asy
   }
   await page.goto('/work/');
   // The shared header now leads back to the highlights, not to the full page.
-  await expect(page.locator('#sections a[href="../#work"]')).toHaveText('My day job');
+  await expect(page.locator('#sections a[href="../#work"]')).toHaveText('Selected work');
   await expect(current).toHaveCount(0);
   await scrollToId(page, 'skills');
   await expect(current).toHaveCount(0);
@@ -325,6 +333,7 @@ for (const [exhibit, off, on, said, saidOff] of [
   test(`${exhibit} switches its light off and on`, async ({page}) => {
     await page.emulateMedia({reducedMotion: 'reduce'});
     await page.goto('/');
+    await page.locator(exhibit === '#garden' ? '#bench > summary' : '#workshop > summary').click();
     const view = page.locator(`${exhibit} canvas`);
     await view.scrollIntoViewIfNeeded();
     const button = page.locator(`${exhibit} [data-act="light"]`);
@@ -390,4 +399,27 @@ test('the pin names Almere and its local time, and pauses with the rest', async 
   await expect.poll(animated).toBeGreaterThan(0);
   await page.locator('button.motion-toggle').first().click();
   await expect.poll(animated).toBe(0);
+});
+
+test('printing includes every project and restores the chosen disclosures', async ({page}) => {
+  await page.goto('/#bench');
+  const panels = page.locator('main details[open]');
+  await expect(panels).toHaveCount(1);
+  await page.emulateMedia({media: 'print'});
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await expect(panels).toHaveCount(5);
+  for (const entry of [
+    '#garden .about',
+    '#home-lab .about',
+    '#phone-lessons .about',
+    '#code .ledger',
+    '.journey',
+  ]) {
+    await expect(page.locator(entry)).toBeVisible();
+  }
+  await expect(page.locator('#rhythm .controls')).toBeHidden();
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await page.emulateMedia({media: 'screen'});
+  await expect(panels).toHaveCount(1);
+  await expect(page.locator('#bench')).toHaveAttribute('open', '');
 });

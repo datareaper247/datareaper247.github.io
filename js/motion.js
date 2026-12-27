@@ -38,6 +38,7 @@ export const isStill = () => still;
 /** Calls `listener` whenever something that affects motion changes. */
 export function onMotionChange(listener) {
   listeners.add(listener);
+  return () => listeners.delete(listener);
 }
 
 /**
