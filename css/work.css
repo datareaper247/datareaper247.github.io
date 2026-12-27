@@ -5,11 +5,32 @@ h1 { font-size: var(--size-display); }
 
 .employer-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--gap); align-items: start; }
 .page-head { position: relative; padding-top: var(--s6); }
-.page-head h1 { padding-right: 56px; }
+.page-head h1 { padding-right: 56px; font-size: min(var(--size-display), 16vw); }
 .page-head .motion-toggle { position: absolute; right: 0; top: var(--s6); }
 .page-head > p { max-width: 66ch; margin-top: var(--s2); color: var(--muted); }
 .page-head > .lead { max-width: 34em; margin-top: var(--s3); color: var(--white); font-size: var(--size-lead); line-height: 1.4; }
-.page-head > p a { white-space: nowrap; }
+.page-head > .links { max-width: none; gap: 0 var(--s3); }
+.decisions { margin-top: var(--s3); }
+.decisions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-height: 48px;
+  padding-block: 12px;
+  border-top: 2px solid var(--rule);
+  font: 700 var(--size-control)/1.2 var(--sign);
+  text-wrap: balance;
+  text-decoration: none;
+}
+.decisions a:hover { color: var(--lamp); border-color: currentColor; }
+.decisions .icon { flex: none; width: 16px; height: 13px; color: var(--lamp); }
+
+@media screen and (min-width: 1001px) {
+  .page-head { display: grid; grid-template-columns: 1.4fr 1fr; column-gap: var(--s6); }
+  .page-head h1 { grid-column: 1 / -1; }
+  .decisions { grid-column: 2; grid-row: 2 / 4; }
+}
 
 .employer { padding-top: var(--s7); }
 .page-head + .index-line + .employer { padding-top: var(--s6); }

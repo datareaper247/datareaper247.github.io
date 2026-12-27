@@ -65,7 +65,16 @@ function prepare(selector, load) {
 prepare('[data-lab="circuit"]', async view => (await import('./labs/circuit.js')).circuit(view));
 prepare('[data-scene="garden"]', async view => (await import('./labs/garden.js')).garden(view));
 prepare('[data-lab="loop"]', async view => (await import('./labs/loop.js')).loop(view));
-prepare('[data-lab="rhythm"]', async view => (await import('./labs/rhythm.js')).rhythm(view));
+// Reserve the controls before scrolling. A failed import leaves the compact static version.
+const beatControls = document.querySelector('#rhythm .controls');
+beatControls?.classList.add('pending');
+prepare('[data-lab="rhythm"]', async view => {
+  try {
+    (await import('./labs/rhythm.js')).rhythm(view);
+  } finally {
+    beatControls?.classList.remove('pending');
+  }
+});
 prepare('[data-toy="conveyor"]', async view => (await import('./conveyor.js')).conveyor(view));
 
 function prepareForKeyboard(event) {

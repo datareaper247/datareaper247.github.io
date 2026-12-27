@@ -49,7 +49,7 @@ a .icon { display: none !important; }
 .chapter-head { display: block; margin-bottom: 0; }
 .chapter-head .frame { display: none; }
 .chapter + .chapter { margin-top: 14pt; }
-.roles { display: none; }
+.roles, .decisions { display: none; }
 .strengths a { border: 0; padding: 0; }
 .with-index { display: block; margin-top: 8pt; }
 .story { margin-top: 14pt; }

@@ -8,7 +8,7 @@ framework, no build step, no runtime dependencies, no external requests.
 
 ```
 index.html          home page
-work/index.html     "My day job": every story, and the toolbox
+work/index.html     "Enterprise systems": every story and the toolbox
 404.html            the town's answer to a wrong address
 css/                design tokens, base, components, one sheet per page, print
 js/main.js          entry point for every page
@@ -46,7 +46,7 @@ Without JavaScript the image stands on its own; print leaves the pictures out.
   gives the source terminology. Play schedules eight short or long noise
   bursts on the Web Audio clock. No recorded audio or microphone is used.
   The static drawing and text survive a failed module or a missing canvas.
-- **The short route** covers four stories, the rhythm experiment and a short
+- **The short route** covers six stories, the rhythm experiment and a short
   biography. Project details are native disclosures. The old `#slits` bookmark
   leads to `#rhythm`, and links into a project open its enclosing disclosure.
 
