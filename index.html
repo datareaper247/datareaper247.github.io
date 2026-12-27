@@ -161,6 +161,104 @@
       <div class="section-head">
         <h2 id="build-title">What I build</h2>
       </div>
+      <details class="drawer lab" id="workshop">
+        <summary id="workshop-title">
+          <img src="assets/lab-loop.webp" alt="" width="620" height="440" loading="lazy">
+          <strong>Agentic engineering</strong>
+          <span>I trace <mark>AI agents</mark> with Langfuse and test generated code against a written spec.</span>
+        </summary>
+        <div class="pair">
+          <article class="exhibit" id="loop">
+            <figure class="frame">
+              <div class="view" data-lab="loop">
+                <img src="assets/lab-loop.webp" alt="Drawing of a robot that reads a spec, builds a windmill and checks it against the spec." width="620" height="440" loading="lazy">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <figcaption class="bar">
+                <p class="say" role="status">Try a flawed part.</p>
+                <div class="controls" role="group" aria-label="Robot build and check drawing" hidden>
+                  <button type="button" class="button" data-act="good">Send a good part</button>
+                  <button type="button" class="button" data-act="flawed">Send a flawed part</button>
+                </div>
+              </figcaption>
+            </figure>
+            <h4>Can the robot spot a bad part?</h4>
+            <div class="about">
+              <p>I write the spec before a coding agent starts. In this example, a separate check sends a windmill with a missing sail back to the bench.</p>
+              <p>At ReBound I built <a href="work/#atlas">Atlas</a>, an MCP prototype for looking up service docs within an engineer’s existing permissions. I was asked to lead the MVP.</p>
+            </div>
+          </article>
+          <article class="exhibit" id="home-lab">
+            <figure class="frame">
+              <div class="view view-desk" data-scene="workbench">
+                <img src="assets/workbench.webp" alt="Pixel illustration of a programming desk overlooking the canal at night." width="1240" height="880" loading="lazy">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <figcaption class="bar">
+                <p class="say">Late evening, lamp on.</p>
+                <div class="controls" role="group" aria-label="Lamp in the desk drawing" hidden>
+                  <button type="button" class="button" data-act="light">Lamp off</button>
+                </div>
+              </figcaption>
+            </figure>
+            <h4>Inside my home lab</h4>
+            <div class="about">
+              <p>I use Langfuse to trace how multiple agents work together. I run them with guardrails in my Proxmox home lab, alongside n8n automations, Docker and Kubernetes. I use ZFS, LXC, segmented networks, automated backups and monitoring.</p>
+              <p>With Lima, each local test job gets a fresh Linux VM with no host folders mounted. I check that the runner and VM are gone afterwards. My <a href="https://github.com/datareaper247/independent-ci-verification">independent CI checker</a> flags missing, skipped or stale results.</p>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="drawer lab" id="bench">
+        <summary id="bench-title">
+          <img src="assets/lab-circuit.webp" alt="" width="620" height="440" loading="lazy">
+          <strong>Electronics and sensors</strong>
+          <span>I wired my hydroponic garden to a dashboard that tracks <mark>pH and water level</mark>.</span>
+        </summary>
+        <div class="pair">
+          <article class="exhibit" id="circuit">
+            <figure class="frame">
+              <div class="view" data-lab="circuit">
+                <img src="assets/lab-circuit.webp" alt="Drawing of an Arduino, a Raspberry Pi, sensors and an oscilloscope on a circuit board." width="620" height="440" loading="lazy">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <figcaption class="bar">
+                <p class="say" role="status">Press a sensor.</p>
+                <div class="controls" role="group" aria-label="Sensors in the circuit drawing" hidden>
+                  <button type="button" class="button" data-act="ph">pH</button>
+                  <button type="button" class="button" data-act="temperature">Temperature</button>
+                  <button type="button" class="button" data-act="nutrients">Nutrients</button>
+                  <button type="button" class="button" data-act="water">Water level</button>
+                </div>
+              </figcaption>
+            </figure>
+            <h4>From sensor to screen</h4>
+            <div class="about">
+              <p>I still work with Arduino and Raspberry Pi boards and a soldering iron. The drawing follows a sensor signal to the screen.</p>
+            </div>
+          </article>
+          <article class="exhibit" id="garden">
+            <figure class="frame">
+              <div class="view view-garden" data-scene="garden">
+                <img src="assets/garden.webp" alt="Drawing of an indoor hydroponic garden with lettuce, a grow light and a water tank." width="806" height="572" loading="lazy">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <figcaption class="bar">
+                <p class="say">Grow light on.</p>
+                <div class="controls" role="group" aria-label="Grow light in the garden drawing" hidden>
+                  <button type="button" class="button" data-act="light">Lights off</button>
+                </div>
+              </figcaption>
+            </figure>
+            <h4>An indoor garden, wired up</h4>
+            <div class="about">
+              <p>A Python service collects pH, nutrient, temperature and water level readings for my Django dashboard. What happens when a reading arrives late?</p>
+              <p>I built <a href="https://github.com/datareaper247/sensor-replay">Sensor replay<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a> in Kotlin. It uses sample data to show how late readings fill gaps in the history.</p>
+            </div>
+            <ul class="tags" aria-label="Built with"><li>Python</li><li>Django</li><li>Kotlin</li></ul>
+          </article>
+        </div>
+      </details>
       <div id="observatory">
         <article class="exhibit instrument" id="rhythm" aria-labelledby="rhythm-title">
           <div class="view" data-lab="rhythm">
@@ -169,9 +267,9 @@
           </div>
           <div class="music" id="observatory-title">
             <h3 id="rhythm-title">Eight beats, 256 patterns</h3>
-            <p>I turned the light and heavy syllables from <a data-metre href="assets/screens/brahmanda-metre.webp">Brahmāṇḍa</a> into a flower. Each petal stores one bit. You can play any pattern, even if it doesn’t fit a Sanskrit metre.</p>
+            <p>Light and heavy syllables in <a data-metre data-atlas href="assets/screens/brahmanda-metre.webp">Sanskrit metre</a> inspired this flower. Each petal holds one bit. You can play any pattern, even outside the metre.</p>
             <div class="controls" hidden>
-              <p>Tap a petal or a key. A dot lasts one unit, a bar lasts two. Start at the top and go clockwise.</p>
+              <p>Tap a petal or a key. A dot lasts one unit, a bar lasts two. Read clockwise from the top.</p>
               <div role="group" aria-label="Eight beats, clockwise from the top" class="beats">
                 <button type="button" data-beat="0"><span>1</span></button>
                 <button type="button" data-beat="1"><span>2</span></button>
@@ -199,7 +297,7 @@
           </div>
           <figcaption>
             <h4>Brahmāṇḍa</h4>
-            <p>My 3D atlas of Indian cosmology, philosophy and science. One switch hides my guesswork.</p>
+            <p>Compare Sanskrit texts in my 3D atlas of ancient Indian science and cosmology.</p>
           </figcaption>
           <div class="atlas-actions">
             <a class="button button-main" href="https://datareaper247.github.io/brahmanda/">Open Brahmāṇḍa<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
@@ -221,99 +319,8 @@
               <a href="assets/screens/brahmanda-bare.webp" data-caption="“Hide the guesswork” removes most of what I had to invent. The order and grouping from the text remain." data-source="Brahmāṇḍa, desktop web" data-layout="landscape">Hide the guesswork</a>
             </div>
       </article>
-      <details class="drawer" id="bench">
-        <summary id="bench-title"><svg aria-hidden="true"><use href="assets/icons.svg#bench"/></svg><strong>Electronics and the garden</strong><span>Tracking pH and water levels</span></summary>
-        <p>I still work with Arduino and Raspberry Pi boards, sensors and a soldering iron.</p>
-        <div class="pair">
-          <article class="exhibit" id="circuit">
-            <figure class="frame">
-              <div class="view" data-lab="circuit">
-                <img src="assets/lab-circuit.webp" alt="Drawing of an Arduino, a Raspberry Pi, sensors and an oscilloscope on a circuit board." width="620" height="440" loading="lazy">
-                <canvas aria-hidden="true"></canvas>
-              </div>
-              <figcaption class="bar">
-                <p class="say" role="status">Press a sensor.</p>
-                <div class="controls" role="group" aria-label="Sensors in the circuit drawing" hidden>
-                  <button type="button" class="button" data-act="ph">pH</button>
-                  <button type="button" class="button" data-act="temperature">Temperature</button>
-                  <button type="button" class="button" data-act="nutrients">Nutrients</button>
-                  <button type="button" class="button" data-act="water">Water level</button>
-                </div>
-              </figcaption>
-            </figure>
-            <h4>From sensor to screen</h4>
-            <div class="about">
-              <p>A sensor takes a reading, a board makes sense of it and a screen shows you something useful.</p>
-            </div>
-          </article>
-          <article class="exhibit" id="garden">
-            <figure class="frame">
-              <div class="view view-garden" data-scene="garden">
-                <img src="assets/garden.webp" alt="Drawing of an indoor hydroponic garden with lettuce, a grow light and a water tank." width="806" height="572" loading="lazy">
-                <canvas aria-hidden="true"></canvas>
-              </div>
-              <figcaption class="bar">
-                <p class="say">Grow light on.</p>
-                <div class="controls" role="group" aria-label="Grow light in the garden drawing" hidden>
-                  <button type="button" class="button" data-act="light">Lights off</button>
-                </div>
-              </figcaption>
-            </figure>
-            <h4>An indoor garden, wired up</h4>
-            <div class="about">
-              <p>pH, temperature, nutrient and water-level sensors feed a Python service and a live Django dashboard.</p>
-              <p>I built <a href="https://github.com/datareaper247/sensor-replay">Sensor replay<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a> in Kotlin. It uses sample data to show how late readings fill gaps in the history.</p>
-            </div>
-            <ul class="tags" aria-label="Built with"><li>Python</li><li>Django</li><li>Kotlin</li></ul>
-          </article>
-        </div>
-      </details>
-      <details class="drawer" id="workshop">
-        <summary id="workshop-title"><svg aria-hidden="true"><use href="assets/icons.svg#workshop"/></svg><strong>AI tools and my home lab</strong><span>Checking what coding agents build</span></summary>
-        <p>At ReBound I built <a href="work/#atlas">Atlas</a>, a prototype that helps coding agents find service docs and recovery steps. I was asked to lead the MVP.</p>
-        <div class="pair">
-          <article class="exhibit" id="loop">
-            <figure class="frame">
-              <div class="view" data-lab="loop">
-                <img src="assets/lab-loop.webp" alt="Drawing of a robot that reads a spec, builds a windmill and checks it against the spec." width="620" height="440" loading="lazy">
-                <canvas aria-hidden="true"></canvas>
-              </div>
-              <figcaption class="bar">
-                <p class="say" role="status">Try a flawed part.</p>
-                <div class="controls" role="group" aria-label="Robot build and check drawing" hidden>
-                  <button type="button" class="button" data-act="good">Send a good part</button>
-                  <button type="button" class="button" data-act="flawed">Send a flawed part</button>
-                </div>
-              </figcaption>
-            </figure>
-            <h4>Spec, build, check</h4>
-            <div class="about">
-              <p>With coding agents, I write the specification first, let the agent build from it, then check the result against it.</p>
-            </div>
-          </article>
-          <article class="exhibit" id="home-lab">
-            <figure class="frame">
-              <div class="view view-desk" data-scene="workbench">
-                <img src="assets/workbench.webp" alt="Pixel illustration of a programming desk overlooking the canal at night." width="1240" height="880" loading="lazy">
-                <canvas aria-hidden="true"></canvas>
-              </div>
-              <figcaption class="bar">
-                <p class="say">Late evening, lamp on.</p>
-                <div class="controls" role="group" aria-label="Lamp in the desk drawing" hidden>
-                  <button type="button" class="button" data-act="light">Lamp off</button>
-                </div>
-              </figcaption>
-            </figure>
-            <h4>My home lab</h4>
-            <div class="about">
-              <p>A Proxmox server runs ZFS, LXC, Docker, Kubernetes, segmented networks, automated backups and monitoring. It runs n8n automations, a multi-agent setup with guardrails and Langfuse tracing, and Frigate for the home cameras.</p>
-              <p>My independent CI checker reports missing, skipped or stale required checks. For local runner isolation, I use Lima to give each test job a fresh Linux VM with no host folders mounted, then check that the runner and VM are gone afterwards.</p>
-            </div>
-          </article>
-        </div>
-      </details>
       <details class="drawer" id="helpdesk">
-        <summary id="helpdesk-title"><svg aria-hidden="true"><use href="assets/icons.svg#helpdesk"/></svg><strong>Phone Lessons and Scam Advisor</strong><span>Learning to spot suspicious messages</span></summary>
+        <summary id="helpdesk-title"><svg aria-hidden="true"><use href="assets/icons.svg#helpdesk"/></svg><strong>Phone Lessons and Scam Advisor</strong><span>Offline practice and help with suspicious messages</span></summary>
         <div class="pair">
           <article class="exhibit" id="phone-lessons">
             <figure class="frame">
@@ -379,7 +386,7 @@
         </div>
       </details>
       <details class="drawer" id="code">
-        <summary id="code-title"><svg aria-hidden="true"><use href="assets/icons.svg#workshop"/></svg><strong>Code you can read</strong><span>Five projects with source code</span></summary>
+        <summary id="code-title"><svg aria-hidden="true"><use href="assets/icons.svg#workshop"/></svg><strong>Code you can read</strong><span>Five projects on recovery, reconciliation and testing</span></summary>
       <ul class="ledger">
         <li>
           <h3><a href="https://github.com/datareaper247/settlement-diff">Settlement diff · Java 17<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></h3>
@@ -413,15 +420,19 @@
     <section class="section wrap" id="road" aria-labelledby="road-title">
       <h2 id="road-title">About me</h2>
       <div id="compass">
-        <p id="compass-title">I studied electronics and computer applications in Bengaluru. I moved from building software for a chip store to <a href="work/#coordination">helping start the First Mile squad</a> at ReBound in the Netherlands.</p>
-        <p>I’ve <a href="work/#leadership">mentored 6+ engineers across two squads</a>. I pair with new teammates and write recovery guides for the next person on call.</p>
+        <p id="compass-title">I studied electronics in Bengaluru. Now I live in Almere and help lead <a href="work/#coordination">First Mile at ReBound</a>.</p>
+        <p>I’m curious about quantum physics. My interest in ancient Indian science led me to build Brahmāṇḍa.</p>
+        <div class="questions">
+          <a data-atlas href="assets/screens/brahmanda-mars.webp"><img src="assets/screens/thumb/brahmanda-mars.webp" width="360" height="229" alt="" loading="lazy">Why does Mars seem to move backwards?</a>
+          <a data-atlas href="assets/screens/brahmanda-bare.webp"><img src="assets/screens/thumb/brahmanda-bare.webp" width="360" height="229" alt="" loading="lazy">What did the text leave to my imagination?</a>
+        </div>
         <details class="milestones"><summary>My path since 2012</summary>
       <ol class="journey">
         <li><time>2012</time><strong>Electronics</strong><span>B.Sc. at Jain University, Bengaluru</span></li>
         <li><time>2015</time><strong>Computers</strong><span>Master of Computer Applications, R. V. College of Engineering, Bengaluru</span></li>
         <li><time>2018</time><strong>Texas Instruments</strong><span>Intern, then application developer, then the global online store</span></li>
         <li><time>2022</time><strong>The Netherlands</strong><span>ReBound in Utrecht, starting with labels and carriers</span></li>
-        <li><time>2025</time><strong>First Mile</strong><span>Helped set up a new squad and became its acting tech lead</span></li>
+        <li><time>2025</time><strong>First Mile</strong><span>I helped start the squad and became its acting tech lead. I’ve <a href="work/#leadership">mentored 6+ engineers across two squads</a> at ReBound.</span></li>
         <li><time>2026</time><strong>Agentic AI</strong><span>GitHub Certified: Agentic AI Developer, July 2026</span></li>
       </ol>
         </details>

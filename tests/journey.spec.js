@@ -135,6 +135,28 @@ test('both shortcuts are accessible in the phone introduction', async ({page}) =
   await expectClearLanding(page.locator('#try-it h4'));
 });
 
+test('the first two labs show their work on a small phone before opening', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 568});
+  await page.goto('/#build');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('#build details[open]')).toHaveCount(0);
+  for (const [id, evidence] of [
+    ['workshop', 'Langfuse'],
+    ['bench', 'hydroponic garden'],
+  ]) {
+    const summary = page.locator(`#${id} > summary`);
+    await expect(summary.locator('span')).toContainText(evidence);
+    await expect(summary.locator('span')).toBeVisible();
+    await expect(summary).toBeInViewport({ratio: 1});
+  }
+  const lab = page.locator('#workshop > summary');
+  await lab.press('Enter');
+  await expect(page.locator('#loop .controls')).toBeVisible();
+  await expect(page.locator('#home-lab a[href$="/independent-ci-verification"]')).toBeVisible();
+  await lab.press('Space');
+  await expect(page.locator('#loop')).toBeHidden();
+});
+
 test('a direct project link opens its native drawer', async ({page}) => {
   await page.goto('/#phone-lessons');
   const drawer = page.locator('#helpdesk');
