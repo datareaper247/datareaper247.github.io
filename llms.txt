@@ -5,7 +5,7 @@
 ## Interests and background
 - Electronics and IoT: B.Sc. in Electronics (Jain University); Arduino, Raspberry Pi, sensors, ICs, circuit boards, soldering.
 - Physics, quantum physics and the fundamental sciences.
-- Agentic engineering and robotics: GitHub Certified: Agentic AI Developer (July 2026); built Atlas, a Model Context Protocol (MCP) prototype that helps coding agents find service docs and recovery steps, then asked to lead the MVP.
+- Agentic engineering and robotics: GitHub Certified: Agentic AI Developer (July 2026); built Atlas, a Model Context Protocol (MCP) prototype that helps coding agents find service docs and recovery steps. Engineering leadership asked me to lead the MVP.
 - Also holds a Master of Computer Applications (R. V. College of Engineering).
 
 ## Personal projects
@@ -21,7 +21,7 @@
 - Texas Instruments (Bengaluru), January 2018 to August 2022. Information Technology Intern, Application Developer, then SAP Hybris Developer. Built internal services in Node.js and TypeScript as an Application Developer. Worked on React front ends for business applications at Texas Instruments. Personal projects include React Native and Next.js.
 - Languages: Java 8 to 21, TypeScript, JavaScript, Python (production experience), SQL, C#, Kotlin (personal projects).
 - Java backend services, Spring Boot REST APIs, TypeScript, Node.js, AWS, event-driven systems, infrastructure as code and technical ADRs.
-- I work independently and in teams on near-real-time systems.
+- I’ve worked on near-real-time systems independently and in teams.
 - Led event-driven parcel billing. Finance’s monthly billing effort fell from 4+ weeks to under one week. Finance identified and invoiced previously missed charges. Redesigned two label services for a platform covering 50+ carriers in 30+ countries. Mentored 6+ engineers across two squads.
 - Use AI-assisted, spec-driven development with coding agents, and demoed Claude Code at the company tech forum. Wrote technical ADRs, API contracts and recovery runbooks.
 - Integrated Adyen and PayPal into the production checkout at Texas Instruments and helped the commerce team move from fortnightly releases to daily deployments.
