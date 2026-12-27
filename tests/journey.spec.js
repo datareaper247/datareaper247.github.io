@@ -53,6 +53,28 @@ test('the town signs stay below the introduction on short laptop screens', async
   }
 });
 
+test('the introduction connects enterprise leadership to the Atlas prototype', async ({page}) => {
+  await page.setViewportSize({width: 1280, height: 720});
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const intro = page.locator('.hero-words');
+  await expect(intro.locator('h1')).toContainText(/enterprise systems.*AI agents/s);
+  await expect(intro).toContainText('Senior Software Engineer and acting tech lead at ReBound');
+  await expect(intro).toContainText('Spring Boot');
+  await expect(intro).toContainText('soldering iron');
+  await expect(intro.locator('.hero-result')).toContainText(
+    'Finance’s monthly billing effort from 4+ weeks to under one week',
+  );
+  await expect(page.locator('.hero-tools .motion-toggle')).toBeInViewport({ratio: 1});
+  const atlas = intro.getByRole('link', {name: /Atlas.*prototype/});
+  await expect(atlas).toBeInViewport({ratio: 1});
+  await tabTo(page, atlas);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL('/work/#atlas');
+  await expectClearLanding(page.locator('#atlas h4'));
+  await expect(page.locator('#atlas .lead')).toContainText('existing SSO permissions');
+});
+
 test('the town sign leads to six work highlights', async ({page}) => {
   await page.goto('/');
   await page.locator('.sign-route').click();

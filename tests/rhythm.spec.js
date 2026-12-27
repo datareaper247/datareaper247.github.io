@@ -80,6 +80,12 @@ test('small phones show the full result and clock flag', async ({page}) => {
   ]) {
     await page.setViewportSize({width, height});
     await expect(page.locator('.hero-result')).toBeInViewport({ratio: 1});
+    const result = page.locator('.hero-result mark');
+    const lines = await result.evaluate(el => el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight));
+    expect(lines).toBeCloseTo(1, 1);
+    for (const name of ['Selected work', 'Try the parcel demo']) {
+      await expect(page.locator('.hero-links').getByRole('link', {name})).toBeInViewport({ratio: 1});
+    }
     const box = await page.locator('.pin-flag').boundingBox();
     expect(box.y).toBeGreaterThanOrEqual(75);
   }

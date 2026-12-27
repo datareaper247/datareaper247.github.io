@@ -27,7 +27,7 @@
   --enamel-edge: #4f7fd8; /* the thin outline of a tag */
 
   /* Contrast of size does the work: huge signs, calm small text. */
-  --size-name: min(168px, 11.6vw, 19vh);
+  --size-name: clamp(82px, min(9.2vw, 14vh), 134px);
   --size-display: clamp(64px, 7.3vw, 104px);  /* section titles */
   --size-title: clamp(48px, 4.3vw, 60px);     /* places and employers */
   --size-item: clamp(30px, 2.4vw, 34px);      /* exhibits, stories, entries */
