@@ -42,6 +42,7 @@
   text-wrap: balance;
 }
 .hero-intro { max-width: 31em; margin-top: var(--s2); }
+.hero-result { max-width: 31em; margin-top: 10px; font-size: .9em; line-height: 1.3; }
 .hero-links { display: flex; flex-wrap: wrap; column-gap: var(--s3); font-weight: 700; }
 .hero-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: var(--lamp); }
 @media (max-width: 389px) {
@@ -218,6 +219,7 @@
   .hero h1 { font-size: 54px; }
   .hero h1 small { font-size: 25px; margin-top: 12px; }
   .hero-intro { margin-top: 12px; }
+  .hero-result { margin-top: 8px; font-size: 15px; line-height: 1.25; }
 }
 
 /* ---------- Sections and places ---------- */
