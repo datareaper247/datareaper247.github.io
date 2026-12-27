@@ -8,7 +8,7 @@ framework, no build step, no runtime dependencies, no external requests.
 
 ```
 index.html          home page
-work/index.html     "Enterprise systems": every story and the toolbox
+work/index.html     Engineering decisions, career history and the full toolbox
 404.html            the town's answer to a wrong address
 css/                design tokens, base, components, one sheet per page, print
 js/main.js          entry point for every page
@@ -52,6 +52,16 @@ Without JavaScript the image stands on its own; print leaves the pictures out.
   a project open its enclosing disclosure. Links marked `data-atlas` in the
   rhythm experiment and biography open a matching Brahmāṇḍa screen. Their
   image URLs also work when the viewer is unavailable.
+
+## Work archive
+
+Four illustrated questions open the first case in each chapter. Both the canal
+index and the phone menu follow the same reading order. Keep the two lists in
+sync when changing story IDs or labels. The phone control uses the short label
+and the article’s `data-context`. All 24 stories keep their original fragments.
+The parcel model and personal agent experiment sit alongside the work stories.
+Earlier Texas Instruments roles and the full skills list use native details.
+Printing expands them temporarily. The site has no compilation step.
 
 ## Decisions
 

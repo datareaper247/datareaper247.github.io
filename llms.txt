@@ -32,6 +32,11 @@
 ## Links
 - Home: https://datareaper247.github.io/
 - Interactive parcel demo: https://datareaper247.github.io/work/#try-it
-- Every work story and the full toolbox: https://datareaper247.github.io/work/
+- Enterprise architecture and parcel billing: https://datareaper247.github.io/work/#architecture
+- Agentic engineering and the Atlas prototype: https://datareaper247.github.io/work/#agentic
+- Technical leadership and incident response: https://datareaper247.github.io/work/#technical-leadership
+- Commercial and domain expertise in payments and retail returns: https://datareaper247.github.io/work/#commercial
+- Career and earlier work: https://datareaper247.github.io/work/#career
+- Technical skills and related cases: https://datareaper247.github.io/work/#skills
 - https://www.linkedin.com/in/ashwinspurohit/
 - https://github.com/datareaper247

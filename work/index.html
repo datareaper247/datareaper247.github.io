@@ -5,12 +5,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ashwin Purohit | Senior Software Engineer | Java Backend, Spring Boot &amp; AWS</title>
-  <meta name="description" content="I’m acting tech lead for First Mile at ReBound. Explore distributed billing on AWS, my AI prototype for engineers and global payments at Texas Instruments.">
+  <title>Engineering decisions | Ashwin Purohit | Java, AWS &amp; agentic AI</title>
+  <meta name="description" content="How I design enterprise systems, build tools for AI coding agents and lead engineering work in retail returns and global commerce.">
   <meta name="author" content="Ashwin Purohit">
   <meta name="theme-color" content="#0f0b31">
-  <meta property="og:title" content="Ashwin Purohit | Senior Software Engineer | Java Backend, Spring Boot &amp; AWS">
-  <meta property="og:description" content="I’m acting tech lead for First Mile at ReBound. Explore distributed billing on AWS, my AI prototype for engineers and global payments at Texas Instruments.">
+  <meta property="og:title" content="Engineering decisions | Ashwin Purohit | Java, AWS &amp; agentic AI">
+  <meta property="og:description" content="How I design enterprise systems, build tools for AI coding agents and lead engineering work in retail returns and global commerce.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datareaper247.github.io/work/">
   <meta property="og:image" content="https://datareaper247.github.io/assets/share.png">
@@ -21,6 +21,8 @@
   <link rel="canonical" href="https://datareaper247.github.io/work/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/town/BigShoulders-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/town/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/town/InstrumentSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
@@ -53,134 +55,174 @@
   <main id="main">
     <header class="page-head wrap">
       <p class="print-only">Ashwin Purohit</p>
-      <h1>Enterprise systems</h1>
+      <h1>Engineering decisions</h1>
       <button type="button" class="button motion-toggle" aria-pressed="false" aria-label="Pause animations" hidden>
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#pause"/></svg>
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#play"/></svg>
       </button>
-      <p class="lead">As acting tech lead for First Mile at ReBound, I design and build Java and Spring Boot services on AWS for retail returns. At Texas Instruments, I owned incident response for a chip store with <mark>millions of visits a day</mark>.</p>
+      <p class="lead">I lead technical design for <mark>retail returns</mark> at ReBound. At Texas Instruments, I integrated payments and owned incident response for the global store.</p>
       <nav class="decisions" aria-label="Engineering decisions">
-        <a href="#reconciliation">How do we guard against double billing?<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></a>
-        <a href="#atlas">What can an AI coding agent read?<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></a>
-        <a href="#leadership">How do I mentor engineers across squads?<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></a>
-        <a href="#storefront">How did checkout stay open during a bot attack?<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></a>
+        <a href="#reconciliation">
+          <span class="view"><img src="../assets/lab-conveyor.webp" width="620" height="440" alt=""></span>
+          <strong>Enterprise architecture<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></strong>
+          <span>How do we avoid double billing?</span>
+        </a>
+        <a href="#atlas">
+          <span class="view"><img src="../assets/lab-loop.webp" width="620" height="440" alt=""></span>
+          <strong>Agentic engineering<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></strong>
+          <span>What can an AI coding agent read?</span>
+        </a>
+        <a href="#leadership">
+          <span class="view" data-scene="rebound"><img src="../assets/utrecht.webp" width="740" height="524" alt=""><canvas aria-hidden="true"></canvas></span>
+          <strong>Technical leadership<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></strong>
+          <span>How do I mentor engineers across squads?</span>
+        </a>
+        <a href="#storefront">
+          <span class="view" data-scene="bengaluru"><img src="../assets/bengaluru.webp" width="740" height="524" alt=""><canvas aria-hidden="true"></canvas></span>
+          <strong>Commercial and domain expertise<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></strong>
+          <span>How did checkout stay open during a bot attack?</span>
+        </a>
       </nav>
-      <p class="links"><a href="../#work">Work highlights</a><a href="#try-it">Try the parcel demo</a><a href="#skills">Technical skills</a></p>
+      <p class="links"><a href="../#work">Work highlights</a><a href="#try-it">Try the parcel demo</a><a href="#career">Career</a><a href="#skills">Technical skills</a></p>
     </header>
 
-    <!-- The phone's way around: the same stories as the two side indexes, in one line. -->
     <details class="index-line">
       <summary>All stories</summary>
       <nav aria-label="All stories">
         <ul>
-          <li><a href="#rebound">ReBound</a></li>
-          <li><a href="#billing">From billing rules to an event-driven system</a></li>
-          <li><a href="#try-it">Parcel demo</a></li>
-          <li><a href="#reconciliation">Isolating failures in distributed billing</a></li>
-          <li><a href="#coordination">Technical leadership for First Mile</a></li>
-          <li><a href="#routing">Routing rules that change without a release</a></li>
-          <li><a href="#on-call">Observability other squads adopted, and 24/7 on-call</a></li>
-          <li><a href="#leadership">Mentoring engineers so knowledge is shared</a></li>
-          <li><a href="#product">Product discovery and business analysis</a></li>
-          <li><a href="#labels">50+ carriers on one platform</a></li>
-          <li><a href="#expert">Subject matter expert for AWS and logistics</a></li>
-          <li><a href="#escalation">A client escalation over label metrics</a></li>
-          <li><a href="#atlas">Atlas, an MCP prototype for AI coding agents</a></li>
-          <li><a href="#infrastructure">Lower cloud costs and shared standards</a></li>
-          <li><a href="#texas">Texas Instruments</a></li>
-          <li><a href="#releases">Release engineering: fortnightly releases to daily deployments</a></li>
-          <li><a href="#storefront">Bot defence during the chip shortage</a></li>
-          <li><a href="#store-operations">Production ownership of a global store</a></li>
-          <li><a href="#performance">Performance tuning, measured in production</a></li>
-          <li><a href="#commerce">Payments and recovery in SAP Commerce</a></li>
-          <li><a href="#integrations">Storefront components and partner integrations</a></li>
-          <li><a href="#application">Sales tools used every day</a></li>
-          <li><a href="#migration">A server migration with systems kept live</a></li>
-          <li><a href="#business-tools">Business tools for Legal, Sales and Procurement</a></li>
-          <li><a href="#support">SAP BW on-call and training newcomers</a></li>
-          <li><a href="#hackathons">Two hackathons: a chatbot and an RPA bot</a></li>
-          <li><a href="#intern">A download portal rebuilt from scratch</a></li>
-          <li><a href="#skills">The toolbox</a></li>
+          <li><a href="#architecture">Enterprise architecture</a>
+            <ul>
+              <li><a href="#reconciliation">Duplicate charges</a></li>
+              <li><a href="#billing">Billing rules</a></li>
+              <li><a href="#try-it">Parcel demo</a></li>
+              <li><a href="#infrastructure">Cloud costs</a></li>
+              <li><a href="#performance">Store performance</a></li>
+              <li><a href="#integrations">Partner integrations</a></li>
+            </ul>
+          </li>
+          <li><a href="#agentic">Agentic engineering</a>
+            <ul>
+              <li><a href="#atlas">Atlas prototype</a></li>
+              <li><a href="#agent-lab">Worker recovery</a></li>
+            </ul>
+          </li>
+          <li><a href="#technical-leadership">Technical leadership</a>
+            <ul>
+              <li><a href="#leadership">Mentoring</a></li>
+              <li><a href="#coordination">Leading First Mile</a></li>
+              <li><a href="#on-call">Billing alerts</a></li>
+              <li><a href="#expert">Ownership handover</a></li>
+              <li><a href="#escalation">Client escalation</a></li>
+              <li><a href="#releases">Daily deployments</a></li>
+              <li><a href="#store-operations">Incident response</a></li>
+            </ul>
+          </li>
+          <li><a href="#commercial">Commercial and domain expertise</a>
+            <ul>
+              <li><a href="#storefront">Checkout under attack</a></li>
+              <li><a href="#commerce">Payments and refunds</a></li>
+              <li><a href="#labels">Carrier integrations</a></li>
+              <li><a href="#routing">Carrier routing</a></li>
+              <li><a href="#product">Choosing pilots</a></li>
+            </ul>
+          </li>
+          <li><a href="#career">Career and earlier work</a>
+            <ul>
+              <li><a href="#rebound">ReBound</a></li>
+              <li><a href="#texas">Texas Instruments</a></li>
+              <li><a href="#application">Sales tools</a></li>
+              <li><a href="#migration">Server migration</a></li>
+              <li><a href="#business-tools">Business tools</a></li>
+              <li><a href="#support">SAP BW support</a></li>
+              <li><a href="#hackathons">Automation prototypes</a></li>
+              <li><a href="#intern">Download portal</a></li>
+            </ul>
+          </li>
+          <li><a href="#skills">Technical skills</a></li>
         </ul>
       </nav>
     </details>
 
-    <section class="employer wrap" id="rebound" aria-labelledby="rebound-title">
-      <header class="employer-head">
-        <figure class="frame">
-          <div class="view view-rebound" data-scene="rebound">
-            <img src="../assets/utrecht.webp" alt="" width="740" height="524">
-            <canvas aria-hidden="true"></canvas>
-          </div>
-          <figcaption class="bar"><p class="say">September 2022 to present</p></figcaption>
-        </figure>
-        <div>
-          <h2 id="rebound-title">ReBound</h2>
-          <p class="company">Cycleon B.V., Utrecht. Reverse logistics: e-commerce returns for enterprise retailers.</p>
-          <p class="summary">When you send an online order back, something has to choose the carrier, print the label and work out the bill. I lead the technical design and delivery of those systems, across an international carrier network that handles millions of returns a year.</p>
-          <ul class="roles">
-            <li><a href="#rebound-squad-1">First Mile squad</a> <span>Acting tech lead for First Mile, 2025 to present</span></li>
-            <li><a href="#rebound-squad-2">Shipments, labels and routing squad</a> <span>Joined ReBound as a Full Stack Engineer in September 2022</span></li>
-            <li><a href="#rebound-squad-3">Across both squads</a> <span>Platform and AI work</span></li>
-          </ul>
-        </div>
-      </header>
-      <div class="with-index">
-        <nav class="index" aria-label="ReBound stories">
-          <div class="waterway" aria-hidden="true"><img src="../assets/launch.webp" alt="" width="400" height="121" loading="lazy"></div>
-          <ul>
-            <li>
-              <a href="#rebound-squad-1">First Mile squad</a>
-              <ul>
-                <li><a href="#billing">From billing rules to an event-driven system</a></li>
-                <li><a href="#try-it">Parcel demo</a></li>
-                <li><a href="#reconciliation">Isolating failures in distributed billing</a></li>
-                <li><a href="#coordination">Technical leadership for First Mile</a></li>
-                <li><a href="#routing">Routing rules that change without a release</a></li>
-                <li><a href="#on-call">Observability other squads adopted, and 24/7 on-call</a></li>
-                <li><a href="#leadership">Mentoring engineers so knowledge is shared</a></li>
-                <li><a href="#product">Product discovery and business analysis</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="#rebound-squad-2">Shipments, labels and routing squad</a>
-              <ul>
-                <li><a href="#labels">50+ carriers on one platform</a></li>
-                <li><a href="#expert">Subject matter expert for AWS and logistics</a></li>
-                <li><a href="#escalation">A client escalation over label metrics</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="#rebound-squad-3">Across both squads</a>
-              <ul>
-                <li><a href="#atlas">Atlas, an MCP prototype for AI coding agents</a></li>
-                <li><a href="#infrastructure">Lower cloud costs and shared standards</a></li>
-              </ul>
-            </li>
-          </ul>
-          <a class="index-next" href="#texas">Next: Texas Instruments</a>
-        </nav>
-        <div class="stories">
-        <section class="squad" aria-labelledby="rebound-squad-1">
-          <header class="squad-head">
-            <h3 id="rebound-squad-1">First Mile squad</h3>
-            <p>Acting tech lead for First Mile, 2025 to present</p>
-          </header>
-          <article class="story" id="billing">
-            <h4>From billing rules to an event-driven system</h4>
-            <p class="lead">I led event-driven billing for all clients, from a commercial brief to production.</p>
-            <p>Automating invoicing and reconciliation cut Finance’s monthly billing effort <mark>from 4+ weeks to under one week</mark>. Finance identified and invoiced previously missed charges.</p>
-            <ul class="facts">
-              <li>I agreed billable events, exception handling and reconciliation rules with Finance, Product, Sales, BI and Operations, and wrote most of the specifications.</li>
-              <li>I ran the build versus buy evaluation for invoicing and decided which steps to keep in-house.</li>
-              <li>I agreed rollout priorities and helped choose pilot clients.</li>
+    <div class="wrap archive">
+      <nav class="index" aria-label="Work stories">
+        <div class="waterway" aria-hidden="true"><img src="../assets/launch.webp" alt="" width="400" height="121" loading="lazy"></div>
+        <ul>
+          <li><a href="#architecture">Enterprise architecture</a>
+            <ul>
+              <li><a href="#reconciliation">Duplicate charges</a></li>
+              <li><a href="#billing">Billing rules</a></li>
+              <li><a href="#try-it">Parcel demo</a></li>
+              <li><a href="#infrastructure">Cloud costs</a></li>
+              <li><a href="#performance">Store performance</a></li>
+              <li><a href="#integrations">Partner integrations</a></li>
             </ul>
-            <div class="margin">
-              <p class="figure"><b class="number">5 <span class="unit">departments</span></b> <span class="cap">agreed on what to bill and when</span></p>
-            </div>
-            <p class="links"><a href="https://github.com/datareaper247/settlement-diff">Java 17 Settlement diff using synthetic statements<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a></p>
+          </li>
+          <li><a href="#agentic">Agentic engineering</a>
+            <ul>
+              <li><a href="#atlas">Atlas prototype</a></li>
+              <li><a href="#agent-lab">Worker recovery</a></li>
+            </ul>
+          </li>
+          <li><a href="#technical-leadership">Technical leadership</a>
+            <ul>
+              <li><a href="#leadership">Mentoring</a></li>
+              <li><a href="#coordination">Leading First Mile</a></li>
+              <li><a href="#on-call">Billing alerts</a></li>
+              <li><a href="#expert">Ownership handover</a></li>
+              <li><a href="#escalation">Client escalation</a></li>
+              <li><a href="#releases">Daily deployments</a></li>
+              <li><a href="#store-operations">Incident response</a></li>
+            </ul>
+          </li>
+          <li><a href="#commercial">Commercial and domain expertise</a>
+            <ul>
+              <li><a href="#storefront">Checkout under attack</a></li>
+              <li><a href="#commerce">Payments and refunds</a></li>
+              <li><a href="#labels">Carrier integrations</a></li>
+              <li><a href="#routing">Carrier routing</a></li>
+              <li><a href="#product">Choosing pilots</a></li>
+            </ul>
+          </li>
+          <li><a href="#career">Career and earlier work</a>
+            <ul>
+              <li><a href="#rebound">ReBound</a></li>
+              <li><a href="#texas">Texas Instruments</a></li>
+              <li><a href="#application">Sales tools</a></li>
+              <li><a href="#migration">Server migration</a></li>
+              <li><a href="#business-tools">Business tools</a></li>
+              <li><a href="#support">SAP BW support</a></li>
+              <li><a href="#hackathons">Automation prototypes</a></li>
+              <li><a href="#intern">Download portal</a></li>
+            </ul>
+          </li>
+          <li><a href="#skills">Technical skills</a></li>
+        </ul>
+      </nav>
+
+      <div class="chapters">
+        <section class="pillar" id="architecture" aria-labelledby="architecture-title">
+          <h2 id="architecture-title">Enterprise architecture</h2>
+          <h3>ReBound</h3>
+          <article class="story" id="reconciliation" data-context="First Mile squad">
+            <h4>When the same parcel is scanned twice</h4>
+            <p class="lead">We check parcel events in DynamoDB and look for earlier invoices before charging a client.</p>
+            <p>I designed the billing service around a shared Spring Cloud Function codebase. I compared AWS Lambda with ECS against our event volumes, arrival patterns and processing windows. We chose Lambda.</p>
+            <p>EventBridge routes events to separate SQS queues with their own dead-letter queues. <mark>We can retry one feed while the others keep running.</mark> I spotted a CloudFormation rollback risk involving Lambda event source mappings and a retained DynamoDB table. I proposed holding events in SQS during the pause.</p>
+            <p>A unique charge can still be wrong. <a href="#on-call">See how we traced a billing error</a>.</p>
+            <aside class="margin related"><h5>Follow a parcel</h5><a href="#billing">What counts as billable?</a><a href="#try-it">Try a double scan</a></aside>
           </article>
-          <article class="exhibit toy" id="try-it">
+          <article class="story" id="billing" data-context="First Mile squad">
+            <h4>Agreeing what to bill</h4>
+            <p class="lead">I led event-driven billing for all clients, from the commercial brief to production.</p>
+            <p>I agreed billable events, exceptions and reconciliation rules with Finance, Product, Sales, BI and Operations. I wrote most of the specifications, evaluated buying versus building invoicing and decided which steps to keep in-house.</p>
+            <p>Automating invoicing and reconciliation cut Finance’s monthly billing effort <mark>from 4+ weeks to under one week</mark>. Finance identified and invoiced previously missed charges.</p>
+            <p>Try the <a href="#try-it">parcel demo</a>, then follow the <a href="#reconciliation">duplicate checks</a> and the <a href="#on-call">alerts that caught incorrect charges</a>.</p>
+            <aside class="margin">
+              <p class="figure"><b class="number">5 <span class="unit">departments</span></b> <span class="cap">agreed on what to bill and when</span></p>
+            </aside>
+            <p class="sample">Personal project · <a href="https://github.com/datareaper247/settlement-diff">Settlement diff<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a> compares synthetic statements in Java 17.</p>
+          </article>
+          <article class="exhibit toy" id="try-it" data-context="First Mile squad">
             <h4>Parcel demo</h4>
             <p class="challenge">One parcel, two scans. How many bills?<span class="js-only"> Break billing, scan one parcel twice, wait for it to ship, then fix billing.</span></p>
             <figure class="frame">
@@ -201,413 +243,277 @@
               </figcaption>
             </figure>
             <div class="about">
-              <p>This little model keeps shipping while billing is down. When the queue drains, it checks each parcel number against the ones already billed.</p>
+              <p>This model keeps the queue and billed parcel numbers in memory. In <a href="#reconciliation">the production system</a>, separate queues isolate failures and DynamoDB helps detect duplicates.</p>
             </div>
             <p class="links"><span><a href="https://github.com/datareaper247/datareaper247.github.io/blob/main/js/conveyor-state.js">The toy’s code<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a> and <a href="https://github.com/datareaper247/datareaper247.github.io/blob/main/tests/unit/conveyor.test.js">its tests<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a></span></p>
           </article>
-          <article class="story" id="reconciliation">
-            <h4>Isolating failures in distributed billing</h4>
-            <p class="lead">When one billing feed fails, we can retry it while the others keep running.</p>
-            <p>I designed the service around a shared Spring Cloud Function codebase running on several AWS Lambda functions. EventBridge routes events. Separate SQS queues and dead-letter queues isolate failures. To guard against duplicate charges, we <mark>deduplicate parcel events in DynamoDB</mark> and check previous invoices.</p>
-            <ul class="facts">
-              <li>I compared Lambda and ECS against event volumes, arrival times and processing windows. The team chose Lambda.</li>
-              <li>I caught a CloudFormation rollback risk involving Lambda event source mappings and a retained DynamoDB table, and proposed holding events in SQS while billing was paused.</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>Java</li><li>Spring Cloud Function</li><li>AWS Lambda</li><li>SQS</li><li>EventBridge</li><li>DynamoDB</li><li>CloudFormation</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="statement">One failure stays small</b> <span class="cap">Each feed is isolated from the rest</span></p>
-            </div>
+          <article class="story" id="infrastructure" data-context="ReBound">
+            <h4>When smaller services cost more</h4>
+            <p class="lead">I cut infrastructure costs by moving Spring Boot services from EC2 to Docker on ECS Fargate and consolidating services that made needless network calls.</p>
+            <p>I owned infrastructure and deployments for Java and Node.js services on Lambda, ECS and EC2, using CloudFormation. I built carrier integrations in TypeScript on Lambda, worked on the carrier gateway on ECS and moved integrations into a shared monorepo.</p>
+            <p>I restored label generation after tracing an outage to an outdated TLS version in a legacy service. I flagged the same risk to other teams.</p>
+            <p>I built Kinesis streams for shipment, carrier, billing and routing events, with Athena for analysis. I added SonarQube to CI and set coding and API documentation standards that other engineers adopted.</p>
           </article>
-          <article class="story" id="coordination">
-            <h4>Technical leadership for First Mile</h4>
-            <p class="lead">I helped set up the First Mile squad, joined as the engineer who already knew the domain, and am now its acting tech lead.</p>
-            <p>I am <mark>responsible for architecture, delivery planning and design reviews</mark>. I lead discovery and cross-team design reviews, write production code and see work through release and support.</p>
-            <ul class="facts">
-              <li>I take business needs through discovery, PRDs, high-level designs, technical specifications and epics with acceptance criteria, then estimate and prioritise the work with Product.</li>
-              <li>I set the team’s technical priorities and roadmap in consultation with the Product Owner.</li>
-              <li>I settle technical disagreements by weighing requirements, team bandwidth and maintainability, and escalate when needed.</li>
-              <li>I presented designs to principal engineers, agreed ownership boundaries and resolved dependencies between squads.</li>
-            </ul>
-            <div class="margin">
-              <p class="figure"><b class="statement">Discovery to release</b> <span class="cap">Acting tech lead, First Mile squad, 2025 to present</span></p>
-            </div>
+          <h3>Texas Instruments</h3>
+          <article class="story" id="performance" data-context="Texas Instruments">
+            <h4>Tuning a live storefront</h4>
+            <p class="lead">I measured each change against production baselines for throughput and page load time.</p>
+            <p>I tuned Solr queries, database connection pools, Ehcache, Redis and CDN caching. <a href="#store-operations">Our production monitoring</a> helped me trace slow pages and failed integrations.</p>
           </article>
-          <article class="story" id="routing">
-            <h4>Routing rules that change without a release</h4>
-            <p class="lead">I’m leading the design of a routing engine so Operations can change carrier rules without a software release.</p>
-            <p>Carrier routing rules vary by client, route and price. I mapped how they vary and designed a way for <mark>implementation managers to maintain them in a UI</mark>.</p>
-            <ul class="facts">
-              <li>I evaluated the DMN standard and several rules engines, including GoRules ZEN, Easy Rules and OpenL Tablets, and planned a phased migration with the existing engine as fallback.</li>
-              <li>I built shared Java and Spring Boot services that give several applications carrier coverage and shipping options through GraphQL, using PostGIS spatial queries and the carrier catalogue.</li>
-              <li>I helped protect carrier credentials with AWS KMS envelope encryption (AES-256-GCM).</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>Java</li><li>Spring Boot</li><li>GraphQL</li><li>PostGIS</li><li>AWS KMS</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="statement">Rules without a release</b> <span class="cap">Design goal for the routing engine</span></p>
-            </div>
-          </article>
-          <article class="story" id="on-call">
-            <h4>Observability other squads adopted, and 24/7 on-call</h4>
-            <p class="lead">I co-led the rollout of logs, tracing, metrics and runbooks, and <mark>other squads adopted it as their standard</mark>.</p>
-            <p>The standard covers structured logs, correlation IDs, distributed tracing, Prometheus metrics, Grafana dashboards for latency and service levels, and alerting runbooks.</p>
-            <ul class="facts">
-              <li>I took week-long 24/7 on-call shifts for the whole company and was often the first developer called, including for services outside my team.</li>
-              <li>I triaged incidents by customer impact, decided whether to patch, roll back or coordinate recovery, and wrote blameless postmortems.</li>
-              <li>I pushed for billing alerts and dashboards that had been seen as low priority. The alerts caught real charging errors as they happened and helped trace them to a classification rule, and Prometheus metrics confirmed the fix.</li>
-              <li>Finance could also see parcels billed per client by week and month.</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>Prometheus</li><li>Grafana</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="number">24/7</b> <span class="cap">Week-long on-call for the whole company</span></p>
-            </div>
-          </article>
-          <article class="story" id="leadership">
-            <h4>Mentoring engineers so knowledge is shared</h4>
-            <p class="lead">I mentored 6+ engineers across two squads.</p>
-            <p>I onboarded, trained and mentored a tech lead, senior, mid-level and junior engineers and a product owner through pairing, design discussions and code reviews.</p>
-            <ul class="facts">
-              <li>I ran knowledge-transfer sessions on service maps, ownership and data flows.</li>
-              <li>I wrote architecture decision records (ADRs), API contracts and recovery runbooks <mark>so engineers could run services independently</mark>.</li>
-              <li>In code review I check idempotency, retries, service boundaries, data contracts and fit with the domain model, and I explain the reasoning and alternatives. I have caught idempotency and retry bugs this way.</li>
-              <li>I taught the Product Owner the first mile domain, its services and which teams own them.</li>
-            </ul>
-            <div class="margin">
-              <p class="figure"><b class="number">6+ <span class="unit">engineers</span></b> <span class="cap">mentored across two squads</span></p>
-            </div>
-          </article>
-          <article class="story" id="product">
-            <h4>Product discovery and business analysis</h4>
-            <p class="lead">I helped shape products with the Product Owner, using client segmentation and carrier performance analysis to guide <mark>which clients and products to focus on</mark>.</p>
-            <p>I helped segment clients using their historical data, match them to product offerings and choose who to approach first. I also helped select the clients to go live first on new products and platform migrations.</p>
-            <ul class="facts">
-              <li>I analysed losses caused by carrier performance and used the findings to help design new products.</li>
-              <li>I identified clients for product discovery and early feature testing, drawing on domain knowledge and contacts across the company.</li>
-              <li>I helped the Product Owner scope and estimate new projects from both the business and technical side.</li>
-              <li>I ranked backlog items by client value against effort.</li>
-              <li>I advised Sales on technical feasibility for prospective clients and tenders.</li>
-              <li>I joined client calls on important issues as service owner or subject matter expert, including calls about the Windsor Framework.</li>
-              <li>I used recurring support issues to suggest product improvements.</li>
-            </ul>
+          <article class="story" id="integrations" data-context="Texas Instruments">
+            <h4>Connecting the storefront to its partners</h4>
+            <p class="lead">I built reusable Angular and Stencil.js components and the Java logic behind the B2B and B2C buying journeys.</p>
+            <p>I connected the store to internal systems and external partners through inbound and outbound integrations, data feeds and reporting pipelines using Dell Boomi, SAP Data Hub and Google Cloud.</p>
           </article>
         </section>
-        <section class="squad" aria-labelledby="rebound-squad-2">
-          <header class="squad-head">
-            <h3 id="rebound-squad-2">Shipments, labels and routing squad</h3>
-            <p>Joined ReBound as a Full Stack Engineer in September 2022</p>
-          </header>
-          <article class="story" id="labels">
-            <h4>50+ carriers on one platform</h4>
-            <p class="lead">Our platform handles millions of returns a year across 50+ carriers in 30+ countries.</p>
-            <p>I redesigned two label services around a shared interface, configuration and contract tests. The team could then add carriers <mark>without rebuilding the shared workflow</mark>.</p>
-            <ul class="facts">
-              <li>I led the design, integration testing and deployment of Windsor Framework label changes for a retailer handling returns for repair. We delivered in two weeks and kept shipments moving during rollout.</li>
-              <li>I investigated label generation times against contractual SLAs, then restructured PostgreSQL schemas, tuned queries and added Redis caching on the busiest paths.</li>
-              <li>I built the client portal’s backend services in TypeScript and Node.js.</li>
-              <li>I took client product and configuration screens from Figma through working prototypes to production, with reusable components and shared modules for forms and validation. I connected them to REST APIs and GraphQL.</li>
-              <li>I extended the Angular and TypeScript screens that Operations uses to manage shipments, generate labels and configure carriers.</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>Java</li><li>TypeScript</li><li>Node.js</li><li>AWS Lambda</li><li>PostgreSQL</li><li>Redis</li><li>Angular</li><li>Figma</li><li>REST APIs</li><li>GraphQL</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="number">50+ <span class="unit">carriers</span></b> <span class="cap">in 30+ countries</span></p>
-              <p class="figure"><b class="number">2 <span class="unit">weeks</span></b> <span class="cap">to deliver the Windsor Framework label changes</span></p>
-            </div>
-          </article>
-          <article class="story" id="expert">
-            <h4>Subject matter expert for AWS and logistics</h4>
-            <p class="lead">Within two years I was the team’s <mark>subject matter expert and main contact</mark> for AWS and logistics.</p>
-            <p>The squad covered shipments, labels, carrier integrations, customs, consolidation and document management.</p>
-            <ul class="facts">
-              <li>I led the handover of billing and routing to a new squad, including service ownership and incident response.</li>
-              <li>When Product or business analysis cover was thin, I wrote specifications directly from business requests.</li>
-              <li>I interviewed candidates for senior engineer and business analyst roles.</li>
-              <li>I onboarded and mentored a senior engineer and a business analyst.</li>
-            </ul>
-          </article>
-          <article class="story" id="escalation">
-            <h4>A client escalation over label metrics</h4>
-            <p class="lead">A client asked how we measured label generation <mark>when a request failed</mark>.</p>
-            <p>I traced how those failures affected our service level indicators (SLIs). I reviewed the findings with the Product Owner, my team and senior tech leads across squads. I proposed corrective actions and follow-up investigations, then coordinated the fix across teams.</p>
-          </article>
-        </section>
-        <section class="squad" aria-labelledby="rebound-squad-3">
-          <header class="squad-head">
-            <h3 id="rebound-squad-3">Across both squads</h3>
-            <p>Platform and AI work</p>
-          </header>
-          <article class="story" id="atlas">
-            <h4>Atlas, an MCP prototype for AI coding agents</h4>
-            <p class="lead">I built Atlas, a Model Context Protocol (MCP) prototype. It lets coding agents look up service documentation, design decisions and recovery procedures within each engineer’s existing SSO permissions.</p>
-            <p>It started when I suggested AI adoption in team retrospectives. I presented Atlas to the VP and senior engineers, and <mark>was asked to lead the MVP</mark> with the squad.</p>
-            <ul class="facts">
-              <li>I demoed Claude Code at the company tech forum at the VP’s invitation.</li>
-              <li>I ran a trial of AI coding tools and reported to engineering leadership on productivity, code quality, test effectiveness and cost.</li>
-              <li>I use AI-assisted, spec-driven development in daily work: I write the specification first, have coding agents build from it, then validate the output against it.</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>MCP</li><li>Claude Code</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="statement">Asked to lead the MVP</b> <span class="cap">after presenting Atlas to the VP and senior engineers</span></p>
-            </div>
-          </article>
-          <article class="story" id="infrastructure">
-            <h4>Lower cloud costs and shared standards</h4>
-            <p class="lead">I owned infrastructure and deployments for Java and Node.js services on ECS, EC2 and Lambda.</p>
-            <p>I built carrier integrations in TypeScript and Node.js on AWS Lambda and worked on the carrier gateway on ECS. In a separate project, I moved the integrations into a shared monorepo.</p>
-            <p>I <mark>cut infrastructure costs</mark> by moving Spring Boot services from EC2 to Docker on ECS Fargate, and by consolidating legacy services that were split too finely and made needless network calls.</p>
-            <ul class="facts">
-              <li>I built Kinesis streams that carry shipment, carrier, billing and routing events to BI and operational feeds, with Athena for analysis.</li>
-              <li>I added SonarQube to CI and set coding and API documentation standards that other engineers adopted.</li>
-              <li>I used AWS CloudFormation as infrastructure as code for service deployments.</li>
-              <li>When label generation failed, I traced the outage to an outdated TLS version in a legacy service. I restored service and flagged the same risk to other teams.</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>AWS</li><li>CloudFormation</li><li>Bitbucket Pipelines</li><li>Docker</li><li>Kinesis</li><li>Athena</li><li>SonarQube</li></ul>
-          </article>
-        </section>
-        </div>
-      </div>
-    </section>
 
-    <section class="employer wrap" id="texas" aria-labelledby="texas-title">
-      <header class="employer-head">
-        <figure class="frame">
-          <div class="view view-bengaluru" data-scene="bengaluru">
-            <img src="../assets/bengaluru.webp" alt="" width="740" height="524">
-            <canvas aria-hidden="true"></canvas>
-          </div>
-          <figcaption class="bar"><p class="say">January 2018 to August 2022</p></figcaption>
-        </figure>
-        <div>
-          <h2 id="texas-title">Texas Instruments</h2>
-          <p class="company">Intern, then Application Developer, then SAP Commerce (Hybris) Developer.</p>
-          <p class="summary">The global store that sells TI’s chips to businesses and individuals, and the tools the company ran on. I worked on React front ends for business applications at Texas Instruments. I arrived as an intern and left having owned the store’s production monitoring and incident response.</p>
-          <ul class="roles">
-            <li><a href="#texas-squad-1">The online store</a> <span>SAP Hybris Developer, 2020 to 2022</span></li>
-            <li><a href="#texas-squad-2">Inside the company</a> <span>Intern, then Application Developer, 2018 to 2020</span></li>
-          </ul>
-        </div>
-      </header>
-      <div class="with-index">
-        <nav class="index" aria-label="Texas Instruments stories">
-          <div class="waterway" aria-hidden="true"><img src="../assets/launch.webp" alt="" width="400" height="121" loading="lazy"></div>
-          <ul>
-            <li>
-              <a href="#texas-squad-1">The online store</a>
-              <ul>
-          <li><a href="#releases">Release engineering: fortnightly releases to daily deployments</a></li>
-                <li><a href="#storefront">Bot defence during the chip shortage</a></li>
-                <li><a href="#store-operations">Production ownership of a global store</a></li>
-                <li><a href="#performance">Performance tuning, measured in production</a></li>
-                <li><a href="#commerce">Payments and recovery in SAP Commerce</a></li>
-                <li><a href="#integrations">Storefront components and partner integrations</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="#texas-squad-2">Inside the company</a>
-              <ul>
-                <li><a href="#application">Sales tools used every day</a></li>
-                <li><a href="#migration">A server migration with systems kept live</a></li>
-                <li><a href="#business-tools">Business tools for Legal, Sales and Procurement</a></li>
-                <li><a href="#support">SAP BW on-call and training newcomers</a></li>
-                <li><a href="#hackathons">Two hackathons: a chatbot and an RPA bot</a></li>
-                <li><a href="#intern">A download portal rebuilt from scratch</a></li>
-              </ul>
-            </li>
-          </ul>
-          <a class="index-next" href="#skills">Next: The toolbox</a>
-        </nav>
-        <div class="stories">
-        <section class="squad" aria-labelledby="texas-squad-1">
-          <header class="squad-head">
-            <h3 id="texas-squad-1">The online store</h3>
-            <p>SAP Hybris Developer, January 2020 to August 2022</p>
-          </header>
-          <article class="story" id="releases">
-            <h4>Release engineering: fortnightly releases to daily deployments</h4>
-            <p class="lead">I helped the global commerce team move from fortnightly releases to <mark>daily deployments</mark>.</p>
-            <p>I rebuilt the CI/CD pipelines in Jenkins and GitHub Actions and automated end-to-end integration and system tests.</p>
-            <ul class="tags" aria-label="Built with"><li>Jenkins</li><li>GitHub Actions</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="statement">Fortnightly<br>to daily</b><span class="visually-hidden">Team cadence moved from fortnightly releases to daily deployments</span> <span class="cap">releases to deployments</span></p>
-            </div>
+        <section class="pillar" id="agentic" aria-labelledby="agentic-title">
+          <h2 id="agentic-title">Agentic engineering</h2>
+          <h3>ReBound</h3>
+          <article class="story" id="atlas" data-context="ReBound">
+            <h4>Atlas and the limits of an agent’s access</h4>
+            <p class="lead">I built Atlas, a Model Context Protocol (MCP) prototype. An AI coding agent can look up service documentation, design decisions and recovery procedures within each engineer’s <mark>existing SSO permissions</mark>.</p>
+            <p>In a team retrospective, I suggested trying AI tools. I presented Atlas to the VP and senior engineers. At the VP’s invitation I also demonstrated Claude Code at the company tech forum.</p>
+            <p><strong>Separately, I evaluated AI coding tools.</strong> I reported on productivity, code quality, test effectiveness and cost to engineering leadership. In my daily work I write the specification first and check the agent’s output against it.</p>
+            <aside class="margin">
+              <p class="figure"><b class="statement">Asked to lead the MVP</b> <span class="cap">after presenting the Atlas prototype to engineering leadership</span></p>
+            </aside>
           </article>
-          <article class="story" id="storefront">
-            <h4>Bot defence during the chip shortage</h4>
-            <p class="lead">I helped stop a coordinated bot attack on the store during the chip shortage.</p>
-            <p>I implemented and tuned Akamai Bot Manager to stop scalpers bulk-buying chips and to protect export controls. As the attackers changed tactics, I worked with Akamai engineers to adapt the detection rules, <mark>while keeping checkout open to genuine customers</mark>.</p>
-            <ul class="facts">
-              <li>I configured rate limits, CAPTCHA challenges and IP reputation scoring.</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>Akamai Bot Manager</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="statement">A bot attack, stopped</b> <span class="cap">Scalpers kept from bulk-buying, checkout open to customers</span></p>
-            </div>
-          </article>
-          <article class="story" id="store-operations">
-            <h4>Production ownership of a global store</h4>
-            <p class="lead"><mark>I owned production monitoring and incident response</mark> for the store that sells TI’s chips.</p>
-            <p>I set New Relic alert thresholds, tracked SLAs and used Splunk to trace slow pages and failed integrations.</p>
-            <ul class="tags" aria-label="Built with"><li>New Relic</li><li>Splunk</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="statement">Millions of visits a day</b> <span class="cap">Monitoring and incident response for the store</span></p>
-            </div>
-          </article>
-          <article class="story" id="performance">
-            <h4>Performance tuning, measured in production</h4>
-            <p class="lead">I improved the store’s throughput and page load times.</p>
-            <p>I tuned Solr queries, database connection pools, Ehcache, Redis and CDN caching, <mark>measuring each change against production baselines</mark>.</p>
-            <ul class="tags" aria-label="Built with"><li>Solr</li><li>Ehcache</li><li>Redis</li><li>CDN caching</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="statement">Faster, and measured</b> <span class="cap">Throughput and page load times</span></p>
-            </div>
-          </article>
-          <article class="story" id="commerce">
-            <h4>Payments and recovery in SAP Commerce</h4>
-            <p class="lead">I built Java extensions for SAP Commerce (Hybris) that supported the store <mark>from search to checkout</mark>.</p>
-            <p>They covered pricing, search, stock, carts, orders and content management.</p>
-            <p>I integrated Adyen and PayPal into the store’s production checkout and order placement flow. I handled authorisation, partial refunds and webhooks, used idempotency keys for retries, handled duplicate callbacks and reconciled order states after checkout failures.</p>
-            <ul class="tags" aria-label="Built with"><li>Java</li><li>SAP Commerce (Hybris)</li><li>Payment integrations</li><li>Adyen</li><li>PayPal</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="statement">Merchant checkout</b> <span class="cap">Adyen and PayPal integrations for a global store</span></p>
-            </div>
-          </article>
-          <article class="story" id="integrations">
-            <h4>Storefront components and partner integrations</h4>
-            <p class="lead">I worked from the storefront through to the systems and partners behind it.</p>
-            <p>I developed reusable Angular and Stencil.js storefront components, along with the Java business logic behind the B2B and B2C buying journeys.</p>
-            <ul class="facts">
-              <li>I built inbound and outbound integrations, data feeds and reporting pipelines with Dell Boomi, SAP Data Hub and Google Cloud, <mark>connecting the store to internal systems and external partners</mark>.</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>Angular</li><li>Stencil.js</li><li>Java</li><li>TypeScript</li><li>Dell Boomi</li><li>SAP Data Hub</li><li>Google Cloud</li></ul>
+          <h3>My home lab</h3>
+          <article class="experiment" id="agent-lab" data-context="Home lab">
+            <h4>Recovering a stalled job</h4>
+            <p class="lead">In my <a href="https://github.com/datareaper247/agent-worker-recovery">personal recovery experiment</a>, eight threads compete for an expired job. Only one takes over.</p>
+            <p>I use an attempt number to prevent an old worker from overwriting the new result. That protects the queue’s state. An external action, such as sending an email, still needs its own safeguard. This Python and SQLite simulation uses synthetic jobs and makes no model calls.</p>
+            <p>I also <a href="../#workshop">trace agents with Langfuse</a> in my home lab. In a separate <a href="https://github.com/datareaper247/independent-ci-verification">CI experiment</a>, an independent browser check caught a broken mobile menu after a successful build.</p>
           </article>
         </section>
-        <section class="squad" aria-labelledby="texas-squad-2">
-          <header class="squad-head">
-            <h3 id="texas-squad-2">Inside the company</h3>
-            <p>Information Technology Intern, January to June 2018. Application Developer, July 2018 to January 2020.</p>
-          </header>
-          <article class="story" id="application">
-            <h4>Sales tools used every day</h4>
-            <p class="lead">I built and owned the B2B customer onboarding and quotation tools that <mark>Sales used every day</mark>.</p>
-            <p>I also automated price calculations and quotation approval workflows that had been manual.</p>
-            <ul class="tags" aria-label="Built with"><li>Java</li><li>Spring Boot</li><li>Angular</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="statement">Used every day</b> <span class="cap">Onboarding and quotation tools for Sales</span></p>
-            </div>
-          </article>
-          <article class="story" id="migration">
-            <h4>A server migration with systems kept live</h4>
-            <p class="lead">I led the move of legacy applications from Windows Server 2008 to 2016 with a global team.</p>
-            <p>I planned deployments region by region around dependencies and business operations, and <mark>kept systems live throughout</mark>.</p>
-            <ul class="tags" aria-label="Built with"><li>Windows Server</li><li>.NET</li><li>C#</li><li>ASP.NET</li></ul>
-            <div class="margin">
-              <p class="figure"><b class="statement"><span aria-hidden="true">2008<svg class="arrow"><use href="../assets/icons.svg#to"/></svg>2016</span><span class="visually-hidden">Windows Server, from 2008 to 2016, kept live</span></b> <span class="cap" aria-hidden="true">Windows Server, kept live</span></p>
-            </div>
-          </article>
-          <article class="story" id="business-tools">
-            <h4>Business tools for Legal, Sales and Procurement</h4>
-            <p class="lead">I <mark>owned the NDA generator, product pricing and product distribution tools</mark>.</p>
-            <p>Legal, Sales and Procurement used them. Across my internal tools work I served Sales, Legal, Procurement, Supply Chain and Operations.</p>
-            <ul class="facts">
-              <li>As an Application Developer, I built backend services and utilities in Node.js and TypeScript.</li>
-              <li>I maintained and extended C# and ASP.NET services, forms and websites on .NET Framework 2.0.</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>Spring MVC</li><li>JSP</li><li>jQuery</li><li>Oracle</li><li>Node.js</li><li>TypeScript</li><li>.NET</li><li>C#</li><li>ASP.NET</li></ul>
-          </article>
-          <article class="story" id="support">
-            <h4>SAP BW on-call and training newcomers</h4>
-            <p class="lead">I <mark>owned and improved SAP BW on-call support</mark>.</p>
-            <p>I debugged job failures, escalated data issues and reran process chains.</p>
-            <ul class="facts">
-              <li>I trained new joiners and guided junior engineers through onboarding, application walkthroughs, incident reviews and hands-on full-stack sessions.</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>SAP BW</li></ul>
-          </article>
-          <article class="story" id="hackathons">
-            <h4>Two hackathons: a chatbot and an RPA bot</h4>
-            <p class="lead">I <mark>built working prototypes in two internal hackathons</mark>.</p>
-            <p>One was a customer support chatbot using Rasa and NLP pipelines. The other was an IT support bot that used RPA to handle common requests.</p>
-            <ul class="tags" aria-label="Built with"><li>Rasa</li><li>RPA</li></ul>
-          </article>
-          <article class="story" id="intern">
-            <h4>A download portal rebuilt from scratch</h4>
-            <p class="lead">As an intern, I <mark>rebuilt the internal software download portal from scratch</mark>, using requirements gathered from several teams.</p>
-            <p>I added licence management for administrators, usage tracking and reports used to forecast licence needs.</p>
-            <ul class="facts">
-              <li>I mapped which teams owned what before writing production code, which helped with cross-team work in later roles.</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>ASP.NET</li><li>C#</li><li>SQL Server</li><li>PowerShell</li></ul>
-          </article>
-        </section>
-        </div>
-      </div>
-    </section>
 
-    <section class="toolbox wrap" id="skills" aria-labelledby="skills-title">
-      <div class="with-index">
-        <h2 id="skills-title">The toolbox</h2>
-        <dl>
-          <div>
-            <dt>Every day</dt>
-            <dd>Java 8 to 21, Spring Boot, TypeScript, Node.js, AWS</dd>
+        <section class="pillar" id="technical-leadership" aria-labelledby="technical-leadership-title">
+          <h2 id="technical-leadership-title">Technical leadership</h2>
+          <h3>ReBound</h3>
+          <article class="story" id="leadership" data-context="ReBound">
+            <h4>Teaching engineers to own a service</h4>
+            <p class="lead">I pair with engineers on service boundaries, retries and data contracts. In code review I explain the alternatives and have caught idempotency and retry bugs this way.</p>
+            <p>I onboarded and coached engineers from junior to tech lead. I mapped ownership and data flows with the team, wrote architecture decision records, API contracts and recovery runbooks, and taught the Product Owner how First Mile services fit together.</p>
+            <p>That work also shaped how I <a href="#coordination">lead the First Mile squad</a>.</p>
+            <aside class="margin">
+              <p class="figure"><b class="number">6+ <span class="unit">engineers</span></b> <span class="cap">mentored across two squads</span></p>
+            </aside>
+          </article>
+          <article class="story" id="coordination" data-context="ReBound">
+            <h4>Leading First Mile</h4>
+            <p class="lead">I helped start the squad and became its acting tech lead in 2025. I set the technical roadmap with the Product Owner, lead cross-team design reviews and still write production code.</p>
+            <p>I pushed for billing alerts when they were a low priority. The alerts caught incorrect charges and helped us trace them to a classification rule. <mark>Prometheus metrics confirmed the fix.</mark></p>
+            <p>I take business needs through discovery, product requirements, design, specifications and delivery planning. I presented designs to principal engineers, agreed ownership boundaries and resolved dependencies across squads.</p>
+            <aside class="margin related"><h5>Decisions in practice</h5><a href="#on-call">Sharing an observability standard</a><a href="#leadership">Mentoring engineers</a><a href="#product">Choosing pilot clients</a></aside>
+          </article>
+          <article class="story" id="on-call" data-context="ReBound">
+            <h4>Catching charging errors in production</h4>
+            <p class="lead">I co-led the rollout of logging, tracing, metrics and runbooks. <mark>Other squads adopted them as their standard.</mark></p>
+            <p>For <a href="#billing">parcel billing</a>, Finance could see billed parcels by client, week and month. A <a href="#coordination">classification error</a> showed us why we also needed alerts on what we charged.</p>
+            <p>Structured logs, correlation IDs, distributed traces and Grafana dashboards helped us follow failures across services. On company-wide shifts I triaged by customer impact, chose between patching, rollback and coordinated recovery, and wrote blameless postmortems.</p>
+            <aside class="margin">
+              <p class="figure"><b class="statement">24/7</b> <span class="cap">week-long on-call shifts across the company</span></p>
+            </aside>
+          </article>
+          <article class="story" id="expert" data-context="ReBound">
+            <h4>Handing over billing and routing</h4>
+            <p class="lead">Within two years I was the team’s main contact for AWS and logistics. I led the handover of billing and routing to a new squad, including service ownership and incident response.</p>
+            <p>I covered specifications when Product or business analysis capacity was limited. I also interviewed candidates for senior engineering and analyst roles, and onboarded a senior engineer and a business analyst.</p>
+          </article>
+          <article class="story" id="escalation" data-context="ReBound">
+            <h4>What does a failed label request do to the metric?</h4>
+            <p class="lead">A client questioned how we measured <a href="#labels">label generation</a> when requests failed.</p>
+            <p>I traced the effect on service level indicators, reviewed the findings with Product and senior tech leads, proposed corrective actions and coordinated the fix across teams.</p>
+          </article>
+          <h3>Texas Instruments</h3>
+          <article class="story" id="releases" data-context="Texas Instruments">
+            <h4>Changing the release cadence</h4>
+            <p class="lead">I rebuilt the CI/CD pipelines in Jenkins and GitHub Actions and automated end-to-end integration and system tests.</p>
+            <p>This helped the global commerce team move from <mark>fortnightly releases to daily deployments</mark>.</p>
+          </article>
+          <article class="story" id="store-operations" data-context="Texas Instruments">
+            <h4>Owning production incidents</h4>
+            <p class="lead">I owned monitoring and incident response for the online chip store.</p>
+            <p>I set New Relic alert thresholds, tracked service levels and used Splunk to investigate slow pages and failed integrations. One incident involved <a href="#storefront">a coordinated bot attack during the chip shortage</a>.</p>
+            <aside class="margin">
+              <p class="figure"><b class="statement">Millions</b> <span class="cap">of visits a day to the store</span></p>
+            </aside>
+          </article>
+        </section>
+
+        <section class="pillar" id="commercial" aria-labelledby="commercial-title">
+          <h2 id="commercial-title">Commercial and domain expertise</h2>
+          <h3>Texas Instruments</h3>
+          <article class="story" id="storefront" data-context="Texas Instruments">
+            <h4>Keeping checkout open during the chip shortage</h4>
+            <p class="lead">I helped stop a coordinated bot attack while keeping checkout open to genuine customers.</p>
+            <p>Scalpers were trying to buy chips in bulk. I implemented Akamai Bot Manager and worked with Akamai engineers to adapt detection rules as the attack changed. I tuned rate limits, CAPTCHA challenges and IP reputation scoring to protect the store and its export controls.</p>
+            <p>This was part of my <a href="#store-operations">incident response work</a> for the global store.</p>
+          </article>
+          <article class="story" id="commerce" data-context="Texas Instruments">
+            <h4>Recovering an interrupted payment</h4>
+            <p class="lead">I integrated Adyen and PayPal into the production checkout and order placement flow in SAP Commerce (Hybris).</p>
+            <p>I handled authorisation, partial refunds and webhooks, used idempotency keys for retries and reconciled order states after checkout failures. Duplicate callbacks posed a familiar question for <a href="#reconciliation">parcel billing</a> too. How do you recognise the same event twice?</p>
+            <p>My Java extensions also covered search, pricing, stock, carts, orders and content management.</p>
+          </article>
+          <h3>ReBound</h3>
+          <article class="story" id="labels" data-context="ReBound">
+            <h4>Adding a carrier without rebuilding the workflow</h4>
+            <p class="lead">I redesigned two label services around a shared interface, configuration and contract tests on a platform handling millions of returns a year.</p>
+            <p>For a retailer handling returns for repair, I led design, integration testing and deployment of the Windsor Framework label changes. <mark>We delivered in two weeks</mark> and kept shipments moving during rollout.</p>
+            <p>I investigated label generation times against contractual service levels, restructured PostgreSQL schemas, tuned queries and added Redis caching. A <a href="#escalation">client question about failed requests</a> prompted a closer look at our metrics.</p>
+            <p>I built client portal services in TypeScript and Node.js. I took product and configuration screens from Figma to production with reusable forms, validation, REST and GraphQL. I also extended Angular tools for shipment and carrier operations.</p>
+            <aside class="margin">
+              <p class="figure"><b class="number">50+ <span class="unit">carriers</span></b> <span class="cap">in 30+ countries on the platform</span></p>
+            </aside>
+          </article>
+          <article class="story" id="routing" data-context="First Mile squad">
+            <h4>Giving Operations control of carrier rules</h4>
+            <p class="lead">I’m leading the design of a routing engine so Operations can change carrier rules without waiting for a software release.</p>
+            <p>I mapped how client, route and price affect the choice of carrier. I evaluated DMN and rules engines including GoRules ZEN, Easy Rules and OpenL Tablets, and planned a phased migration with the existing engine as fallback.</p>
+            <p>For carrier coverage and shipping options, I built shared Java and Spring Boot services using GraphQL, PostGIS and the carrier catalogue. I helped protect carrier credentials with AWS KMS envelope encryption (AES-256-GCM).</p>
+          </article>
+          <article class="story" id="product" data-context="ReBound">
+            <h4>Choosing pilot clients</h4>
+            <p class="lead">I used client history and carrier performance data to help the Product Owner decide which products to develop and which clients to approach first.</p>
+            <p>I analysed losses caused by carrier performance, helped select pilots for new products and migrations, ranked backlog items by client value and effort, and advised Sales on technical feasibility for tenders. Client calls and recurring support issues informed changes to the <a href="#labels">returns platform</a>.</p>
+          </article>
+        </section>
+
+        <section id="career" aria-labelledby="career-title">
+          <h2 id="career-title">Career and earlier work</h2>
+          <div class="position" id="rebound">
+            <h3 id="rebound-title">ReBound</h3>
+            <p class="dates">Utrecht · September 2022 to present</p>
+            <p id="rebound-squad-1">I’m a Senior Software Engineer at ReBound Returns (Cycleon B.V.) and have been <a href="#coordination">acting tech lead for First Mile</a> since 2025.</p>
+            <p id="rebound-squad-2">I joined as a Full Stack Engineer on the <a href="#labels">shipments, labels and routing squad</a>. <span id="rebound-squad-3">My work across both squads includes <a href="#infrastructure">cloud infrastructure</a> and <a href="#atlas">AI tooling</a>.</span></p>
           </div>
-          <div>
-            <dt>Languages</dt>
-            <dd>JavaScript, Python (production experience), SQL, C#, Kotlin (personal projects)</dd>
+          <div class="position" id="texas">
+            <h3 id="texas-title">Texas Instruments</h3>
+            <p class="dates">Bengaluru · January 2018 to August 2022</p>
+            <p id="texas-squad-1">As an SAP Hybris Developer from January 2020 to August 2022, I built <a href="#commerce">checkout integrations</a> and owned <a href="#store-operations">production monitoring and incident response</a> for the global store.</p>
+            <p>My work at Texas Instruments also included React front ends for business applications.</p>
+            <h4 id="texas-squad-2">Earlier roles</h4>
+            <p>IT intern from January to June 2018, then Application Developer from July 2018 to January 2020.</p>
           </div>
-          <div>
-            <dt>Near-real-time systems</dt>
-            <dd>I’ve worked on these systems both independently and as part of a team.</dd>
-          </div>
-          <div>
-            <dt>Backend and APIs</dt>
-            <dd>GraphQL, REST APIs, SOAP, OpenAPI, Spring MVC, Spring Cloud Function, Spring Security, Spring Data JPA, Hibernate, Maven, Fastify, Django</dd>
-          </div>
-          <div>
-            <dt>Architecture</dt>
-            <dd>Event-driven and serverless systems, microservices, domain-driven design, distributed systems, production event streaming with Amazon Kinesis, API gateways, load balancing, asynchronous processing, idempotency, retries and DLQs, fault isolation, circuit breakers, caching, design patterns, performance engineering, NFRs, technical ADRs</dd>
-          </div>
-          <div>
-            <dt>Cloud</dt>
-            <dd>Lambda, ECS Fargate, EC2, SQS, SNS, EventBridge, Kinesis, Firehose, Glue, Athena, RDS, S3, KMS, CloudFormation, CDK, GCP, Docker, Linux, Azure (personal projects), Kubernetes (home lab)</dd>
-          </div>
-          <div>
-            <dt>Data and search</dt>
-            <dd>PostgreSQL, PostGIS, DynamoDB, Redis, MongoDB, Ehcache, Oracle, MySQL, SQL Server, Solr, Flyway, Liquibase, schema design, query tuning</dd>
-          </div>
-          <div>
-            <dt>Testing and delivery</dt>
-            <dd>JUnit 5, Mockito, Testcontainers, WireMock, Playwright, unit testing, integration testing, contract testing and end-to-end testing, SonarQube, Jenkins, GitHub Actions, Bitbucket Pipelines, CI/CD, infrastructure as code, release management, Git</dd>
-          </div>
-          <div>
-            <dt>Reliability and security</dt>
-            <dd>Prometheus, Grafana, OpenTelemetry, CloudWatch, X-Ray, Splunk, New Relic, SLIs, SLAs, incident management, root cause analysis, blameless postmortems, application security, OAuth 2.0, JWT, SSO, TLS, Akamai WAF and Bot Manager</dd>
-          </div>
-          <div>
-            <dt>Web and mobile</dt>
-            <dd>Angular, Angular Material, RxJS and Stencil.js. Worked on React front ends for business applications at Texas Instruments. Personal projects include React, React Native and Next.js.</dd>
-          </div>
-          <div>
-            <dt>AI and automation</dt>
-            <dd>Model Context Protocol, Claude Code, AI-assisted development, Codex CLI, LangGraph, Langfuse, spec-driven development, n8n, Rasa, RPA</dd>
-          </div>
-          <div>
-            <dt>SAP and integration</dt>
-            <dd>SAP Commerce (Hybris 6.4), HAC, Backoffice, Impex, Cronjobs, SAP Data Hub, SAP ERP and CRM integrations, SAP ECC/BW, Dell Boomi, SharePoint 2016, Vendavo, payment integrations, Adyen, PayPal, direct carrier APIs and Metapack (shipment creation, label retrieval, carrier and service selection, tracking updates)</dd>
-          </div>
-          <div>
-            <dt>Logistics</dt>
-            <dd>Reverse logistics, first mile, carrier integration and routing, label generation, customs, consolidation, carrier performance, parcel billing and reconciliation</dd>
-          </div>
-          <div>
-            <dt>Working with people</dt>
-            <dd>Mentoring, onboarding, hiring interviews, stakeholder management, technical and product discovery, business analysis, client segmentation, backlog prioritisation, estimation, delivery planning, technical roadmaps, pilot, rollout and migration planning, architecture and design reviews, code review, trade-off analysis, build versus buy, cost optimisation, engineering standards, service ownership, refactoring, legacy migration, SDLC, Agile/Scrum, Jira, Confluence</dd>
-          </div>
-          <div>
-            <dt>Electronics and IoT</dt>
-            <dd>Arduino, Raspberry Pi, sensors, ICs, circuit boards, soldering</dd>
-          </div>
-        </dl>
+          <article class="story compact" id="application" data-context="Texas Instruments">
+            <details>
+              <summary><h4>Sales tools used every day</h4></summary>
+              <p>I built and owned onboarding and quotation tools for B2B sales. I used Java, Spring Boot and Angular to automate price calculations and approval workflows.</p>
+            </details>
+          </article>
+          <article class="story compact" id="migration" data-context="Texas Instruments">
+            <details>
+              <summary><h4>A server migration with systems kept live</h4></summary>
+              <p>I led a global team’s move from Windows Server 2008 to 2016. I planned the rollout region by region around dependencies and kept systems running during the migration.</p>
+            </details>
+          </article>
+          <article class="story compact" id="business-tools" data-context="Texas Instruments">
+            <details>
+              <summary><h4>Business tools for Legal, Sales and Procurement</h4></summary>
+              <p>I owned the NDA generator, product pricing and product distribution tools used by Legal, Sales and Procurement. As an Application Developer, I built backend services and utilities in Node.js and TypeScript, and maintained C# and ASP.NET services.</p>
+            </details>
+          </article>
+          <article class="story compact" id="support" data-context="Texas Instruments">
+            <details>
+              <summary><h4>SAP BW on-call and training newcomers</h4></summary>
+              <p>I owned SAP BW on-call support, debugging job failures, escalating data issues and rerunning process chains. I trained new joiners through application walkthroughs, incident reviews and hands-on full-stack sessions.</p>
+            </details>
+          </article>
+          <article class="story compact" id="hackathons" data-context="Texas Instruments">
+            <details>
+              <summary><h4>Two internal automation prototypes</h4></summary>
+              <p>I built a customer support chatbot with Rasa and NLP pipelines in one hackathon and an IT support bot using robotic process automation in another.</p>
+            </details>
+          </article>
+          <article class="story compact" id="intern" data-context="Texas Instruments">
+            <details>
+              <summary><h4>A download portal rebuilt from scratch</h4></summary>
+              <p>As an intern, I rebuilt an internal software download portal from requirements gathered across several teams, adding licence management, usage tracking and forecasting reports.</p>
+            </details>
+          </article>
+        </section>
+
+        <section class="toolbox" id="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills</h2>
+          <p>My everyday stack is Java, Spring Boot, TypeScript, Node.js and AWS.</p>
+          <nav aria-label="Skills in practice">
+            <a href="#reconciliation">AWS queues and fault isolation</a>
+            <a href="#atlas">MCP and AI coding agents</a>
+            <a href="#on-call">Prometheus and incident response</a>
+            <a href="#commerce">Adyen and PayPal integrations</a>
+            <a href="#labels">Carrier APIs and contract tests</a>
+            <a href="../#code">Public code and tests</a>
+          </nav>
+          <details class="tool-list">
+            <summary>Full toolbox by category</summary>
+            <dl>
+              <div>
+                <dt>Every day</dt>
+                <dd>Java 8 to 21, Spring Boot, TypeScript, Node.js, AWS</dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>JavaScript, Python (production experience), SQL, C#, Kotlin (personal projects)</dd>
+              </div>
+              <div>
+                <dt>Near-real-time systems</dt>
+                <dd>I’ve worked on these systems both independently and as part of a team.</dd>
+              </div>
+              <div>
+                <dt>Backend and APIs</dt>
+                <dd>GraphQL, REST APIs, SOAP, OpenAPI, Spring MVC, Spring Cloud Function, Spring Security, Spring Data JPA, Hibernate, Maven, Fastify, Django</dd>
+              </div>
+              <div>
+                <dt>Architecture</dt>
+                <dd>Event-driven and serverless systems, microservices, domain-driven design, distributed systems, production event streaming with Amazon Kinesis, API gateways, load balancing, asynchronous processing, idempotency, retries and DLQs, fault isolation, circuit breakers, caching, design patterns, performance engineering, NFRs, technical ADRs</dd>
+              </div>
+              <div>
+                <dt>Cloud</dt>
+                <dd>Lambda, ECS Fargate, EC2, SQS, SNS, EventBridge, Kinesis, Firehose, Glue, Athena, RDS, S3, KMS, CloudFormation, CDK, GCP, Docker, Linux, Azure (personal projects), Kubernetes (home lab)</dd>
+              </div>
+              <div>
+                <dt>Data and search</dt>
+                <dd>PostgreSQL, PostGIS, DynamoDB, Redis, MongoDB, Ehcache, Oracle, MySQL, SQL Server, Solr, Flyway, Liquibase, schema design, query tuning</dd>
+              </div>
+              <div>
+                <dt>Testing and delivery</dt>
+                <dd>JUnit 5, Mockito, Testcontainers, WireMock, Playwright, unit testing, integration testing, contract testing and end-to-end testing, SonarQube, Jenkins, GitHub Actions, Bitbucket Pipelines, CI/CD, infrastructure as code, release management, Git</dd>
+              </div>
+              <div>
+                <dt>Reliability and security</dt>
+                <dd>Prometheus, Grafana, OpenTelemetry, CloudWatch, X-Ray, Splunk, New Relic, SLIs, SLAs, incident management, root cause analysis, blameless postmortems, application security, OAuth 2.0, JWT, SSO, TLS, Akamai WAF and Bot Manager</dd>
+              </div>
+              <div>
+                <dt>Web and mobile</dt>
+                <dd>Angular, Angular Material, RxJS and Stencil.js. Worked on React front ends for business applications at Texas Instruments. Personal projects include React, React Native and Next.js.</dd>
+              </div>
+              <div>
+                <dt>AI and automation</dt>
+                <dd>Model Context Protocol, Claude Code, AI-assisted development, Codex CLI, LangGraph, Langfuse, spec-driven development, n8n, Rasa, RPA</dd>
+              </div>
+              <div>
+                <dt>SAP and integration</dt>
+                <dd>SAP Commerce (Hybris 6.4), HAC, Backoffice, Impex, Cronjobs, SAP Data Hub, SAP ERP and CRM integrations, SAP ECC/BW, Dell Boomi, SharePoint 2016, Vendavo, payment integrations, Adyen, PayPal, direct carrier APIs and Metapack (shipment creation, label retrieval, carrier and service selection, tracking updates)</dd>
+              </div>
+              <div>
+                <dt>Logistics</dt>
+                <dd>Reverse logistics, first mile, carrier integration and routing, label generation, customs, consolidation, carrier performance, parcel billing and reconciliation</dd>
+              </div>
+              <div>
+                <dt>Working with people</dt>
+                <dd>Mentoring, onboarding, hiring interviews, stakeholder management, technical and product discovery, business analysis, client segmentation, backlog prioritisation, estimation, delivery planning, technical roadmaps, pilot, rollout and migration planning, architecture and design reviews, code review, trade-off analysis, build versus buy, cost optimisation, engineering standards, service ownership, refactoring, legacy migration, SDLC, Agile/Scrum, Jira, Confluence</dd>
+              </div>
+              <div>
+                <dt>Electronics and IoT</dt>
+                <dd>Arduino, Raspberry Pi, sensors, ICs, circuit boards, soldering</dd>
+              </div>
+            </dl>
+          </details>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
   <footer class="nightfall" id="contact">
     <div class="nightfall-art" data-scene="night" aria-hidden="true">
@@ -616,7 +522,7 @@
     </div>
     <div class="wrap nightfall-words">
       <h2>Come and say hello</h2>
-      <p>Working on devices, agents, logistics or something harder to name? Send me a note on LinkedIn.</p>
+      <p>Building enterprise systems or AI tools for engineers? I’d love to compare notes.</p>
       <p class="print-only">linkedin.com/in/ashwinspurohit, github.com/datareaper247</p>
       <p><a class="button button-main" href="https://www.linkedin.com/in/ashwinspurohit/">Connect on LinkedIn<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a></p>
     </div>
