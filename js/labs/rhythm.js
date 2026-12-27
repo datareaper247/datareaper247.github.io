@@ -138,12 +138,24 @@ export function rhythm(view) {
   canvas.addEventListener('pointermove', event => {
     canvas.style.cursor = position(event) >= 0 ? 'pointer' : '';
   });
-  onMotionChange(() => stop());
-  addEventListener('pagehide', () => stop());
-  if ('IntersectionObserver' in window)
-    new IntersectionObserver(entries => {
-      if (!entries.at(-1).isIntersecting) stop();
-    }).observe(root);
+  const unsubscribe = onMotionChange(() => stop());
+  const observer =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(entries => {
+          if (!entries.at(-1).isIntersecting) stop();
+        })
+      : null;
+  observer?.observe(root);
+  function leave(event) {
+    stop();
+    // Back/forward cache keeps this very page alive, including the user's edits.
+    if (event.persisted) return;
+    unsubscribe();
+    observer?.disconnect();
+    removeEventListener('pagehide', leave);
+    if (audio && audio.state !== 'closed') audio.close().catch(() => {});
+  }
+  addEventListener('pagehide', leave);
   show();
   controls.hidden = false;
 }

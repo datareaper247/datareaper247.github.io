@@ -89,3 +89,12 @@ h1 { font-size: 30pt; }
 .drawer summary span { margin-left: 8pt; }
 .drawer summary { padding: 6pt 0; }
 #work .strengths strong { text-decoration: none; }
+/* Browsers with ::details-content also show the full text without JavaScript. */
+.drawer::details-content, .milestones::details-content { content-visibility: visible; display: block; }
+#rhythm .view, .more-atlas .view, .atlas-actions, .milestones summary { display: none; }
+.instrument, .music, #road { display: block; }
+.drawer, .drawer[open], .more-atlas .frame, #road { padding-block: 4pt; }
+.drawer summary, .city { break-after: avoid; }
+.drawer summary strong { font-size: 15pt; }
+.drawer summary span { display: none; }
+.ledger a { overflow-wrap: anywhere; }

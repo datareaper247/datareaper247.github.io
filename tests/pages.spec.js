@@ -400,3 +400,26 @@ test('the pin names Almere and its local time, and pauses with the rest', async 
   await page.locator('button.motion-toggle').first().click();
   await expect.poll(animated).toBe(0);
 });
+
+test('printing includes every project and restores the chosen disclosures', async ({page}) => {
+  await page.goto('/#bench');
+  const panels = page.locator('main details[open]');
+  await expect(panels).toHaveCount(1);
+  await page.emulateMedia({media: 'print'});
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await expect(panels).toHaveCount(5);
+  for (const entry of [
+    '#garden .about',
+    '#home-lab .about',
+    '#phone-lessons .about',
+    '#code .ledger',
+    '.journey',
+  ]) {
+    await expect(page.locator(entry)).toBeVisible();
+  }
+  await expect(page.locator('#rhythm .controls')).toBeHidden();
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await page.emulateMedia({media: 'screen'});
+  await expect(panels).toHaveCount(1);
+  await expect(page.locator('#bench')).toHaveAttribute('open', '');
+});
