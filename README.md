@@ -46,9 +46,12 @@ Without JavaScript the image stands on its own; print leaves the pictures out.
   gives the source terminology. Play schedules eight short or long noise
   bursts on the Web Audio clock. No recorded audio or microphone is used.
   The static drawing and text survive a failed module or a missing canvas.
-- **The short route** covers six stories, the rhythm experiment and a short
-  biography. Project details are native disclosures. The old `#slits` bookmark
-  leads to `#rhythm`, and links into a project open its enclosing disclosure.
+- **The short route** covers six work stories, agentic engineering, electronics,
+  the rhythm experiment and a short biography. The project summaries open as
+  native disclosures. The old `#slits` bookmark leads to `#rhythm`, and links into
+  a project open its enclosing disclosure. Links marked `data-atlas` in the
+  rhythm experiment and biography open a matching Brahmāṇḍa screen. Their
+  image URLs also work when the viewer is unavailable.
 
 ## Decisions
 

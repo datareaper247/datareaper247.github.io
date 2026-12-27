@@ -91,6 +91,26 @@ test('chapter ranges have the same high contrast as the selected label', async (
   }
 });
 
+test('the two About me questions open the right atlas screens and keep keyboard focus', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/#road');
+  await expect(page.locator('#road .milestones')).not.toHaveAttribute('open');
+  await expect(page.locator('#compass')).toContainText('quantum physics');
+  for (const [name, file, position] of [
+    ['Mars', 'mars', '6 / 12'],
+    ['imagination', 'bare', '12 / 12'],
+  ]) {
+    const question = page.locator('#road').getByRole('link', {name: new RegExp(name)});
+    await expect(question).toHaveAttribute('aria-haspopup', 'dialog');
+    await question.press('Enter');
+    await expect(page.locator('#count')).toHaveText(position);
+    await expect(page.locator('#current')).toHaveAttribute('src', new RegExp(`brahmanda-${file}\\.webp$`));
+    await page.keyboard.press('Escape');
+    await expect(question).toBeFocused();
+    await expect(page).toHaveURL('/#road');
+  }
+});
+
 test('all screen links remain available without dialog support', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.addInitScript(() => {
@@ -99,5 +119,11 @@ test('all screen links remain available without dialog support', async ({page}) 
   await page.goto('/');
   await openDrawer(page, 'helpdesk');
   await expect(page.locator('.gallery-open:visible')).toHaveCount(0);
+  const links = page.locator('#road a[data-atlas]');
+  await expect(links).toHaveCount(2);
+  for (const link of await links.all()) {
+    await expect(link).not.toHaveAttribute('aria-haspopup');
+    await expect(link).toHaveAttribute('href', /^assets\/screens\/brahmanda-(mars|bare)\.webp$/);
+  }
   await expect(page.locator('.shots a:visible')).toHaveCount(27);
 });

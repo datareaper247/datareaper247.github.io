@@ -212,6 +212,7 @@
 #work .strengths strong { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--white); font: 700 var(--size-item)/1.07 var(--sign); margin-bottom: 12px; text-wrap: balance; }
 #work .strengths .icon { width: .56em; height: .45em; flex: none; color: var(--lamp); }
 #work .strengths a:hover strong { color: var(--lamp); }
+#observatory { border-top: 1px solid var(--rule); padding-top: var(--s4); }
 .instrument { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); align-items: center; grid-template-rows: auto; gap: var(--s5); }
 .instrument .view { image-rendering: pixelated; }
 .music h3 { line-height: 1.04; }
@@ -237,8 +238,8 @@
   .playback code { font-size: 13px; }
 }
 .playback button:disabled { background: var(--ink); color: var(--muted); cursor: default; border-color: var(--rule); }
-.more-atlas { display: block; margin-top: var(--s5); }
-.more-atlas .frame { display: grid; grid-template-columns: 144px 1fr auto; align-items: center; gap: var(--s3); border: 0; padding-block: var(--s3); background: transparent; border-top: 1px solid var(--rule); }
+.more-atlas { display: block; margin-top: var(--s4); }
+.more-atlas .frame { display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: var(--s3); border: 0; padding-block: var(--s2); background: transparent; border-top: 1px solid var(--rule); }
 .more-atlas h4 { margin: 0 0 6px; }
 .more-atlas p { max-width: 52ch; }
 .atlas-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
@@ -253,17 +254,35 @@ summary { cursor: pointer; }
 .drawer summary::after { content: "+"; color: var(--lamp); font-size: 30px; text-align: center; line-height: 1; }
 .drawer[open] summary::after { content: "−"; }
 summary:hover { color: var(--lamp); }
-.drawer > p { max-width: 65ch; margin-bottom: var(--s3); }
+/* The first two summaries show the working drawings before the full lab opens. */
+@media screen {
+  .lab summary {
+    grid-template-columns: 112px minmax(0, 1fr) 32px;
+    gap: 6px var(--s3);
+    padding: 12px 0;
+  }
+  .lab summary img { grid-row: 1 / 3; width: 100%; height: auto; }
+  .lab summary strong { align-self: end; }
+  .lab summary span { display: block; grid-column: 2; align-self: start; max-width: 67ch; font-size: var(--size-body); line-height: 1.4; }
+  .lab summary::after { grid-row: 1 / 3; grid-column: 3; justify-self: center; }
+}
 .drawer[open] { padding-bottom: var(--s5); }
+.lab[open] summary { margin-bottom: var(--s2); }
 #road { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s4); }
-#compass { max-width: 65ch; }
+#compass { max-width: 64ch; }
+#compass-title { font-size: var(--size-lead); line-height: 1.38; text-wrap: pretty; }
+#compass p a { color: var(--white); text-decoration-color: var(--lamp); }
+#compass p a:hover, .questions a:hover { color: var(--lamp); }
+.questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s3); }
+.questions a { display: flex; gap: var(--s2); align-items: center; font: 700 23px/1.16 var(--sign); text-decoration-color: var(--lamp); text-decoration-thickness: 1px; text-underline-offset: 3px; text-wrap: balance; }
+.questions img { width: 92px; height: auto; }
 .milestones summary { margin-top: var(--s2); padding-block: 12px; color: var(--lamp); }
 .journey li { display: grid; grid-template-columns: 5ch 1fr 2fr; gap: 16px; padding-block: 12px; border-top: 1px solid var(--rule); }
 .journey time { color: var(--lamp); }
 .journey span { color: var(--muted); }
 @media (max-width: 1060px) {
   .instrument { gap: var(--s3); }
-  .more-atlas .frame { grid-template-columns: 125px 1fr; }
+  .more-atlas .frame { grid-template-columns: 112px 1fr; }
   .atlas-actions { grid-column: 2; }
   .career { column-gap: var(--s3); }
   #work .strengths { gap: var(--s3); }
@@ -276,8 +295,8 @@ summary:hover { color: var(--lamp); }
   .music > p { grid-row: 2; margin-top: 0; }
   .music .controls p { margin-top: 0; }
   .instrument .view { max-width: 600px; width: 100%; margin-inline: auto; }
-  .drawer summary { grid-template-columns: 36px minmax(0,1fr) 26px; gap: 12px; }
-  .drawer summary span { display: none; }
+  .drawer:not(.lab) summary { grid-template-columns: 36px minmax(0,1fr) 26px; gap: 12px; }
+  .drawer:not(.lab) summary span { display: none; }
   .drawer summary svg { width: 32px; height: 32px; }
   .career { grid-template-columns: 1fr; gap: 18px; }
   .city { min-height: 125px; }
@@ -291,7 +310,15 @@ summary:hover { color: var(--lamp); }
   #work .strengths a { padding-block: 12px; }
   #work .strengths li:first-child a { border: 0; }
   #work .strengths strong { margin-bottom: 9px; font-size: 25px; }
-  .more-atlas .frame { grid-template-columns: 84px minmax(0,1fr); gap: var(--s2); }
+  .more-atlas .frame { grid-template-columns: 64px minmax(0,1fr); gap: 10px; }
+  #build-title { font-size: min(var(--size-display), 17vw); }
+  .music h3 { font-size: clamp(26px, 8.5vw, 38px); }
+  .lab summary { grid-template-columns: 64px minmax(0,1fr) 20px; gap: 4px 10px; padding-block: 12px; }
+  .lab summary img { aspect-ratio: 1; object-fit: cover; align-self: start; }
+  .lab summary span { grid-column: 2 / -1; font-size: var(--size-small); }
+  .lab summary::after { grid-row: 1; }
+  #observatory { padding-top: var(--s3); }
+  .more-atlas { margin-top: var(--s3); }
   .more-atlas .frame .view { align-self: start; aspect-ratio: 1; }
   .more-atlas p, .music .controls p { font-size: 15px; }
   .atlas-actions { grid-column: 1/-1; gap: var(--s1); }
@@ -299,7 +326,14 @@ summary:hover { color: var(--lamp); }
   .playback { gap: 8px; }
   .beats { gap: 4px; margin-block: 14px; }
   .beats button { height: 62px; }
-  .drawer summary strong { font-size: 25px; }
+  .drawer summary strong { font-size: clamp(21px, 6.2vw, 25px); }
+  .drawer:not(.lab) summary { padding-block: 13px; }
+  #road { gap: var(--s2); padding-top: var(--s3); }
+  #build { padding-bottom: var(--s3); }
+  .questions { gap: 10px; margin-top: var(--s2); grid-template-columns: 1fr; }
+  .questions a { gap: 12px; font-size: var(--size-control); }
+  .questions img { width: 70px; }
+  .milestones summary { margin-top: var(--s1); }
   .journey li { grid-template-columns: 5ch 1fr; gap: 6px; }
   .journey span { grid-column: 2; }
 }

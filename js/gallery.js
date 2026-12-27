@@ -34,11 +34,11 @@ function setUpExhibit(exhibit, viewer) {
     const controls = trigger.closest('.controls');
     if (controls) controls.hidden = false;
   }
-  // The rhythm explanation links straight to the relevant atlas screen.
+  // The rhythm and biography links open the specific atlas screen they describe.
   if (exhibit.id === 'brahmanda') {
-    const link = document.querySelector('a[data-metre]');
-    const start = links.findIndex(item => item.href === link?.href);
-    if (link && start >= 0) {
+    for (const link of document.querySelectorAll('a[data-atlas]')) {
+      const start = links.findIndex(item => item.href === link.href);
+      if (start < 0) continue;
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
