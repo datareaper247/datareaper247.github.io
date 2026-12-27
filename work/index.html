@@ -5,12 +5,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ashwin Purohit | Engineering work at ReBound and Texas Instruments</title>
-  <meta name="description" content="How I built parcel billing at ReBound, integrated payments at Texas Instruments and helped the commerce team move to daily releases.">
+  <title>Ashwin Purohit | Senior Software Engineer | Java Backend, Spring Boot &amp; AWS</title>
+  <meta name="description" content="Senior Software Engineer and acting tech lead building Java backend services with Spring Boot REST APIs and AWS. Led billing that cut Finance’s monthly effort from 4+ weeks to under one week, with technical leadership and production payment integrations.">
   <meta name="author" content="Ashwin Purohit">
   <meta name="theme-color" content="#0f0b31">
-  <meta property="og:title" content="Ashwin Purohit | Engineering work at ReBound and Texas Instruments">
-  <meta property="og:description" content="How I built parcel billing at ReBound, integrated payments at Texas Instruments and helped the commerce team move to daily releases.">
+  <meta property="og:title" content="Ashwin Purohit | Senior Software Engineer | Java Backend, Spring Boot &amp; AWS">
+  <meta property="og:description" content="Senior Software Engineer and acting tech lead building Java backend services with Spring Boot REST APIs and AWS. Led billing that cut Finance’s monthly effort from 4+ weeks to under one week, with technical leadership and production payment integrations.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datareaper247.github.io/work/">
   <meta property="og:image" content="https://datareaper247.github.io/assets/share.png">
@@ -60,7 +60,7 @@
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#pause"/></svg>
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#play"/></svg>
       </button>
-      <p class="lead">At ReBound, I build the systems that route, label and bill returns. At Texas Instruments, I worked on the other end of the journey, from product search to checkout.</p>
+      <p class="lead">At ReBound, as acting tech lead for First Mile, I lead technical delivery while building Java backend services with Spring Boot REST APIs that route, label and bill returns. Earlier, I redesigned two label services for a platform covering 50+ carriers in 30+ countries. At Texas Instruments, I worked on the other end of the journey, from product search to checkout.</p>
       <p>Looking for the short version? See my <a href="../#work">work highlights</a>, <a href="#try-it">try the parcel demo</a> or explore <a href="#skills">the toolbox</a>.</p>
     </header>
 
@@ -84,7 +84,7 @@
           <li><a href="#atlas">Atlas, the prototype I was asked to take to MVP</a></li>
           <li><a href="#infrastructure">Lower cloud costs and shared standards</a></li>
           <li><a href="#texas">Texas Instruments</a></li>
-          <li><a href="#releases">Release engineering: fortnightly to daily</a></li>
+          <li><a href="#releases">Release engineering: fortnightly releases to daily deployments</a></li>
           <li><a href="#storefront">Bot defence during the chip shortage</a></li>
           <li><a href="#store-operations">Production ownership of a global store</a></li>
           <li><a href="#performance">Performance tuning, measured in production</a></li>
@@ -174,6 +174,7 @@
             <div class="margin">
               <p class="figure"><b class="number">5 <span class="unit">departments</span></b> <span class="cap">agreed on what to bill and when</span></p>
             </div>
+            <p class="links"><a href="https://github.com/datareaper247/settlement-diff">Java 17 Settlement diff using synthetic statements<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a></p>
           </article>
           <article class="exhibit toy" id="try-it">
             <h4>Parcel demo</h4>
@@ -234,7 +235,7 @@
             <ul class="facts">
               <li>I evaluated the DMN standard and several rules engines, including GoRules ZEN, Easy Rules and OpenL Tablets, and planned a phased migration with the existing engine as fallback.</li>
               <li>I built shared Java and Spring Boot services that give several applications carrier coverage and shipping options through GraphQL, using PostGIS spatial queries and the carrier catalogue.</li>
-              <li>I helped protect carrier credentials with AWS KMS envelope encryption (AES-256-GCM), so they are never passed between services.</li>
+              <li>I helped protect carrier credentials with AWS KMS envelope encryption (AES-256-GCM).</li>
             </ul>
             <ul class="tags" aria-label="Built with"><li>Java</li><li>Spring Boot</li><li>GraphQL</li><li>PostGIS</li><li>AWS KMS</li></ul>
             <div class="margin">
@@ -262,7 +263,7 @@
             <p>I onboarded, trained and mentored a tech lead, senior, mid-level and junior engineers and a product owner through pairing, design discussions and code reviews.</p>
             <ul class="facts">
               <li>I ran knowledge-transfer sessions on service maps, ownership and data flows.</li>
-              <li>I wrote ADRs, API contracts and recovery runbooks <mark>so engineers could run services independently</mark>.</li>
+              <li>I wrote architecture decision records (ADRs), API contracts and recovery runbooks <mark>so engineers could run services independently</mark>.</li>
               <li>In code review I check idempotency, retries, service boundaries, data contracts and fit with the domain model, and I explain the reasoning and alternatives. I have caught idempotency and retry bugs this way.</li>
               <li>I taught the Product Owner the first mile domain, its services and which teams own them.</li>
             </ul>
@@ -298,10 +299,10 @@
               <li>I led the Windsor Framework label changes for a major retailer through design, integration testing and deployment in two weeks, with no disruption to shipments. The client praised the turnaround.</li>
               <li>I investigated label generation times against contractual SLAs, then restructured PostgreSQL schemas, tuned queries and added Redis caching on the busiest paths.</li>
               <li>I built the client portal’s backend services in TypeScript and Node.js.</li>
-              <li>I took client product and configuration screens from Figma through working prototypes to production, with reusable components and shared modules for forms, validation and REST and GraphQL data.</li>
+              <li>I took client product and configuration screens from Figma through working prototypes to production, with reusable components and shared modules for forms, validation and REST APIs and GraphQL data.</li>
               <li>I extended the Angular and TypeScript screens that Operations uses to manage shipments, generate labels and configure carriers.</li>
             </ul>
-            <ul class="tags" aria-label="Built with"><li>Java</li><li>TypeScript</li><li>Node.js</li><li>AWS Lambda</li><li>PostgreSQL</li><li>Redis</li><li>Angular</li><li>Figma</li><li>REST</li><li>GraphQL</li></ul>
+            <ul class="tags" aria-label="Built with"><li>Java</li><li>TypeScript</li><li>Node.js</li><li>AWS Lambda</li><li>PostgreSQL</li><li>Redis</li><li>Angular</li><li>Figma</li><li>REST APIs</li><li>GraphQL</li></ul>
             <div class="margin">
               <p class="figure"><b class="number">50+ <span class="unit">carriers</span></b> <span class="cap">in 30+ countries</span></p>
               <p class="figure"><b class="number">2 <span class="unit">weeks</span></b> <span class="cap">for the Windsor Framework label changes, with no disruption to shipments</span></p>
@@ -336,7 +337,7 @@
             <ul class="facts">
               <li>I demoed Claude Code at the company tech forum at the VP’s invitation.</li>
               <li>I ran a trial of AI coding tools and reported to engineering leadership on productivity, code quality, test effectiveness and cost.</li>
-              <li>I use coding agents in daily work: I write the specification first, have the agent build from it, then validate the output against it.</li>
+              <li>I use AI-assisted, spec-driven development in daily work: I write the specification first, have coding agents build from it, then validate the output against it.</li>
             </ul>
             <ul class="tags" aria-label="Built with"><li>MCP</li><li>Claude Code</li></ul>
             <div class="margin">
@@ -351,6 +352,7 @@
             <ul class="facts">
               <li>I built Kinesis streams that carry shipment, carrier, billing and routing events to BI and operational feeds, with Athena for analysis.</li>
               <li>I added SonarQube to CI and set coding and API documentation standards that other engineers adopted.</li>
+              <li>I used AWS CloudFormation as infrastructure as code for service deployments.</li>
               <li>When label generation failed, I traced the outage to an outdated TLS version in a legacy service. I restored service and flagged the same risk to other teams.</li>
             </ul>
             <ul class="tags" aria-label="Built with"><li>AWS</li><li>CloudFormation</li><li>Bitbucket Pipelines</li><li>Docker</li><li>Kinesis</li><li>Athena</li><li>SonarQube</li></ul>
@@ -372,7 +374,7 @@
         <div>
           <h2 id="texas-title">Texas Instruments</h2>
           <p class="company">Intern, then Application Developer, then SAP Commerce (Hybris) Developer.</p>
-          <p class="summary">The global store that sells TI’s chips to businesses and individuals, and the tools the company ran on. I arrived as an intern and left having owned the store’s production monitoring and incident response.</p>
+          <p class="summary">The global store that sells TI’s chips to businesses and individuals, and the tools the company ran on. I worked on React front ends for business applications at Texas Instruments. I arrived as an intern and left having owned the store’s production monitoring and incident response.</p>
           <ul class="roles">
             <li><a href="#texas-squad-1">The online store</a> <span>SAP Hybris Developer, 2020 to 2022</span></li>
             <li><a href="#texas-squad-2">Inside the company</a> <span>Intern, then Application Developer, 2018 to 2020</span></li>
@@ -386,7 +388,7 @@
             <li>
               <a href="#texas-squad-1">The online store</a>
               <ul>
-                <li><a href="#releases">Release engineering: fortnightly to daily</a></li>
+          <li><a href="#releases">Release engineering: fortnightly releases to daily deployments</a></li>
                 <li><a href="#storefront">Bot defence during the chip shortage</a></li>
                 <li><a href="#store-operations">Production ownership of a global store</a></li>
                 <li><a href="#performance">Performance tuning, measured in production</a></li>
@@ -415,12 +417,12 @@
             <p>SAP Hybris Developer, January 2020 to August 2022</p>
           </header>
           <article class="story" id="releases">
-            <h4>Release engineering: fortnightly to daily</h4>
+            <h4>Release engineering: fortnightly releases to daily deployments</h4>
             <p class="lead">I helped the global commerce team move from fortnightly releases to <mark>daily deployments</mark>.</p>
             <p>I rebuilt the CI/CD pipelines in Jenkins and GitHub Actions and automated end-to-end integration and system tests.</p>
             <ul class="tags" aria-label="Built with"><li>Jenkins</li><li>GitHub Actions</li></ul>
             <div class="margin">
-              <p class="figure"><b class="number"><span aria-hidden="true">14<svg class="arrow"><use href="../assets/icons.svg#to"/></svg>1</span><span class="visually-hidden">From 14 days to 1 day between releases</span></b> <span class="cap" aria-hidden="true">days between releases</span></p>
+              <p class="figure"><b class="statement">Fortnightly<br>to daily</b><span class="visually-hidden">Team cadence moved from fortnightly releases to daily deployments</span> <span class="cap">releases to deployments</span></p>
             </div>
           </article>
           <article class="story" id="storefront">
@@ -457,8 +459,8 @@
             <h4>The Java behind carts and checkout</h4>
             <p class="lead">I built Java extensions on SAP Commerce (Hybris) for the parts of the store that <mark>take an order from search to checkout</mark>.</p>
             <p>They covered pricing, search, stock, carts, orders and content management.</p>
-            <p>I integrated Adyen and PayPal into the store’s production checkout and order placement flow. I handled authorisation, partial refunds, webhooks and retries. I used idempotency keys, handled duplicate callbacks and reconciled failed orders.</p>
-            <ul class="tags" aria-label="Built with"><li>Java</li><li>SAP Commerce (Hybris)</li></ul>
+            <p>I delivered production payment integrations with Adyen and PayPal in the store’s checkout and order placement flow. I handled authorisation, partial refunds, webhooks and retries. I used idempotency keys, handled duplicate callbacks and reconciled failed orders.</p>
+            <ul class="tags" aria-label="Built with"><li>Java</li><li>SAP Commerce (Hybris)</li><li>Payment integrations</li><li>Adyen</li><li>PayPal</li></ul>
             <div class="margin">
               <p class="figure"><b class="statement">Cart to checkout</b> <span class="cap">Commerce backend for a global store</span></p>
             </div>
@@ -469,9 +471,8 @@
             <p>I developed reusable Angular and Stencil.js storefront components, along with the Java business logic behind the B2B and B2C buying journeys.</p>
             <ul class="facts">
               <li>I built inbound and outbound integrations, data feeds and reporting pipelines with Dell Boomi, SAP Data Hub and Google Cloud, <mark>connecting the store to internal systems and external partners</mark>.</li>
-              <li>I also used server-side TypeScript and Node.js.</li>
             </ul>
-            <ul class="tags" aria-label="Built with"><li>Angular</li><li>Stencil.js</li><li>Java</li><li>TypeScript</li><li>Node.js</li><li>Dell Boomi</li><li>SAP Data Hub</li><li>Google Cloud</li></ul>
+            <ul class="tags" aria-label="Built with"><li>Angular</li><li>Stencil.js</li><li>Java</li><li>TypeScript</li><li>Dell Boomi</li><li>SAP Data Hub</li><li>Google Cloud</li></ul>
           </article>
         </section>
         <section class="squad" aria-labelledby="texas-squad-2">
@@ -502,10 +503,10 @@
             <p class="lead">I <mark>owned the NDA generator, product pricing and product distribution tools</mark>.</p>
             <p>Legal, Sales and Procurement used them. Across my internal tools work I served Sales, Legal, Procurement, Supply Chain and Operations.</p>
             <ul class="facts">
-              <li>As an Application Developer, I built internal services and utilities in Node.js and TypeScript.</li>
+              <li>As an Application Developer, I built backend services and utilities in Node.js and TypeScript.</li>
               <li>I maintained and extended C# and ASP.NET services, forms and websites on .NET Framework 2.0.</li>
             </ul>
-            <ul class="tags" aria-label="Built with"><li>Spring MVC</li><li>JSP</li><li>jQuery</li><li>Oracle</li><li>.NET</li><li>C#</li><li>ASP.NET</li></ul>
+            <ul class="tags" aria-label="Built with"><li>Spring MVC</li><li>JSP</li><li>jQuery</li><li>Oracle</li><li>Node.js</li><li>TypeScript</li><li>.NET</li><li>C#</li><li>ASP.NET</li></ul>
           </article>
           <article class="story" id="support">
             <h4>SAP BW on-call and training newcomers</h4>
@@ -550,11 +551,11 @@
           </div>
           <div>
             <dt>Backend and APIs</dt>
-            <dd>GraphQL, REST, SOAP, OpenAPI, Spring MVC, Spring Cloud Function, Spring Security, Spring Data JPA, Hibernate, Maven, Fastify, Django</dd>
+            <dd>GraphQL, REST APIs, SOAP, OpenAPI, Spring MVC, Spring Cloud Function, Spring Security, Spring Data JPA, Hibernate, Maven, Fastify, Django</dd>
           </div>
           <div>
             <dt>Architecture</dt>
-            <dd>Event-driven and serverless systems, microservices, domain-driven design, distributed systems, production event streaming with Amazon Kinesis, API gateways, load balancing, asynchronous processing, idempotency, retries and DLQs, fault isolation, circuit breakers, caching, design patterns, performance engineering, NFRs, ADRs</dd>
+            <dd>Event-driven and serverless systems, microservices, domain-driven design, distributed systems, production event streaming with Amazon Kinesis, API gateways, load balancing, asynchronous processing, idempotency, retries and DLQs, fault isolation, circuit breakers, caching, design patterns, performance engineering, NFRs, technical ADRs</dd>
           </div>
           <div>
             <dt>Cloud</dt>
@@ -566,7 +567,7 @@
           </div>
           <div>
             <dt>Testing and delivery</dt>
-            <dd>JUnit 5, Mockito, Testcontainers, WireMock, Playwright, unit, integration, contract and end-to-end testing, SonarQube, Jenkins, GitHub Actions, Bitbucket Pipelines, CI/CD, infrastructure as code, release management, Git</dd>
+            <dd>JUnit 5, Mockito, Testcontainers, WireMock, Playwright, unit testing, integration testing, contract testing and end-to-end testing, SonarQube, Jenkins, GitHub Actions, Bitbucket Pipelines, CI/CD, infrastructure as code, release management, Git</dd>
           </div>
           <div>
             <dt>Reliability and security</dt>
@@ -574,15 +575,15 @@
           </div>
           <div>
             <dt>Web and mobile</dt>
-            <dd>Angular, Angular Material, RxJS and Stencil.js. Personal projects include React, React Native and Next.js.</dd>
+            <dd>Angular, Angular Material, RxJS and Stencil.js. Worked on React front ends for business applications at Texas Instruments. Personal projects include React, React Native and Next.js.</dd>
           </div>
           <div>
             <dt>AI and automation</dt>
-            <dd>Model Context Protocol, Claude Code, Codex CLI, LangGraph, Langfuse, spec-driven development, n8n, Rasa, RPA</dd>
+            <dd>Model Context Protocol, Claude Code, AI-assisted development, Codex CLI, LangGraph, Langfuse, spec-driven development, n8n, Rasa, RPA</dd>
           </div>
           <div>
             <dt>SAP and integration</dt>
-            <dd>SAP Commerce (Hybris 6.4), HAC, Backoffice, Impex, Cronjobs, SAP Data Hub, SAP ERP and CRM integrations, SAP ECC/BW, Dell Boomi, SharePoint 2016, Vendavo, Adyen, PayPal, direct carrier APIs and Metapack (shipment creation, label retrieval, carrier and service selection, tracking updates)</dd>
+            <dd>SAP Commerce (Hybris 6.4), HAC, Backoffice, Impex, Cronjobs, SAP Data Hub, SAP ERP and CRM integrations, SAP ECC/BW, Dell Boomi, SharePoint 2016, Vendavo, payment integrations, Adyen, PayPal, direct carrier APIs and Metapack (shipment creation, label retrieval, carrier and service selection, tracking updates)</dd>
           </div>
           <div>
             <dt>Logistics</dt>
