@@ -6,11 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ashwin Purohit | Senior Software Engineer | Java Backend, Spring Boot &amp; AWS</title>
-  <meta name="description" content="Senior Software Engineer and acting tech lead building Java backend services with Spring Boot REST APIs and AWS. Led billing that cut Finance’s monthly effort from 4+ weeks to under one week, with technical leadership and production payment integrations.">
+  <meta name="description" content="I build Java and Spring Boot services on AWS at ReBound, where I’m acting tech lead for First Mile. At Texas Instruments, I integrated Adyen and PayPal.">
   <meta name="author" content="Ashwin Purohit">
   <meta name="theme-color" content="#0f0b31">
   <meta property="og:title" content="Ashwin Purohit | Senior Software Engineer | Java Backend, Spring Boot &amp; AWS">
-  <meta property="og:description" content="Senior Software Engineer and acting tech lead building Java backend services with Spring Boot REST APIs and AWS. Led billing that cut Finance’s monthly effort from 4+ weeks to under one week, with technical leadership and production payment integrations.">
+  <meta property="og:description" content="I build Java and Spring Boot services on AWS at ReBound, where I’m acting tech lead for First Mile. At Texas Instruments, I integrated Adyen and PayPal.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datareaper247.github.io/work/">
   <meta property="og:image" content="https://datareaper247.github.io/assets/share.png">
@@ -80,7 +80,7 @@
           <li><a href="#product">Product discovery and business analysis</a></li>
           <li><a href="#labels">50+ carriers on one platform</a></li>
           <li><a href="#expert">Subject matter expert for AWS and logistics</a></li>
-          <li><a href="#escalation">A client escalation, from first call to fix</a></li>
+          <li><a href="#escalation">A client escalation over label metrics</a></li>
           <li><a href="#atlas">Atlas, the prototype I was asked to take to MVP</a></li>
           <li><a href="#infrastructure">Lower cloud costs and shared standards</a></li>
           <li><a href="#texas">Texas Instruments</a></li>
@@ -143,7 +143,7 @@
               <ul>
                 <li><a href="#labels">50+ carriers on one platform</a></li>
                 <li><a href="#expert">Subject matter expert for AWS and logistics</a></li>
-                <li><a href="#escalation">A client escalation, from first call to fix</a></li>
+                <li><a href="#escalation">A client escalation over label metrics</a></li>
               </ul>
             </li>
             <li>
@@ -296,7 +296,7 @@
             <p class="lead">Our platform handles millions of returns a year across 50+ carriers in 30+ countries.</p>
             <p>I redesigned two label services around a shared interface, configuration and contract tests. The team could then add carriers <mark>without rebuilding the shared workflow</mark>.</p>
             <ul class="facts">
-              <li>I led the Windsor Framework label changes for a major retailer through design, integration testing and deployment in two weeks, with no disruption to shipments. The client praised the turnaround.</li>
+              <li>I led the design, integration testing and deployment of Windsor Framework label changes for a retailer handling returns for repair. We delivered in two weeks and kept shipments moving during rollout.</li>
               <li>I investigated label generation times against contractual SLAs, then restructured PostgreSQL schemas, tuned queries and added Redis caching on the busiest paths.</li>
               <li>I built the client portal’s backend services in TypeScript and Node.js.</li>
               <li>I took client product and configuration screens from Figma through working prototypes to production, with reusable components and shared modules for forms and validation. I connected them to REST APIs and GraphQL.</li>
@@ -305,7 +305,7 @@
             <ul class="tags" aria-label="Built with"><li>Java</li><li>TypeScript</li><li>Node.js</li><li>AWS Lambda</li><li>PostgreSQL</li><li>Redis</li><li>Angular</li><li>Figma</li><li>REST APIs</li><li>GraphQL</li></ul>
             <div class="margin">
               <p class="figure"><b class="number">50+ <span class="unit">carriers</span></b> <span class="cap">in 30+ countries</span></p>
-              <p class="figure"><b class="number">2 <span class="unit">weeks</span></b> <span class="cap">for the Windsor Framework label changes, with no disruption to shipments</span></p>
+              <p class="figure"><b class="number">2 <span class="unit">weeks</span></b> <span class="cap">to deliver the Windsor Framework label changes</span></p>
             </div>
           </article>
           <article class="story" id="expert">
@@ -320,9 +320,9 @@
             </ul>
           </article>
           <article class="story" id="escalation">
-            <h4>A client escalation, from first call to fix</h4>
-            <p class="lead">I took a client issue with label generation SLIs on exception paths <mark>from the first call to a delivered fix</mark>.</p>
-            <p>I investigated it internally and reviewed the findings with the Product Owner, my team and senior tech leads across squads. Then I proposed corrective actions and follow-up investigations for other teams, and coordinated delivery.</p>
+            <h4>A client escalation over label metrics</h4>
+            <p class="lead">A client asked how we measured label generation <mark>when a request failed</mark>.</p>
+            <p>I traced how those failures affected our service level indicators (SLIs). I reviewed the findings with the Product Owner, my team and senior tech leads across squads. I proposed corrective actions and follow-up investigations, then coordinated the fix across teams.</p>
           </article>
         </section>
         <section class="squad" aria-labelledby="rebound-squad-3">
@@ -457,12 +457,12 @@
           </article>
           <article class="story" id="commerce">
             <h4>The Java behind carts and checkout</h4>
-            <p class="lead">I built Java extensions on SAP Commerce (Hybris) for the parts of the store that <mark>take an order from search to checkout</mark>.</p>
+            <p class="lead">I built Java extensions for SAP Commerce (Hybris) that supported the store <mark>from search to checkout</mark>.</p>
             <p>They covered pricing, search, stock, carts, orders and content management.</p>
-            <p>I delivered production payment integrations with Adyen and PayPal in the store’s checkout and order placement flow. I handled authorisation, partial refunds, webhooks and retries. I used idempotency keys, handled duplicate callbacks and reconciled failed orders.</p>
+            <p>I integrated Adyen and PayPal into the store’s production checkout and order placement flow. I handled authorisation, partial refunds and webhooks, used idempotency keys for retries, handled duplicate callbacks and reconciled order states after checkout failures.</p>
             <ul class="tags" aria-label="Built with"><li>Java</li><li>SAP Commerce (Hybris)</li><li>Payment integrations</li><li>Adyen</li><li>PayPal</li></ul>
             <div class="margin">
-              <p class="figure"><b class="statement">Cart to checkout</b> <span class="cap">Commerce backend for a global store</span></p>
+              <p class="figure"><b class="statement">Merchant checkout</b> <span class="cap">Adyen and PayPal integrations for a global store</span></p>
             </div>
           </article>
           <article class="story" id="integrations">
@@ -547,7 +547,11 @@
           </div>
           <div>
             <dt>Languages</dt>
-            <dd>JavaScript, Python, SQL, C#, Kotlin (personal projects)</dd>
+            <dd>JavaScript, Python (production experience), SQL, C#, Kotlin (personal projects)</dd>
+          </div>
+          <div>
+            <dt>Near-real-time systems</dt>
+            <dd>I’ve worked on these systems both independently and as part of a team.</dd>
           </div>
           <div>
             <dt>Backend and APIs</dt>
