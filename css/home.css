@@ -214,12 +214,16 @@
 }
 
 @media (max-width: 389px) and (max-height: 700px) {
-  .hero { --sky-room: 24px; }
+  .hero { --art: min(45vw, max(24vh, 34vw)); --sky-room: 16px; }
   .hero-words { padding-top: var(--s2); }
-  .hero h1 { font-size: 54px; }
-  .hero h1 small { font-size: 25px; margin-top: 12px; }
-  .hero-intro { margin-top: 12px; }
-  .hero-result { margin-top: 8px; font-size: 15px; line-height: 1.25; }
+  .hero h1 { font-size: 50px; }
+  .hero h1 small { font-size: 23px; margin-top: 8px; }
+  .hero-intro { margin-top: 8px; font-size: 15px; line-height: 1.2; }
+  .hero-result { margin-top: 4px; font-size: 14px; line-height: 1.2; }
+}
+@media (max-width: 339px) and (max-height: 700px) {
+  /* Give the shortest phones enough room for both shortcuts and the billing result. */
+  .hero { --art: min(45vw, max(20vh, 30vw)); --sky-room: 14px; }
 }
 
 /* ---------- Sections and places ---------- */
