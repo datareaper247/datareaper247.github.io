@@ -46,16 +46,52 @@ test('the town signs stay below the introduction on short laptop screens', async
   }
 });
 
-test('the town sign leads to four work highlights', async ({page}) => {
+test('the town sign leads to six work highlights', async ({page}) => {
   await page.goto('/');
   await page.locator('.sign-route').click();
   await expect(page).toHaveURL('/#work');
   await expectClearLanding(page.locator('#work h2'));
   const cards = page.locator('#work .strengths > li > a:visible');
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(6);
   const links = await cards.evaluateAll(items => items.map(item => item.pathname + item.hash));
   await expect(page.locator('#road a[href="work/#coordination"]')).toBeVisible();
-  expect(links.sort()).toEqual(['/work/#billing', '/work/#commerce', '/work/#labels', '/work/#releases']);
+  expect(links.sort()).toEqual([
+    '/work/#atlas',
+    '/work/#billing',
+    '/work/#commerce',
+    '/work/#coordination',
+    '/work/#labels',
+    '/work/#releases',
+  ]);
+  await expect(cards.filter({hasText: 'Atlas'})).toContainText('MCP prototype');
+  await expect(cards.filter({hasText: 'Technical leadership'})).toContainText('6+ engineers');
+});
+
+test('the archive opens with four decisions and keeps the motion control clear of the title', async ({
+  page,
+}) => {
+  await page.setViewportSize({width: 320, height: 640});
+  await page.goto('/work/');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.page-head .motion-toggle')).toBeVisible();
+  const titleRight = await page.locator('h1').evaluate(title => {
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    return range.getBoundingClientRect().right;
+  });
+  const button = await page.locator('.page-head .motion-toggle').boundingBox();
+  expect(titleRight).toBeLessThan(button.x);
+  const links = page.getByRole('navigation', {name: 'Engineering decisions'}).getByRole('link');
+  expect(await links.evaluateAll(items => items.map(item => item.hash))).toEqual([
+    '#reconciliation',
+    '#atlas',
+    '#leadership',
+    '#storefront',
+  ]);
+  await links.filter({hasText: 'AI coding agent'}).click();
+  await expect(page).toHaveURL('/work/#atlas');
+  await expectClearLanding(page.locator('#atlas h4'));
+  await expect(page.locator('#atlas .lead')).toContainText('existing SSO permissions');
 });
 
 test('keyboard navigation through the phone menu lands on the same highlights', async ({page}) => {

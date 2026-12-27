@@ -30,7 +30,7 @@ function reader(targets) {
 }
 
 function headerSpy() {
-  const links = [...document.querySelectorAll('header nav a')];
+  const links = [...document.querySelectorAll('#sections a')];
   const targets = new Map(links.map(link => [link, headerTarget(link)]).filter(([, target]) => target));
   if (!targets.size) return () => {};
   const read = reader([...targets.values()]);

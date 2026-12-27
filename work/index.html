@@ -6,11 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ashwin Purohit | Senior Software Engineer | Java Backend, Spring Boot &amp; AWS</title>
-  <meta name="description" content="I build Java and Spring Boot services on AWS at ReBound, where I’m acting tech lead for First Mile. At Texas Instruments, I integrated Adyen and PayPal.">
+  <meta name="description" content="I’m acting tech lead for First Mile at ReBound. Explore distributed billing on AWS, my AI prototype for engineers and global payments at Texas Instruments.">
   <meta name="author" content="Ashwin Purohit">
   <meta name="theme-color" content="#0f0b31">
   <meta property="og:title" content="Ashwin Purohit | Senior Software Engineer | Java Backend, Spring Boot &amp; AWS">
-  <meta property="og:description" content="I build Java and Spring Boot services on AWS at ReBound, where I’m acting tech lead for First Mile. At Texas Instruments, I integrated Adyen and PayPal.">
+  <meta property="og:description" content="I’m acting tech lead for First Mile at ReBound. Explore distributed billing on AWS, my AI prototype for engineers and global payments at Texas Instruments.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datareaper247.github.io/work/">
   <meta property="og:image" content="https://datareaper247.github.io/assets/share.png">
@@ -53,13 +53,19 @@
   <main id="main">
     <header class="page-head wrap">
       <p class="print-only">Ashwin Purohit</p>
-      <h1>My day job</h1>
+      <h1>Enterprise systems</h1>
       <button type="button" class="button motion-toggle" aria-pressed="false" aria-label="Pause animations" hidden>
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#pause"/></svg>
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#play"/></svg>
       </button>
-      <p class="lead">At ReBound, as acting tech lead for First Mile, I lead technical delivery while building Java backend services with Spring Boot REST APIs that route, label and bill returns. Earlier, I redesigned two label services for a platform covering 50+ carriers in 30+ countries. At Texas Instruments, I worked on the other end of the journey, from product search to checkout.</p>
-      <p>Looking for the short version? See my <a href="../#work">work highlights</a>, <a href="#try-it">try the parcel demo</a> or explore <a href="#skills">the toolbox</a>.</p>
+      <p class="lead">As acting tech lead for First Mile at ReBound, I design and build Java and Spring Boot services on AWS for retail returns. At Texas Instruments, I owned incident response for a chip store with <mark>millions of visits a day</mark>.</p>
+      <nav class="decisions" aria-label="Engineering decisions">
+        <a href="#reconciliation">How do we guard against double billing?<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></a>
+        <a href="#atlas">What can an AI coding agent read?<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></a>
+        <a href="#leadership">How do I mentor engineers across squads?<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></a>
+        <a href="#storefront">How did checkout stay open during a bot attack?<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#to"/></svg></a>
+      </nav>
+      <p class="links"><a href="../#work">Work highlights</a><a href="#try-it">Try the parcel demo</a><a href="#skills">Technical skills</a></p>
     </header>
 
     <!-- The phone's way around: the same stories as the two side indexes, in one line. -->
@@ -68,10 +74,10 @@
       <nav aria-label="All stories">
         <ul>
           <li><a href="#rebound">ReBound</a></li>
-          <li><a href="#billing">Billing, from a commercial brief to production</a></li>
+          <li><a href="#billing">From billing rules to an event-driven system</a></li>
           <li><a href="#try-it">Parcel demo</a></li>
-          <li><a href="#reconciliation">Distributed billing where one failure stays small</a></li>
-          <li><a href="#coordination">Acting tech lead of a squad I helped set up</a></li>
+          <li><a href="#reconciliation">Isolating failures in distributed billing</a></li>
+          <li><a href="#coordination">Technical leadership for First Mile</a></li>
           <li><a href="#routing">Routing rules that change without a release</a></li>
           <li><a href="#on-call">Observability other squads adopted, and 24/7 on-call</a></li>
           <li><a href="#leadership">Mentoring engineers so knowledge is shared</a></li>
@@ -79,14 +85,14 @@
           <li><a href="#labels">50+ carriers on one platform</a></li>
           <li><a href="#expert">Subject matter expert for AWS and logistics</a></li>
           <li><a href="#escalation">A client escalation over label metrics</a></li>
-          <li><a href="#atlas">Atlas, the prototype I was asked to take to MVP</a></li>
+          <li><a href="#atlas">Atlas, an MCP prototype for AI coding agents</a></li>
           <li><a href="#infrastructure">Lower cloud costs and shared standards</a></li>
           <li><a href="#texas">Texas Instruments</a></li>
           <li><a href="#releases">Release engineering: fortnightly releases to daily deployments</a></li>
           <li><a href="#storefront">Bot defence during the chip shortage</a></li>
           <li><a href="#store-operations">Production ownership of a global store</a></li>
           <li><a href="#performance">Performance tuning, measured in production</a></li>
-          <li><a href="#commerce">The Java behind carts and checkout</a></li>
+          <li><a href="#commerce">Payments and recovery in SAP Commerce</a></li>
           <li><a href="#integrations">Storefront components and partner integrations</a></li>
           <li><a href="#application">Sales tools used every day</a></li>
           <li><a href="#migration">A server migration with systems kept live</a></li>
@@ -126,10 +132,10 @@
             <li>
               <a href="#rebound-squad-1">First Mile squad</a>
               <ul>
-                <li><a href="#billing">Billing, from a commercial brief to production</a></li>
+                <li><a href="#billing">From billing rules to an event-driven system</a></li>
                 <li><a href="#try-it">Parcel demo</a></li>
-                <li><a href="#reconciliation">Distributed billing where one failure stays small</a></li>
-                <li><a href="#coordination">Acting tech lead of a squad I helped set up</a></li>
+                <li><a href="#reconciliation">Isolating failures in distributed billing</a></li>
+                <li><a href="#coordination">Technical leadership for First Mile</a></li>
                 <li><a href="#routing">Routing rules that change without a release</a></li>
                 <li><a href="#on-call">Observability other squads adopted, and 24/7 on-call</a></li>
                 <li><a href="#leadership">Mentoring engineers so knowledge is shared</a></li>
@@ -147,7 +153,7 @@
             <li>
               <a href="#rebound-squad-3">Across both squads</a>
               <ul>
-                <li><a href="#atlas">Atlas, the prototype I was asked to take to MVP</a></li>
+                <li><a href="#atlas">Atlas, an MCP prototype for AI coding agents</a></li>
                 <li><a href="#infrastructure">Lower cloud costs and shared standards</a></li>
               </ul>
             </li>
@@ -161,7 +167,7 @@
             <p>Acting tech lead for First Mile, 2025 to present</p>
           </header>
           <article class="story" id="billing">
-            <h4>Billing, from a commercial brief to production</h4>
+            <h4>From billing rules to an event-driven system</h4>
             <p class="lead">I led event-driven billing for all clients, from a commercial brief to production.</p>
             <p>Automating invoicing and reconciliation cut Finance’s monthly billing effort <mark>from 4+ weeks to under one week</mark>. Finance identified and invoiced previously missed charges.</p>
             <ul class="facts">
@@ -200,7 +206,7 @@
             <p class="links"><span><a href="https://github.com/datareaper247/datareaper247.github.io/blob/main/js/conveyor-state.js">The toy’s code<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a> and <a href="https://github.com/datareaper247/datareaper247.github.io/blob/main/tests/unit/conveyor.test.js">its tests<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a></span></p>
           </article>
           <article class="story" id="reconciliation">
-            <h4>Distributed billing where one failure stays small</h4>
+            <h4>Isolating failures in distributed billing</h4>
             <p class="lead">When one billing feed fails, we can retry it while the others keep running.</p>
             <p>I designed the service around a shared Spring Cloud Function codebase running on several AWS Lambda functions. EventBridge routes events. Separate SQS queues and dead-letter queues isolate failures. To guard against duplicate charges, we <mark>deduplicate parcel events in DynamoDB</mark> and check previous invoices.</p>
             <ul class="facts">
@@ -213,7 +219,7 @@
             </div>
           </article>
           <article class="story" id="coordination">
-            <h4>Acting tech lead of a squad I helped set up</h4>
+            <h4>Technical leadership for First Mile</h4>
             <p class="lead">I helped set up the First Mile squad, joined as the engineer who already knew the domain, and am now its acting tech lead.</p>
             <p>I am <mark>responsible for architecture, delivery planning and design reviews</mark>. I lead discovery and cross-team design reviews, write production code and see work through release and support.</p>
             <ul class="facts">
@@ -329,7 +335,7 @@
             <p>Platform and AI work</p>
           </header>
           <article class="story" id="atlas">
-            <h4>Atlas, the prototype I was asked to take to MVP</h4>
+            <h4>Atlas, an MCP prototype for AI coding agents</h4>
             <p class="lead">I built Atlas, a Model Context Protocol (MCP) prototype. It lets coding agents look up service documentation, design decisions and recovery procedures within each engineer’s existing SSO permissions.</p>
             <p>It started when I suggested AI adoption in team retrospectives. I presented Atlas to the VP and senior engineers, and <mark>was asked to lead the MVP</mark> with the squad.</p>
             <ul class="facts">
@@ -390,7 +396,7 @@
                 <li><a href="#storefront">Bot defence during the chip shortage</a></li>
                 <li><a href="#store-operations">Production ownership of a global store</a></li>
                 <li><a href="#performance">Performance tuning, measured in production</a></li>
-                <li><a href="#commerce">The Java behind carts and checkout</a></li>
+                <li><a href="#commerce">Payments and recovery in SAP Commerce</a></li>
                 <li><a href="#integrations">Storefront components and partner integrations</a></li>
               </ul>
             </li>
@@ -454,7 +460,7 @@
             </div>
           </article>
           <article class="story" id="commerce">
-            <h4>The Java behind carts and checkout</h4>
+            <h4>Payments and recovery in SAP Commerce</h4>
             <p class="lead">I built Java extensions for SAP Commerce (Hybris) that supported the store <mark>from search to checkout</mark>.</p>
             <p>They covered pricing, search, stock, carts, orders and content management.</p>
             <p>I integrated Adyen and PayPal into the store’s production checkout and order placement flow. I handled authorisation, partial refunds and webhooks, used idempotency keys for retries, handled duplicate callbacks and reconciled order states after checkout failures.</p>
