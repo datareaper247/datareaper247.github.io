@@ -5,12 +5,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My day job, Ashwin Purohit</title>
-  <meta name="description" content="Every story from ReBound and Texas Instruments: parcel billing, carrier routing, coding agents, release pipelines and more, plus the toolbox.">
+  <title>Ashwin Purohit | Engineering work at ReBound and Texas Instruments</title>
+  <meta name="description" content="How I built parcel billing at ReBound, integrated payments at Texas Instruments and helped the commerce team move to daily releases.">
   <meta name="author" content="Ashwin Purohit">
   <meta name="theme-color" content="#0f0b31">
-  <meta property="og:title" content="My day job, Ashwin Purohit">
-  <meta property="og:description" content="Every story from ReBound and Texas Instruments: parcel billing, carrier routing, coding agents, release pipelines and more, plus the toolbox.">
+  <meta property="og:title" content="Ashwin Purohit | Engineering work at ReBound and Texas Instruments">
+  <meta property="og:description" content="How I built parcel billing at ReBound, integrated payments at Texas Instruments and helped the commerce team move to daily releases.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datareaper247.github.io/work/">
   <meta property="og:image" content="https://datareaper247.github.io/assets/share.png">
@@ -60,7 +60,7 @@
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#pause"/></svg>
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#play"/></svg>
       </button>
-      <p class="lead">Eight years of taking loosely defined problems to production in logistics and e-commerce, and looking after them once they’re live.</p>
+      <p class="lead">At ReBound, I build the systems that route, label and bill returns. At Texas Instruments, I worked on the other end of the journey, from product search to checkout.</p>
       <p>Looking for the short version? See my <a href="../#work">work highlights</a>, <a href="#try-it">try the parcel demo</a> or explore <a href="#skills">the toolbox</a>.</p>
     </header>
 
@@ -115,8 +115,8 @@
           <p class="company">Cycleon B.V., Utrecht. Reverse logistics: e-commerce returns for enterprise retailers.</p>
           <p class="summary">When you send an online order back, something has to choose the carrier, print the label and work out the bill. I lead the technical design and delivery of those systems, across an international carrier network that handles millions of returns a year.</p>
           <ul class="roles">
-            <li><a href="#rebound-squad-1">First Mile squad</a> <span>Senior Software Engineer, acting tech lead, 2025 to present</span></li>
-            <li><a href="#rebound-squad-2">Shipments, labels and routing squad</a> <span>Joined as Full Stack Engineer, 2022 to 2025</span></li>
+            <li><a href="#rebound-squad-1">First Mile squad</a> <span>Acting tech lead for First Mile, 2025 to present</span></li>
+            <li><a href="#rebound-squad-2">Shipments, labels and routing squad</a> <span>Joined ReBound as a Full Stack Engineer in September 2022</span></li>
             <li><a href="#rebound-squad-3">Across both squads</a> <span>Platform and AI work</span></li>
           </ul>
         </div>
@@ -160,12 +160,12 @@
         <section class="squad" aria-labelledby="rebound-squad-1">
           <header class="squad-head">
             <h3 id="rebound-squad-1">First Mile squad</h3>
-            <p>Senior Software Engineer, acting tech lead, 2025 to present</p>
+            <p>Acting tech lead for First Mile, 2025 to present</p>
           </header>
           <article class="story" id="billing">
             <h4>Billing, from a commercial brief to production</h4>
             <p class="lead">I led event-driven billing for all clients, from a commercial brief to production.</p>
-            <p>It replaced manual invoicing and reconciliation. The system flagged tens of thousands of pounds in missed charges. Finance used it to <mark>recover previously missed revenue</mark>.</p>
+            <p>Automating invoicing and reconciliation cut Finance’s monthly billing effort <mark>from 4+ weeks to under one week</mark>. Finance identified and invoiced previously missed charges.</p>
             <ul class="facts">
               <li>I agreed billable events, exception handling and reconciliation rules with Finance, Product, Sales, BI and Operations, and wrote most of the specifications.</li>
               <li>I ran the build versus buy evaluation for invoicing and decided which steps to keep in-house.</li>
@@ -202,10 +202,10 @@
           </article>
           <article class="story" id="reconciliation">
             <h4>Distributed billing where one failure stays small</h4>
-            <p class="lead">Each billing feed has its own queue and scaling, so it can fail and be retried without affecting the others.</p>
-            <p>I designed the platform as one Spring Cloud Function codebase deployed as several AWS Lambdas, each with its own SQS queue and dead-letter queue, with EventBridge routing the events. We <mark>deduplicate repeated parcel events in DynamoDB</mark> and check previous invoices before billing.</p>
+            <p class="lead">When one billing feed fails, we can retry it while the others keep running.</p>
+            <p>I designed the service around a shared Spring Cloud Function codebase running on several AWS Lambda functions. EventBridge routes events. Separate SQS queues and dead-letter queues isolate failures. To guard against duplicate charges, we <mark>deduplicate parcel events in DynamoDB</mark> and check previous invoices.</p>
             <ul class="facts">
-              <li>I settled a debate between Lambda and ECS with data on event volumes, arrival times and processing windows, and the team agreed on Lambda.</li>
+              <li>I compared Lambda and ECS against event volumes, arrival times and processing windows. The team chose Lambda.</li>
               <li>I caught a CloudFormation rollback risk involving Lambda event source mappings and a retained DynamoDB table, and proposed holding events in SQS while billing was paused.</li>
             </ul>
             <ul class="tags" aria-label="Built with"><li>Java</li><li>Spring Cloud Function</li><li>AWS Lambda</li><li>SQS</li><li>EventBridge</li><li>DynamoDB</li><li>CloudFormation</li></ul>
@@ -229,7 +229,7 @@
           </article>
           <article class="story" id="routing">
             <h4>Routing rules that change without a release</h4>
-            <p class="lead">I designed a carrier routing engine so Operations could change rules without a software release.</p>
+            <p class="lead">I’m leading the design of a routing engine so Operations can change carrier rules without a software release.</p>
             <p>Carrier routing rules vary by client, route and price. I mapped how they vary and designed a way for <mark>implementation managers to maintain them in a UI</mark>.</p>
             <ul class="facts">
               <li>I evaluated the DMN standard and several rules engines, including GoRules ZEN, Easy Rules and OpenL Tablets, and planned a phased migration with the existing engine as fallback.</li>
@@ -288,16 +288,16 @@
         <section class="squad" aria-labelledby="rebound-squad-2">
           <header class="squad-head">
             <h3 id="rebound-squad-2">Shipments, labels and routing squad</h3>
-            <p>Joined as Full Stack Engineer, 2022 to 2025</p>
+            <p>Joined ReBound as a Full Stack Engineer in September 2022</p>
           </header>
           <article class="story" id="labels">
             <h4>50+ carriers on one platform</h4>
-            <p class="lead">I standardised 50+ carriers in 30+ countries on a platform that handles millions of returns a year.</p>
-            <p>I redesigned two Java label services around a common interface, using Strategy and Adapter patterns, shared configuration and contract tests. Carriers such as DHL, DPD, UPS, PostNL and PostNord could then be added <mark>without rebuilding the shared workflow</mark>.</p>
+            <p class="lead">Our platform handles millions of returns a year across 50+ carriers in 30+ countries.</p>
+            <p>I redesigned two label services around a shared interface, configuration and contract tests. The team could then add carriers <mark>without rebuilding the shared workflow</mark>.</p>
             <ul class="facts">
               <li>I led the Windsor Framework label changes for a major retailer through design, integration testing and deployment in two weeks, with no disruption to shipments. The client praised the turnaround.</li>
               <li>I investigated label generation times against contractual SLAs, then restructured PostgreSQL schemas, tuned queries and added Redis caching on the busiest paths.</li>
-              <li>I built TypeScript and Node.js services on AWS Lambda for carriers and label routing, in a monorepo, and client portal backends in TypeScript and Node.js.</li>
+              <li>I built the client portal’s backend services in TypeScript and Node.js.</li>
               <li>I took client product and configuration screens from Figma through working prototypes to production, with reusable components and shared modules for forms, validation and REST and GraphQL data.</li>
               <li>I extended the Angular and TypeScript screens that Operations uses to manage shipments, generate labels and configure carriers.</li>
             </ul>
@@ -331,7 +331,7 @@
           </header>
           <article class="story" id="atlas">
             <h4>Atlas, the prototype I was asked to take to MVP</h4>
-            <p class="lead">I built Atlas, an MCP prototype that lets coding agents look up service docs, design decisions and recovery procedures within each engineer’s SSO permissions.</p>
+            <p class="lead">I built Atlas, a Model Context Protocol (MCP) prototype. It lets coding agents look up service documentation, design decisions and recovery procedures within each engineer’s existing SSO permissions.</p>
             <p>It started when I suggested AI adoption in team retrospectives. I presented Atlas to the VP and senior engineers, and <mark>was asked to lead the MVP</mark> with the squad.</p>
             <ul class="facts">
               <li>I demoed Claude Code at the company tech forum at the VP’s invitation.</li>
@@ -345,11 +345,13 @@
           </article>
           <article class="story" id="infrastructure">
             <h4>Lower cloud costs and shared standards</h4>
-            <p class="lead">I owned infrastructure and deployments for Java and Node.js services on ECS, EC2 and Lambda.</p>
+            <p class="lead">I owned infrastructure and deployments for Java and Node.js services on ECS, EC2 and Lambda.</p>
+            <p>I built carrier integrations in TypeScript and Node.js on AWS Lambda and worked on the carrier gateway on ECS. In a separate project, I moved the integrations into a shared monorepo.</p>
             <p>I <mark>cut infrastructure costs</mark> by moving Spring Boot services from EC2 to Docker on ECS Fargate, and by consolidating legacy services that were split too finely and made needless network calls.</p>
             <ul class="facts">
               <li>I built Kinesis streams that carry shipment, carrier, billing and routing events to BI and operational feeds, with Athena for analysis.</li>
-              <li>I added SonarQube to CI and set coding and API documentation standards that other engineers adopted.</li>
+              <li>I added SonarQube to CI and set coding and API documentation standards that other engineers adopted.</li>
+              <li>When label generation failed, I traced the outage to an outdated TLS version in a legacy service. I restored service and flagged the same risk to other teams.</li>
             </ul>
             <ul class="tags" aria-label="Built with"><li>AWS</li><li>CloudFormation</li><li>Bitbucket Pipelines</li><li>Docker</li><li>Kinesis</li><li>Athena</li><li>SonarQube</li></ul>
           </article>
@@ -372,7 +374,7 @@
           <p class="company">Intern, then Application Developer, then SAP Commerce (Hybris) Developer.</p>
           <p class="summary">The global store that sells TI’s chips to businesses and individuals, and the tools the company ran on. I arrived as an intern and left having owned the store’s production monitoring and incident response.</p>
           <ul class="roles">
-            <li><a href="#texas-squad-1">The online store</a> <span>SAP Commerce (Hybris) Developer, 2020 to 2022</span></li>
+            <li><a href="#texas-squad-1">The online store</a> <span>SAP Hybris Developer, 2020 to 2022</span></li>
             <li><a href="#texas-squad-2">Inside the company</a> <span>Intern, then Application Developer, 2018 to 2020</span></li>
           </ul>
         </div>
@@ -410,12 +412,12 @@
         <section class="squad" aria-labelledby="texas-squad-1">
           <header class="squad-head">
             <h3 id="texas-squad-1">The online store</h3>
-            <p>SAP Commerce (Hybris) Developer, January 2020 to August 2022</p>
+            <p>SAP Hybris Developer, January 2020 to August 2022</p>
           </header>
           <article class="story" id="releases">
             <h4>Release engineering: fortnightly to daily</h4>
-            <p class="lead">I rebuilt the CI/CD pipelines, and <mark>the global commerce team began deploying every day</mark>.</p>
-            <p>Before that it released every two weeks. I rebuilt the pipelines in Jenkins and GitHub Actions and automated end-to-end integration and system tests.</p>
+            <p class="lead">I helped the global commerce team move from fortnightly releases to <mark>daily deployments</mark>.</p>
+            <p>I rebuilt the CI/CD pipelines in Jenkins and GitHub Actions and automated end-to-end integration and system tests.</p>
             <ul class="tags" aria-label="Built with"><li>Jenkins</li><li>GitHub Actions</li></ul>
             <div class="margin">
               <p class="figure"><b class="number"><span aria-hidden="true">14<svg class="arrow"><use href="../assets/icons.svg#to"/></svg>1</span><span class="visually-hidden">From 14 days to 1 day between releases</span></b> <span class="cap" aria-hidden="true">days between releases</span></p>
@@ -453,8 +455,9 @@
           </article>
           <article class="story" id="commerce">
             <h4>The Java behind carts and checkout</h4>
-            <p class="lead">I built Java extensions on SAP Commerce for the parts of the store that <mark>take an order from search to checkout</mark>.</p>
-            <p>They covered order management, pricing rules, inventory APIs, product search, stock availability, carts, checkout and content management.</p>
+            <p class="lead">I built Java extensions on SAP Commerce (Hybris) for the parts of the store that <mark>take an order from search to checkout</mark>.</p>
+            <p>They covered pricing, search, stock, carts, orders and content management.</p>
+            <p>I integrated Adyen and PayPal into the store’s production checkout and order placement flow. I handled authorisation, partial refunds, webhooks and retries. I used idempotency keys, handled duplicate callbacks and reconciled failed orders.</p>
             <ul class="tags" aria-label="Built with"><li>Java</li><li>SAP Commerce (Hybris)</li></ul>
             <div class="margin">
               <p class="figure"><b class="statement">Cart to checkout</b> <span class="cap">Commerce backend for a global store</span></p>
@@ -474,7 +477,7 @@
         <section class="squad" aria-labelledby="texas-squad-2">
           <header class="squad-head">
             <h3 id="texas-squad-2">Inside the company</h3>
-            <p>Intern from January 2018, then Application Developer to January 2020</p>
+            <p>Information Technology Intern, January to June 2018. Application Developer, July 2018 to January 2020.</p>
           </header>
           <article class="story" id="application">
             <h4>Sales tools used every day</h4>
@@ -499,7 +502,8 @@
             <p class="lead">I <mark>owned the NDA generator, product pricing and product distribution tools</mark>.</p>
             <p>Legal, Sales and Procurement used them. Across my internal tools work I served Sales, Legal, Procurement, Supply Chain and Operations.</p>
             <ul class="facts">
-              <li>I maintained legacy .NET 2.0 services, forms and websites, fixed defects and extended the C# and ASP.NET applications.</li>
+              <li>As an Application Developer, I built internal services and utilities in Node.js and TypeScript.</li>
+              <li>I maintained and extended C# and ASP.NET services, forms and websites on .NET Framework 2.0.</li>
             </ul>
             <ul class="tags" aria-label="Built with"><li>Spring MVC</li><li>JSP</li><li>jQuery</li><li>Oracle</li><li>.NET</li><li>C#</li><li>ASP.NET</li></ul>
           </article>
@@ -550,15 +554,15 @@
           </div>
           <div>
             <dt>Architecture</dt>
-            <dd>Event-driven and serverless systems, microservices, domain-driven design, distributed systems, Kafka-style event streaming, API gateways, load balancing, asynchronous processing, idempotency, retries and DLQs, fault isolation, circuit breakers, caching, design patterns, performance engineering, NFRs, ADRs</dd>
+            <dd>Event-driven and serverless systems, microservices, domain-driven design, distributed systems, production event streaming with Amazon Kinesis, API gateways, load balancing, asynchronous processing, idempotency, retries and DLQs, fault isolation, circuit breakers, caching, design patterns, performance engineering, NFRs, ADRs</dd>
           </div>
           <div>
             <dt>Cloud</dt>
-            <dd>Lambda, ECS Fargate, EC2, SQS, SNS, EventBridge, Kinesis, Firehose, Glue, Athena, RDS, S3, KMS, CloudFormation, CDK, GCP, Azure, Docker, Linux, Kubernetes (home lab)</dd>
+            <dd>Lambda, ECS Fargate, EC2, SQS, SNS, EventBridge, Kinesis, Firehose, Glue, Athena, RDS, S3, KMS, CloudFormation, CDK, GCP, Docker, Linux, Azure (personal projects), Kubernetes (home lab)</dd>
           </div>
           <div>
             <dt>Data and search</dt>
-            <dd>PostgreSQL, PostGIS, DynamoDB, Redis, MongoDB, Ehcache, Oracle, MySQL, SQL Server, Solr, Elasticsearch, Flyway, Liquibase, schema design, query tuning</dd>
+            <dd>PostgreSQL, PostGIS, DynamoDB, Redis, MongoDB, Ehcache, Oracle, MySQL, SQL Server, Solr, Flyway, Liquibase, schema design, query tuning</dd>
           </div>
           <div>
             <dt>Testing and delivery</dt>
@@ -566,11 +570,11 @@
           </div>
           <div>
             <dt>Reliability and security</dt>
-            <dd>Prometheus, Grafana, OpenTelemetry, CloudWatch, X-Ray, Splunk, New Relic, xMatters, SLIs, SLAs, incident management, root cause analysis, blameless postmortems, application security, OAuth 2.0, JWT, Keycloak, SSO, TLS, Akamai WAF and Bot Manager</dd>
+            <dd>Prometheus, Grafana, OpenTelemetry, CloudWatch, X-Ray, Splunk, New Relic, SLIs, SLAs, incident management, root cause analysis, blameless postmortems, application security, OAuth 2.0, JWT, SSO, TLS, Akamai WAF and Bot Manager</dd>
           </div>
           <div>
             <dt>Web and mobile</dt>
-            <dd>Angular, Angular Material, RxJS, React, React Native, Next.js, Stencil.js</dd>
+            <dd>Angular, Angular Material, RxJS and Stencil.js. Personal projects include React, React Native and Next.js.</dd>
           </div>
           <div>
             <dt>AI and automation</dt>
@@ -578,7 +582,7 @@
           </div>
           <div>
             <dt>SAP and integration</dt>
-            <dd>SAP Commerce (Hybris 6.4), HAC, Backoffice, Impex, Cronjobs, SAP Data Hub, SAP ERP and CRM integrations, SAP ECC/BW, Dell Boomi, SharePoint 2016, Vendavo</dd>
+            <dd>SAP Commerce (Hybris 6.4), HAC, Backoffice, Impex, Cronjobs, SAP Data Hub, SAP ERP and CRM integrations, SAP ECC/BW, Dell Boomi, SharePoint 2016, Vendavo, Adyen, PayPal, direct carrier APIs and Metapack (shipment creation, label retrieval, carrier and service selection, tracking updates)</dd>
           </div>
           <div>
             <dt>Logistics</dt>

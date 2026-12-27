@@ -1,6 +1,6 @@
 # Ashwin Purohit
 
-> Senior Software Engineer and acting tech lead at ReBound. Java, TypeScript and AWS. Almere, Netherlands. Has gone from soldering circuits to designing cloud systems and still does both.
+> Senior Software Engineer and acting tech lead at ReBound. Java, Spring Boot, TypeScript, Node.js and AWS. Almere, Netherlands. Has gone from soldering circuits to designing cloud systems and still does both.
 
 ## Interests and background
 - Electronics and IoT: B.Sc. in Electronics (Jain University); Arduino, Raspberry Pi, sensors, ICs, circuit boards, soldering.
@@ -11,16 +11,18 @@
 ## Personal projects
 - Brahmāṇḍa, a universe you can walk through, drawn from Sanskrit texts. https://datareaper247.github.io/brahmanda/
 - Phone Lessons: an offline iPhone practice app for older adults.
-- Scam Advisor: checks suspicious links, messages and phone numbers.
+- Scam Advisor is a pre-launch tool for checking suspicious links and messages.
 - An indoor hydroponic garden: pH, temperature, nutrient and water-level sensors, a Python service and a Django dashboard.
 - A Proxmox home lab with a multi-agent setup.
 - Code: sensor-replay, settlement-diff, pg-restore-check, agent-worker-recovery, vendor-link and independent-ci-verification under https://github.com/datareaper247
 
 ## Work
-- Senior Software Engineer at ReBound (Utrecht) since September 2022, joined as Full Stack Engineer; acting tech lead of the First Mile squad.
-- Texas Instruments (Bengaluru), January 2018 to August 2022.
+- Joined ReBound in Utrecht as a Full Stack Engineer in September 2022. Now a Senior Software Engineer and acting tech lead for First Mile.
+- Texas Instruments (Bengaluru), January 2018 to August 2022. Information Technology Intern, Application Developer, then SAP Hybris Developer. Built internal services in Node.js and TypeScript as an Application Developer.
 - Java 8 to 21, Spring Boot, TypeScript, Node.js, AWS, event-driven systems.
-- Results: automated invoicing and reconciliation, helping Finance recover missed revenue; 50+ carriers in 30+ countries; 6+ engineers mentored; fortnightly to daily releases at Texas Instruments.
+- Led event-driven parcel billing. Finance’s monthly billing effort fell from 4+ weeks to under one week. Finance identified and invoiced previously missed charges. Redesigned two label services for a platform covering 50+ carriers in 30+ countries. Mentored 6+ engineers across two squads.
+- Integrated Adyen and PayPal into checkout at Texas Instruments and helped the commerce team move from fortnightly to daily deployments.
+- Production work includes Amazon Kinesis, direct carrier APIs and Metapack for shipment creation, label retrieval, carrier and service selection, and tracking updates.
 
 ## Links
 - Home: https://datareaper247.github.io/
