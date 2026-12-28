@@ -193,9 +193,7 @@ test('the opening makes the end-to-end commerce and full-stack scope legible', a
   await expect(hero).toContainText(/AI agents/i);
   await expect(hero).toContainText(/Senior Software Engineer.*acting tech lead/s);
   await expect(hero).toContainText(/8\+ years|eight years/i);
-  await expect(hero).toContainText(
-    /storefronts, checkout, payments, logistics, fulfilment and returns/s,
-  );
+  await expect(hero).toContainText(/storefronts, checkout, payments, logistics, fulfilment and returns/s);
   await expect(hero).toContainText(/customer-facing applications.*Java services with Spring Boot on AWS/s);
   for (const id of ['day-rebound', 'day-ti']) {
     await expect(page.locator('#' + id + ' + .strengths > li > a:visible')).toHaveCount(4);
