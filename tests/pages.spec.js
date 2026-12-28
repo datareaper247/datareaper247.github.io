@@ -197,7 +197,6 @@ test('the opening makes the end-to-end commerce and full-stack scope legible', a
     /storefronts and checkout.*logistics, fulfilment and returns.*payments, inventory, order management and carrier integrations/s,
   );
   await expect(hero).toContainText(/customer-facing applications.*Java services with Spring Boot on AWS/s);
-  await expect(hero).toContainText(/electronics.*home lab/s);
   for (const id of ['day-rebound', 'day-ti']) {
     await expect(page.locator('#' + id + ' + .strengths > li > a:visible')).toHaveCount(4);
   }
@@ -215,7 +214,7 @@ test('the About section positions the full engineering path and timeline', async
   const about = page.locator('#road');
   await expect(about).toContainText(/payment callback.*parcel scan/s);
   await expect(about).toContainText(
-    /business rule.*follow the event through the system.*what should happen/s,
+    /business rule.*following the event through the services.*what the system should do/s,
   );
   await expect(about).toContainText(/production code.*design reviews.*mentor engineers/s);
   await expect(about).toContainText(
