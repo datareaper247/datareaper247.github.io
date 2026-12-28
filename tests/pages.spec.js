@@ -190,11 +190,11 @@ test('the opening makes the end-to-end commerce and full-stack scope legible', a
   await page.goto('/');
   const hero = page.locator('.hero-words');
   await expect(hero.locator('h1')).toContainText(/enterprise systems/i);
-  await expect(hero).toContainText(/AI agents/i);
+  await expect(hero).toContainText(/Atlas.*AI prototype/i);
   await expect(hero).toContainText(/Senior Software Engineer.*acting tech lead/s);
   await expect(hero).toContainText(/8\+ years|eight years/i);
   await expect(hero).toContainText(/storefronts, checkout, payments, logistics, fulfilment and returns/s);
-  await expect(hero).toContainText(/customer-facing applications.*Java services with Spring Boot on AWS/s);
+  await expect(hero).toContainText(/full-stack systems.*Java services with Spring Boot on AWS/s);
   for (const id of ['day-rebound', 'day-ti']) {
     await expect(page.locator('#' + id + ' + .strengths > li > a:visible')).toHaveCount(4);
   }
