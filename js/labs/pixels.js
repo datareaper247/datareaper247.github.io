@@ -356,7 +356,7 @@ function drawLabels(ctx, labels, viewWidth) {
  *   labels()  text to lay over it, in sheet coordinates
  *   step(dt)  advances the animation
  */
-export function mountDrawing(view, {paint, labels = () => [], step}) {
+export function mountDrawing(view, {paint, labels = () => [], step, activeArea = view, maxElapsed}) {
   const canvas = view?.querySelector('canvas');
   const screen = canvas?.getContext('2d');
   if (!screen) return null;
@@ -382,7 +382,7 @@ export function mountDrawing(view, {paint, labels = () => [], step}) {
     drawLabels(screen, labels(), view.clientWidth);
   }
 
-  const drawing = animate(view, {step, draw});
+  const drawing = animate(activeArea, {step, draw, maxElapsed});
   if ('ResizeObserver' in window) new ResizeObserver(draw).observe(view);
   document.fonts?.load(`700 ${LABEL_PX}px "Big Shoulders"`).then(draw, () => {});
   draw();

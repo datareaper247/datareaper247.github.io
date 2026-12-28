@@ -46,10 +46,11 @@ export function onMotionChange(listener) {
  *   show()    it has scrolled into view
  *   step(dt)  advance by dt seconds; only called while motion is allowed
  *   draw()    paint the current state, moving or still
+ * `maxElapsed` limits catch-up after a slow frame, in seconds of visible time.
  * `fps` may be a function, for drawings that slow down on small screens.
  */
-export function animate(element, {show, step, draw, fps = 30}) {
-  const drawing = {element, show, step, draw, fps, visible: false, last: 0};
+export function animate(element, {show, step, draw, fps = 30, maxElapsed = 0.1}) {
+  const drawing = {element, show, step, draw, fps, maxElapsed, visible: false, last: 0};
   drawings.add(drawing);
   if (observer) observer.observe(element);
   else {
@@ -87,9 +88,12 @@ function frame(now) {
     const elapsed = now - drawing.last;
     // The 1ms of slack keeps a 30fps drawing on every second 60Hz frame.
     if (drawing.last && elapsed < 1000 / fps - 1) continue;
-    const dt = drawing.last ? Math.min(0.1, elapsed / 1000) : 0;
+    // Timed interactions can catch up without skipping intermediate events.
+    // Decorative drawings still advance at most 100ms per frame.
+    const dt = drawing.last ? Math.min(drawing.maxElapsed, elapsed / 1000) : 0;
     drawing.last = now;
-    drawing.step(dt);
+    const steps = Math.max(1, Math.ceil(dt / 0.1));
+    for (let i = 0; i < steps; i++) drawing.step(dt / steps);
     drawing.draw();
   }
 }

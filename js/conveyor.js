@@ -261,7 +261,14 @@ export function conveyor(toy) {
     ];
   }
 
-  const drawing = mountDrawing(view, {paint, step, labels});
+  // The totals and buttons can still be visible below a scrolled-off belt.
+  const drawing = mountDrawing(view, {
+    paint,
+    step,
+    labels,
+    activeArea: view.closest('figure') ?? view,
+    maxElapsed: RIDE_SECONDS,
+  });
   const buttons = bindActions(exhibit, {
     send: () => send(1),
     twice: () => send(2),
