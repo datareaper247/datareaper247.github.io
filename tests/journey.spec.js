@@ -58,8 +58,8 @@ test('the introduction connects enterprise leadership to the Atlas prototype', a
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   const intro = page.locator('.hero-words');
-  await expect(intro.locator('h1')).toContainText(/enterprise systems.*checkout to returns/s);
-  await expect(intro.locator('.hero-intro')).toContainText(/architecture.*AI agents/s);
+  await expect(intro.locator('h1')).toContainText(/enterprise systems.*storefront to returns/s);
+  await expect(intro.locator('.hero-intro')).toContainText(/full-stack systems.*Spring Boot.*AWS/s);
   await expect(intro).toContainText('Senior Software Engineer and acting tech lead at ReBound');
   await expect(intro).toContainText('Spring Boot');
   await expect(page.locator('#compass')).toContainText('soldering iron');

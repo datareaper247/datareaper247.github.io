@@ -1,6 +1,6 @@
 # Ashwin Purohit
 
-> Senior Software Engineer and acting tech lead at ReBound. I have 8+ years in enterprise software, global e-commerce and reverse logistics. I lead technical design for First Mile and build tools for AI coding agents. I write Java services with Spring Boot on AWS, plus TypeScript and Node.js. Almere, Netherlands. I have gone from soldering circuits to designing cloud systems and still do both.
+> Senior Software Engineer and acting tech lead at ReBound. I have 8+ years building software across the commerce journey: storefronts and checkout at Texas Instruments, then logistics, fulfilment and returns. My work has covered payments, inventory, order management and carrier integrations, across customer-facing applications and Java services with Spring Boot on AWS. I lead architecture for First Mile and build tools for AI agents. Outside work, I tinker with electronics and sensors, experiment in my home lab, and explore quantum physics and ancient Indian cosmology.
 
 ## Interests and background
 - Electronics and IoT: B.Sc. in Electronics (Jain University); Arduino, Raspberry Pi, sensors, ICs, circuit boards, soldering.
