@@ -94,7 +94,7 @@ test('chapter ranges have the same high contrast as the selected label', async (
 test('the two About me questions open the right atlas screens and keep keyboard focus', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/#road');
-  await expect(page.locator('#road .milestones')).not.toHaveAttribute('open');
+  await expect(page.locator('#road .milestones')).toHaveAttribute('open', '');
   await expect(page.locator('#compass')).toContainText('quantum physics');
   for (const [name, file, position] of [
     ['Mars', 'mars', '6 / 12'],

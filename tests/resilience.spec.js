@@ -3,14 +3,14 @@ import {expect, test} from '@playwright/test';
 test.use({viewport: {width: 390, height: 844}});
 
 test('a failed artwork import leaves the menu, gallery and other labs usable', async ({page}) => {
-  await page.route('**/js/labs/rhythm-art.js', route => route.abort());
-  const blocked = page.waitForEvent('requestfailed', req => req.url().endsWith('/rhythm-art.js'));
-  await page.goto('/#observatory');
+  await page.route('**/js/labs/workshop-art.js', route => route.abort());
+  const blocked = page.waitForEvent('requestfailed', req => req.url().endsWith('/workshop-art.js'));
+  await page.goto('/#workshop');
   await blocked;
-  await expect(page.locator('#rhythm .view img')).toBeVisible();
-  await expect(page.locator('#rhythm .controls')).toBeHidden();
-  await expect(page.locator('#rhythm .controls')).toHaveCSS('display', 'none');
-  await expect(page.locator('#rhythm .say')).toBeHidden();
+  await expect(page.locator('#loop .view img')).toBeVisible();
+  await expect(page.locator('#loop .controls')).toBeHidden();
+  await expect(page.locator('#loop .controls')).toHaveCSS('display', 'none');
+  await expect(page.locator('#loop .say')).toHaveText('Try a flawed part.');
   await page.locator('#brahmanda button.gallery-open').click();
   await expect(page.locator('#screen-list button')).toHaveCount(12);
   await page.keyboard.press('Escape');
@@ -21,6 +21,26 @@ test('a failed artwork import leaves the menu, gallery and other labs usable', a
   await page.locator('#circuit').scrollIntoViewIfNeeded();
   await page.locator('#circuit [data-act="ph"]').click();
   await expect(page.locator('#circuit .say')).toHaveText('The pH signal travels to the screen.');
+});
+
+test('the retired rhythm experiment leaves the live labs usable', async ({page}) => {
+  const requests = [];
+  page.on('request', request => requests.push(new URL(request.url()).pathname));
+  await page.goto('/#rhythm');
+  await expect(page).toHaveURL('/#build');
+  await expect(page.locator('#rhythm')).toHaveCount(0);
+  expect(requests.some(path => /rhythm|pattern|observatory/i.test(path))).toBe(false);
+  await page.locator('#bench > summary').click();
+  await page.locator('#circuit').scrollIntoViewIfNeeded();
+  await page.locator('#circuit [data-act="ph"]').click();
+  await expect(page.locator('#circuit .say')).toHaveText('The pH signal travels to the screen.');
+  await page.locator('#workshop > summary').click();
+  await page.locator('#loop').scrollIntoViewIfNeeded();
+  await expect(page.locator('#loop .controls')).toBeVisible();
+  await expect(page.locator('#observatory, [data-beat], [data-lab="rhythm"], .sign-observatory')).toHaveCount(
+    0,
+  );
+  expect(requests.some(path => /rhythm|pattern|observatory/i.test(path))).toBe(false);
 });
 
 test('the plain links survive a failed menu or gallery script', async ({page}) => {
@@ -54,21 +74,22 @@ test('work and error pages skip the home labs and viewer', async ({page}) => {
   expect(scripts).not.toContain('/js/gallery.js');
 });
 
-test('the rhythm module loads near the observatory', async ({page}) => {
+test('the circuit loads on demand when the electronics bench opens', async ({page}) => {
   const scripts = [];
   page.on('request', req => {
     if (req.resourceType() === 'script') scripts.push(new URL(req.url()).pathname);
   });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  expect(scripts).not.toContain('/js/labs/rhythm.js');
-  await page.locator('#rhythm').scrollIntoViewIfNeeded();
-  await expect(page.locator('#rhythm .controls')).toBeVisible();
-  expect(scripts).toContain('/js/labs/rhythm.js');
+  expect(scripts).not.toContain('/js/labs/circuit.js');
+  await page.locator('#bench > summary').click();
+  await page.locator('#circuit').scrollIntoViewIfNeeded();
+  await expect(page.locator('#circuit .controls')).toBeVisible();
+  expect(scripts).toContain('/js/labs/circuit.js');
   expect(scripts).not.toContain('/js/conveyor.js');
 });
 
-test('loading beat controls after the work highlights keeps the gallery in place', async ({page}) => {
+test('loading drawings for keyboard navigation keeps the gallery in place', async ({page}) => {
   await page.goto('/#work');
   const picture = page.locator('#brahmanda .view-open');
   await expect(picture).toBeVisible();
@@ -76,7 +97,8 @@ test('loading beat controls after the work highlights keeps the gallery in place
   const position = () => picture.evaluate(link => link.getBoundingClientRect().top + window.scrollY);
   const before = await position();
   await picture.scrollIntoViewIfNeeded();
-  await expect(page.locator('#rhythm .controls')).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#loop .controls')).not.toHaveAttribute('hidden');
   expect(Math.abs((await position()) - before)).toBeLessThan(2);
 });
 

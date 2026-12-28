@@ -34,7 +34,7 @@ function setUpExhibit(exhibit, viewer) {
     const controls = trigger.closest('.controls');
     if (controls) controls.hidden = false;
   }
-  // The rhythm and biography links open the specific atlas screen they describe.
+  // Brahmāṇḍa and biography links open the specific atlas screen they describe.
   if (exhibit.id === 'brahmanda') {
     for (const link of document.querySelectorAll('a[data-atlas]')) {
       const start = links.findIndex(item => item.href === link.href);

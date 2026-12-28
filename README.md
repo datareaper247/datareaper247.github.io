@@ -14,7 +14,7 @@ css/                design tokens, base, components, one sheet per page, print
 js/main.js          entry point for every page
 js/motion.js        the one place that decides whether anything moves
 js/scenes.js        mounts the painted scenes in js/scenes/
-js/labs/            drawings painted in code: circuit, garden, rhythm, workshop
+js/labs/            drawings painted in code: circuit, garden, workshop
 js/nav.js           phone menu, and the one spy that marks where the reader is
 js/spy.js           which section is being read, free of the DOM
 js/gallery.js       the screen viewer
@@ -37,20 +37,10 @@ Without JavaScript the image stands on its own; print leaves the pictures out.
   copy of the hero, which is scaled back up to those coordinates.
 - **Labs and the toy** are painted in code on a 310 x 220 sheet, enlarged without
   smoothing. Fixed scenery is painted once; each frame adds what moves.
-- **Eight beats, 256 patterns** represents a sequence in one byte. Clockwise
-  from the top, zero is a short petal and one is long. The light and heavy
-  syllables in the [metre chapter](assets/screens/brahmanda-metre.webp) of
-  Brahmāṇḍa inspired the choice. The flower, binary mapping and playback are
-  a creative interpretation. The toy does not classify Sanskrit verse.
-  [Metrical analysis](https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/books/WSC17book.pdf#page=136)
-  gives the source terminology. Play schedules eight short or long noise
-  bursts on the Web Audio clock. No recorded audio or microphone is used.
-  The static drawing and text survive a failed module or a missing canvas.
-- **The short route** covers six work stories, agentic engineering, electronics,
-  the rhythm experiment and a short biography. The project summaries open as
-  native disclosures. The old `#slits` bookmark leads to `#rhythm`, and links into
-  a project open its enclosing disclosure. Links marked `data-atlas` in the
-  rhythm experiment and biography open a matching Brahmāṇḍa screen. Their
+- **The homepage** shows four highlights each for ReBound and Texas Instruments.
+  The career timeline is open by default. The project summaries open as native
+  disclosures, and a link into a project opens its enclosing disclosure. Links
+  marked `data-atlas` in the biography open a matching Brahmāṇḍa screen. Their
   image URLs also work when the viewer is unavailable.
 
 ## Work archive
@@ -82,7 +72,7 @@ Printing expands them temporarily. The site has no compilation step.
 ## Pictures made by script
 
 ```sh
-node tools/lab-stills.js rhythm  # one drawing only
+node tools/lab-stills.js circuit  # one drawing only
 node tools/lab-stills.js      # assets/lab-*.webp and garden.webp, after changing a drawing
 node tools/share.js           # assets/share.png (needs Pillow)
 ```

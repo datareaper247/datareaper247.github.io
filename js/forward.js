@@ -31,7 +31,14 @@
     'texas',
     'try-it',
   ];
-  const renamed = {slits: 'rhythm', town: 'build', greenhouse: 'bench', projects: 'code'};
+  const renamed = {
+    slits: 'build',
+    observatory: 'build',
+    rhythm: 'build',
+    town: 'build',
+    greenhouse: 'bench',
+    projects: 'code',
+  };
 
   function forward() {
     const id = location.hash.slice(1);
