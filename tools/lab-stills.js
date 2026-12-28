@@ -16,7 +16,6 @@ const server = spawn('node', ['tests/serve.js'], {cwd: root, env: {...process.en
 const STILLS = [
   {name: 'circuit', path: '/', view: '[data-lab="circuit"]'},
   {name: 'garden', path: '/', view: '[data-scene="garden"]', file: 'garden.webp'},
-  {name: 'rhythm', path: '/#rhythm', view: '[data-lab="rhythm"]'},
   {name: 'loop', path: '/', view: '[data-lab="loop"]'},
   {name: 'conveyor', path: '/work/', view: '[data-toy="conveyor"]', press: ['send', 'send']},
 ];

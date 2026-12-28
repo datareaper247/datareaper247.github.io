@@ -114,6 +114,9 @@ for (const [from, to] of [
   ['/#routing', '/work/#routing'],
   ['/#skills', '/work/#skills'],
   ['/#town', '/#build'],
+  ['/#rhythm', '/#build'],
+  ['/#observatory', '/#build'],
+  ['/#slits', '/#build'],
   ['/#greenhouse', '/#bench'],
   ['/#experience', '/work/'],
   ['/#projects', '/#code'],
@@ -181,10 +184,51 @@ test('reduced motion starts paused and the drawings still answer', async ({page}
   await exhibit.locator('[data-act="ph"]').click();
   await expect(exhibit.locator('[data-act="ph"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(exhibit.locator('.say')).toHaveText('The pH signal reaches the screen.');
-  const rhythm = page.locator('#rhythm');
-  await rhythm.scrollIntoViewIfNeeded();
-  await rhythm.locator('[data-beat="0"]').click();
-  await expect(rhythm.locator('.say')).toContainText('13 units');
+});
+
+test('the opening makes the senior commerce and logistics scope legible', async ({page}) => {
+  await page.goto('/');
+  const hero = page.locator('.hero-words');
+  await expect(hero.locator('h1')).toContainText(/enterprise systems/i);
+  await expect(hero).toContainText(/AI agents/i);
+  await expect(hero).toContainText(/Senior Software Engineer.*acting tech lead/s);
+  await expect(hero).toContainText(/8\+ years|eight years/i);
+  await expect(hero).toContainText(/Spring Boot.*AWS/s);
+  for (const id of ['day-rebound', 'day-ti']) {
+    await expect(page.locator('#' + id + ' + .strengths > li > a:visible')).toHaveCount(4);
+  }
+  await expect(page.locator('#day-rebound')).toContainText(/ReBound.*reverse logistics/is);
+  await expect(page.locator('#day-ti')).toContainText(/B2B.*B2C.*e-commerce/s);
+  await expect(page.locator('#work')).toContainText(/First Mile|reverse logistics/i);
+  await expect(page.locator('#day-ti + .strengths')).toContainText(/SAP Commerce.*CX.*Hybris/s);
+  await expect(page.locator('#day-ti + .strengths')).toContainText(
+    /Adyen.*PayPal.*logistics.*inventory APIs/s,
+  );
+});
+
+test('the About section positions the full engineering path and timeline', async ({page}) => {
+  await page.goto('/#road');
+  const about = page.locator('#road');
+  await expect(about).toContainText(/payment callback.*parcel scan/s);
+  await expect(about).toContainText(/design reviews.*production code/s);
+  await expect(about).toContainText(/SAP Commerce|Hybris/i);
+  await expect(about).toContainText(/technical leadership|acting tech lead/i);
+  const milestones = about.locator('.milestones');
+  await expect(milestones).toHaveAttribute('open', '');
+  await expect(about.locator('.journey li:visible')).toHaveCount(7);
+  await expect(about.locator('.journey time')).toHaveText([
+    '2012',
+    '2015',
+    '2018',
+    '2020',
+    '2022',
+    '2025',
+    '2026',
+  ]);
+  await milestones.locator('summary').click();
+  await expect(milestones).not.toHaveAttribute('open');
+  await milestones.locator('summary').click();
+  await expect(milestones).toHaveAttribute('open', '');
 });
 
 test('the parcel toy ships while billing is down, and repeats are ignored', async ({page}) => {
@@ -402,7 +446,8 @@ test('the pin names Almere and its local time, and pauses with the rest', async 
 test('printing includes every project and restores the chosen disclosures', async ({page}) => {
   await page.goto('/#bench');
   const panels = page.locator('main details[open]');
-  await expect(panels).toHaveCount(1);
+  await expect(panels).toHaveCount(2);
+  await expect(page.locator('.milestones')).toHaveAttribute('open', '');
   await page.emulateMedia({media: 'print'});
   await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
   await expect(panels).toHaveCount(5);
@@ -415,9 +460,9 @@ test('printing includes every project and restores the chosen disclosures', asyn
   ]) {
     await expect(page.locator(entry)).toBeVisible();
   }
-  await expect(page.locator('#rhythm .controls')).toBeHidden();
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await page.emulateMedia({media: 'screen'});
-  await expect(panels).toHaveCount(1);
+  await expect(panels).toHaveCount(2);
+  await expect(page.locator('.milestones')).toHaveAttribute('open', '');
   await expect(page.locator('#bench')).toHaveAttribute('open', '');
 });

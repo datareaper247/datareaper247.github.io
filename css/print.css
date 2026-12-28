@@ -77,7 +77,8 @@ h1 { font-size: 30pt; }
 .habits i { display: none; }
 .journey { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border: 0; gap: 10pt; }
 .journey strong { font-size: 12pt; }
-.journey li { padding: 0; }
+.journey li { display: block; break-inside: avoid; padding: 0; }
+.journey time, .journey span { display: block; font-size: 10pt; }
 .journey li::before { display: none; }
 .nightfall-words { position: static; width: 100%; padding-top: 18pt; }
 
@@ -87,15 +88,18 @@ h1 { font-size: 30pt; }
 #brahmanda h4::after { content: " (https://datareaper247.github.io/brahmanda/)"; font: 9pt var(--read); }
 
 /* Keep the short home page readable without interactive controls. */
-#rhythm .controls, .city img, .city::before, .drawer summary svg, .drawer summary img, .drawer summary::after { display: none; }
+.city img, .city::before, .drawer summary svg, .drawer summary img, .drawer summary::after { display: none; }
 .career, .more-atlas .frame, #road, .drawer summary { display: block; }
 .city { display: block; min-height: 0; padding: 6pt 0; }
 .drawer summary { padding: 6pt 0; }
 #work .strengths strong { text-decoration: none; }
+#work .strengths a { padding-block: 4pt; }
+#work .strengths { gap: 4pt 16pt; }
+.city .scope { margin-top: 2pt; }
+#compass p { margin-top: 6pt; }
 /* Browsers with ::details-content also show the full text without JavaScript. */
 .drawer::details-content, .milestones::details-content { content-visibility: visible; display: block; }
-#rhythm .view, .more-atlas .view, .atlas-actions, .milestones summary { display: none; }
-.instrument, .music, #road { display: block; }
+.more-atlas .view, .atlas-actions, .milestones summary { display: none; }
 .drawer, .drawer[open], .more-atlas .frame, #road { padding-block: 4pt; }
 .drawer summary, .city { break-after: avoid; }
 .drawer summary strong { font-size: 15pt; }

@@ -30,7 +30,7 @@ async function expectClearLanding(target) {
     .toBe(true);
 }
 
-test('the town signs stay below the introduction on short laptop screens', async ({page}) => {
+test('the town sign stays below the introduction on short laptop screens', async ({page}) => {
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   for (const [width, height] of [
@@ -58,10 +58,11 @@ test('the introduction connects enterprise leadership to the Atlas prototype', a
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   const intro = page.locator('.hero-words');
-  await expect(intro.locator('h1')).toContainText(/enterprise systems.*AI agents/s);
+  await expect(intro.locator('h1')).toContainText(/enterprise systems.*checkout to returns/s);
+  await expect(intro.locator('.hero-intro')).toContainText(/architecture.*AI agents/s);
   await expect(intro).toContainText('Senior Software Engineer and acting tech lead at ReBound');
   await expect(intro).toContainText('Spring Boot');
-  await expect(intro).toContainText('soldering iron');
+  await expect(page.locator('#compass')).toContainText('soldering iron');
   await expect(intro.locator('.hero-result')).toContainText(
     'Finance’s monthly billing effort from 4+ weeks to under one week',
   );
@@ -75,13 +76,13 @@ test('the introduction connects enterprise leadership to the Atlas prototype', a
   await expect(page.locator('#atlas .lead')).toContainText('existing SSO permissions');
 });
 
-test('the town sign leads to six work highlights', async ({page}) => {
+test('the town sign leads to eight work highlights', async ({page}) => {
   await page.goto('/');
   await page.locator('.sign-route').click();
   await expect(page).toHaveURL('/#work');
   await expectClearLanding(page.locator('#work h2'));
   const cards = page.locator('#work .strengths > li > a:visible');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(8);
   const links = await cards.evaluateAll(items => items.map(item => item.pathname + item.hash));
   await expect(page.locator('#road a[href="work/#coordination"]')).toBeVisible();
   expect(links.sort()).toEqual([
@@ -89,8 +90,10 @@ test('the town sign leads to six work highlights', async ({page}) => {
     '/work/#billing',
     '/work/#commerce',
     '/work/#coordination',
+    '/work/#integrations',
     '/work/#labels',
     '/work/#releases',
+    '/work/#storefront',
   ]);
   await expect(cards.filter({hasText: 'Atlas'})).toContainText('MCP prototype');
   await expect(cards.filter({hasText: 'Technical leadership'})).toContainText('6+ engineers');
@@ -248,4 +251,27 @@ test('a direct demo link lands below the sticky index on a landscape phone', asy
   await page.goto('/work/#try-it');
   await expectClearLanding(page.locator('#try-it h4'));
   await expect(page.locator('.index-line a[aria-current="location"]')).toHaveAttribute('href', '#try-it');
+});
+
+test('small phones show the full result and clock flag', async ({page}) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [
+    [320, 568],
+    [360, 640],
+    [375, 667],
+    [390, 844],
+    [768, 1024],
+  ]) {
+    await page.setViewportSize({width, height});
+    await expect(page.locator('.hero-result')).toBeInViewport({ratio: 1});
+    const result = page.locator('.hero-result mark');
+    const lines = await result.evaluate(el => el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight));
+    expect(lines).toBeCloseTo(1, 1);
+    for (const name of ['Selected work', 'Try the parcel demo']) {
+      await expect(page.locator('.hero-links').getByRole('link', {name})).toBeInViewport({ratio: 1});
+    }
+    const box = await page.locator('.pin-flag').boundingBox();
+    expect(box.y).toBeGreaterThanOrEqual(75);
+  }
 });

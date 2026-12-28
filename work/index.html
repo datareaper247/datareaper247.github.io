@@ -6,11 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Engineering decisions | Ashwin Purohit | Java, AWS &amp; agentic AI</title>
-  <meta name="description" content="How I design enterprise systems, build tools for AI coding agents and lead engineering work in retail returns and global commerce.">
+  <meta name="description" content="Engineering decisions in global B2B and B2C e-commerce, reverse logistics and AI tooling. From SAP Commerce at Texas Instruments to leading design at ReBound.">
   <meta name="author" content="Ashwin Purohit">
   <meta name="theme-color" content="#0f0b31">
   <meta property="og:title" content="Engineering decisions | Ashwin Purohit | Java, AWS &amp; agentic AI">
-  <meta property="og:description" content="How I design enterprise systems, build tools for AI coding agents and lead engineering work in retail returns and global commerce.">
+  <meta property="og:description" content="Engineering decisions in global B2B and B2C e-commerce, reverse logistics and AI tooling. From SAP Commerce at Texas Instruments to leading design at ReBound.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datareaper247.github.io/work/">
   <meta property="og:image" content="https://datareaper247.github.io/assets/share.png">
@@ -60,7 +60,7 @@
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#pause"/></svg>
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#play"/></svg>
       </button>
-      <p class="lead">I lead technical design for <mark>retail returns</mark> on ReBound’s First Mile squad. At Texas Instruments, I integrated payments and owned incident response for the global store.</p>
+      <p class="lead">I lead technical design for <mark>reverse logistics</mark> on ReBound’s First Mile squad. At Texas Instruments, I built checkout and payment integrations for the global B2B and B2C semiconductor store.</p>
       <nav class="decisions" aria-label="Engineering decisions">
         <a href="#reconciliation">
           <span class="view"><img src="../assets/lab-conveyor.webp" width="620" height="440" alt=""></span>
@@ -261,9 +261,10 @@
             <p>I tuned Solr queries, database connection pools, Ehcache, Redis and CDN caching. <a href="#store-operations">Our production monitoring</a> helped me trace slow pages and failed integrations.</p>
           </article>
           <article class="story" id="integrations" data-context="Texas Instruments">
-            <h4>Connecting the storefront to its partners</h4>
-            <p class="lead">I built reusable Angular and Stencil.js components and the Java logic behind the B2B and B2C buying journeys.</p>
-            <p>I connected the store to internal systems and external partners through inbound and outbound integrations, data feeds and reporting pipelines using Dell Boomi, SAP Data Hub and Google Cloud.</p>
+            <h4>Building a global B2B and B2C storefront</h4>
+            <p class="lead">For TI’s global semiconductor store, I built Java extensions for <mark>SAP Commerce (Hybris)</mark> and reusable storefront components in Angular and Stencil.js.</p>
+            <p>My Java work covered search, pricing rules, inventory APIs, stock availability, carts, <a href="#commerce">checkout</a> and order management. I used Dell Boomi, SAP Data Hub and Google Cloud to connect the store with internal systems and external partners through data feeds and reporting pipelines.</p>
+            <p>Earlier, I built <a href="#application">internal tools for B2B Sales</a> and applications for Supply Chain and Operations.</p>
           </article>
         </section>
 
@@ -318,8 +319,8 @@
           </article>
           <article class="story" id="expert" data-context="ReBound">
             <h4>Handing over billing and routing</h4>
-            <p class="lead">Within two years I was the team’s main contact for AWS and logistics. I led the handover of billing and routing to a new squad, including service ownership and incident response.</p>
-            <p>I covered specifications when Product or business analysis capacity was limited. I also interviewed candidates for senior engineering and analyst roles, and onboarded a senior engineer and a business analyst.</p>
+            <p class="lead">Within two years I was the team’s main contact for AWS and logistics. Our squad covered shipments, labels, carrier integrations, customs and consolidation.</p>
+            <p>I led the handover of <a href="#billing">billing</a> and <a href="#routing">routing</a> to a new squad, including service ownership and incident response. I wrote specifications when Product or business analysis capacity was limited. I also interviewed candidates for senior engineering and analyst roles, and onboarded a senior engineer and a business analyst.</p>
           </article>
           <article class="story" id="escalation" data-context="ReBound">
             <h4>What does a failed label request do to the metric?</h4>
@@ -334,8 +335,8 @@
           </article>
           <article class="story" id="store-operations" data-context="Texas Instruments">
             <h4>Owning production incidents</h4>
-            <p class="lead">I owned monitoring and incident response for the online chip store.</p>
-            <p>I set New Relic alert thresholds, tracked service levels and used Splunk to investigate slow pages and failed integrations. One incident involved <a href="#storefront">a coordinated bot attack during the chip shortage</a>.</p>
+            <p class="lead">I owned monitoring and incident response for TI’s global e-commerce store. I investigated failed partner integrations and <a href="#performance">storefront slowdowns</a>.</p>
+            <p>I set alert thresholds in New Relic, tracked service levels and investigated incidents in Splunk. One incident involved <a href="#storefront">a coordinated bot attack during the chip shortage</a>.</p>
             <aside class="margin">
               <p class="figure"><b class="statement">Millions</b> <span class="cap">of visits a day to the store</span></p>
             </aside>
@@ -355,12 +356,13 @@
             <h4>Recovering an interrupted payment</h4>
             <p class="lead">I integrated Adyen and PayPal into the production checkout and order placement flow in SAP Commerce (Hybris).</p>
             <p>I handled authorisation, partial refunds and webhooks, used idempotency keys for retries and reconciled order states after checkout failures. Duplicate callbacks posed a familiar question for <a href="#reconciliation">parcel billing</a> too. How do you recognise the same event twice?</p>
-            <p>My Java extensions also covered search, pricing, stock, carts, orders and content management.</p>
+            <p>My work on the <a href="#integrations">B2B and B2C customer experience (CX)</a> also covered storefront components and content management.</p>
           </article>
           <h3>ReBound</h3>
           <article class="story" id="labels" data-context="ReBound">
             <h4>Adding a carrier without rebuilding the workflow</h4>
-            <p class="lead">I redesigned two label services around a shared interface, configuration and contract tests on a platform handling millions of returns a year.</p>
+            <p class="lead">I redesigned two label services on a reverse logistics platform that handles millions of returns a year for enterprise retailers.</p>
+            <p>I used a shared interface, configuration and contract tests so we could add carriers without rebuilding the workflow. I worked with carrier APIs and Metapack for shipments, labels and tracking.</p>
             <p>For a retailer handling returns for repair, I led design, integration testing and deployment of the Windsor Framework label changes. <mark>We delivered in two weeks</mark> and kept shipments moving during rollout.</p>
             <p>I investigated label generation times against contractual service levels, restructured PostgreSQL schemas, tuned queries and added Redis caching. A <a href="#escalation">client question about failed requests</a> prompted a closer look at our metrics.</p>
             <p>I built client portal services in TypeScript and Node.js. I took product and configuration screens from Figma to production with reusable forms, validation, REST and GraphQL. I also extended Angular tools for shipment and carrier operations.</p>
@@ -395,12 +397,12 @@
             <p id="texas-squad-1">As an SAP Hybris Developer from January 2020 to August 2022, I built <a href="#commerce">checkout integrations</a> and owned <a href="#store-operations">production monitoring and incident response</a> for the global store.</p>
             <p>My work at Texas Instruments also included React front ends for business applications.</p>
             <h4 id="texas-squad-2">Earlier roles</h4>
-            <p>IT intern from January to June 2018, then Application Developer from July 2018 to January 2020.</p>
+            <p>IT intern from January to June 2018, then Application Developer from July 2018 to January 2020. I built internal tools for Sales, Legal, Procurement, Supply Chain and Operations.</p>
           </div>
           <article class="story compact" id="application" data-context="Texas Instruments">
             <details>
               <summary><h4>Sales tools used every day</h4></summary>
-              <p>I built and owned onboarding and quotation tools for B2B sales. I used Java, Spring Boot and Angular to automate price calculations and approval workflows.</p>
+              <p>I built and owned the onboarding and quotation tools that B2B Sales used every day. I used Java, Spring Boot and Angular to automate price calculations and approval workflows.</p>
             </details>
           </article>
           <article class="story compact" id="migration" data-context="Texas Instruments">
@@ -521,8 +523,8 @@
       <canvas></canvas>
     </div>
     <div class="wrap nightfall-words">
-      <h2>Come and say hello</h2>
-      <p>Building enterprise systems or AI tools for engineers? I’d love to compare notes.</p>
+      <h2>Let’s talk</h2>
+      <p>I’d love to hear what your team is building in commerce, logistics or AI engineering.</p>
       <p class="print-only">linkedin.com/in/ashwinspurohit, github.com/datareaper247</p>
       <p><a class="button button-main" href="https://www.linkedin.com/in/ashwinspurohit/">Connect on LinkedIn<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a></p>
     </div>

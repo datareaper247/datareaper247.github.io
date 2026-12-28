@@ -1,6 +1,6 @@
 # Ashwin Purohit
 
-> Senior Software Engineer and acting tech lead at ReBound. I design enterprise systems for retail returns and build tools for AI coding agents. I build Java backend services with Spring Boot REST APIs and AWS, plus TypeScript and Node.js. Almere, Netherlands. I have gone from soldering circuits to designing cloud systems and still do both.
+> Senior Software Engineer and acting tech lead at ReBound. I have 8+ years in enterprise software, global e-commerce and reverse logistics. I lead technical design for First Mile and build tools for AI coding agents. I write Java services with Spring Boot on AWS, plus TypeScript and Node.js. Almere, Netherlands. I have gone from soldering circuits to designing cloud systems and still do both.
 
 ## Interests and background
 - Electronics and IoT: B.Sc. in Electronics (Jain University); Arduino, Raspberry Pi, sensors, ICs, circuit boards, soldering.
@@ -9,7 +9,6 @@
 - Also holds a Master of Computer Applications (R. V. College of Engineering).
 
 ## Personal projects
-- Eight beats, 256 patterns. An interactive flower inspired by the Sanskrit metre chapter of Brahmāṇḍa. https://datareaper247.github.io/#rhythm
 - Brahmāṇḍa, a universe you can walk through, drawn from Sanskrit texts. https://datareaper247.github.io/brahmanda/
 - Phone Lessons: an offline iPhone practice app for older adults.
 - Scam Advisor is a pre-launch tool for checking suspicious links and messages.
@@ -18,14 +17,15 @@
 - Code: sensor-replay, settlement-diff (Java 17, Spring Boot and synthetic statements), pg-restore-check, agent-worker-recovery, vendor-link and independent-ci-verification under https://github.com/datareaper247
 
 ## Work
-- Joined ReBound in Utrecht as a Full Stack Engineer in September 2022. Now a Senior Software Engineer and acting tech lead for First Mile.
+- Joined ReBound in Utrecht as a Full Stack Engineer in September 2022. Now a Senior Software Engineer and acting tech lead for First Mile. I helped start the squad, shape the technical roadmap with Product and lead cross-team design reviews. The returns platform handles millions of returns a year.
 - Texas Instruments (Bengaluru), January 2018 to August 2022. Information Technology Intern, Application Developer, then SAP Hybris Developer. Built internal services in Node.js and TypeScript as an Application Developer. Worked on React front ends for business applications at Texas Instruments. Personal projects include React Native and Next.js.
 - Languages: Java 8 to 21, TypeScript, JavaScript, Python (production experience), SQL, C#, Kotlin (personal projects).
 - Java backend services, Spring Boot REST APIs, TypeScript, Node.js, AWS, event-driven systems, infrastructure as code and technical ADRs.
 - I’ve worked on near-real-time systems independently and in teams.
 - Led event-driven parcel billing. Finance’s monthly billing effort fell from 4+ weeks to under one week. Finance identified and invoiced previously missed charges. Redesigned two label services for a platform covering 50+ carriers in 30+ countries. Mentored 6+ engineers across two squads.
 - Use AI-assisted, spec-driven development with coding agents, and demoed Claude Code at the company tech forum. Wrote technical ADRs, API contracts and recovery runbooks.
-- Integrated Adyen and PayPal into the production checkout at Texas Instruments and helped the commerce team move from fortnightly releases to daily deployments.
+- Built Java extensions for SAP Commerce (Hybris) and Angular and Stencil.js storefront components for Texas Instruments’ global B2B and B2C semiconductor store. My work spanned search, pricing, stock, orders, Adyen and PayPal checkout, partner integrations and customer experience (CX).
+- Owned monitoring and incident response for a store with millions of daily visits. Rebuilt CI/CD and automated tests, helping the team move from fortnightly releases to daily deployments.
 - Production work includes Amazon Kinesis, direct carrier APIs and Metapack for shipment creation, label retrieval, carrier and service selection, and tracking updates.
 - Independent CI verification reports missing, skipped or stale required checks. Local Lima VMs provide isolated test jobs with no host folders mounted.
 
