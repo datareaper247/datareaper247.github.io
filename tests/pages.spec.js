@@ -193,7 +193,9 @@ test('the opening makes the end-to-end commerce and full-stack scope legible', a
   await expect(hero).toContainText(/AI agents/i);
   await expect(hero).toContainText(/Senior Software Engineer.*acting tech lead/s);
   await expect(hero).toContainText(/8\+ years|eight years/i);
-  await expect(hero).toContainText(/storefronts and checkout.*logistics, fulfilment and returns.*payments, inventory, order management and carrier integrations/s);
+  await expect(hero).toContainText(
+    /storefronts and checkout.*logistics, fulfilment and returns.*payments, inventory, order management and carrier integrations/s,
+  );
   await expect(hero).toContainText(/customer-facing applications.*Java services with Spring Boot on AWS/s);
   await expect(hero).toContainText(/electronics.*home lab/s);
   for (const id of ['day-rebound', 'day-ti']) {
@@ -212,9 +214,13 @@ test('the About section positions the full engineering path and timeline', async
   await page.goto('/#road');
   const about = page.locator('#road');
   await expect(about).toContainText(/payment callback.*parcel scan/s);
-  await expect(about).toContainText(/business rule.*follow the event through the system.*what should happen/s);
+  await expect(about).toContainText(
+    /business rule.*follow the event through the system.*what should happen/s,
+  );
   await expect(about).toContainText(/production code.*design reviews.*mentor engineers/s);
-  await expect(about).toContainText(/Arduino.*Raspberry Pi.*quantum physics.*ancient Indian cosmology.*Brahmāṇḍa/s);
+  await expect(about).toContainText(
+    /Arduino.*Raspberry Pi.*quantum physics.*ancient Indian cosmology.*Brahmāṇḍa/s,
+  );
   await expect(about).toContainText(/Sanskrit texts/);
   await expect(about).toContainText(/SAP Commerce|Hybris/i);
   await expect(about).toContainText(/technical leadership|acting tech lead/i);
