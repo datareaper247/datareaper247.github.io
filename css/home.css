@@ -38,11 +38,11 @@
   font-size: clamp(34px, min(3.65vw, 5.6vh), 56px);
   line-height: 1.04;
 }
-.hero-intro, .hero-result { max-width: min(34em, 49vw); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.42; }
+.hero-intro, .hero-history, .hero-result { max-width: min(34em, 49vw); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.42; }
 .hero-intro { margin-top: var(--s2); }
 .hero-intro strong { display: block; margin-bottom: 5px; color: var(--water); text-wrap: balance; }
-.hero-result { margin-top: 12px; }
-.hero-result mark { display: inline-block; }
+.hero-history, .hero-result { margin-top: 12px; }
+.hero-stack { margin-top: 12px; color: var(--water); font-weight: 700; }
 .hero-links { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
 .hero-links a:not(.button) {
   display: inline-flex;
@@ -163,7 +163,9 @@
   .hero::before, .hero::after { display: none; }
   .hero h1 { font-size: min(15vw, 80px); }
   .hero h1 small { font-size: clamp(23px, 7.8vw, 36px); margin-top: 12px; }
-  .hero-intro, .hero-result { max-width: 35em; font-size: var(--size-body); }
+  .hero-intro, .hero-history, .hero-result { max-width: 35em; font-size: var(--size-body); }
+  .hero-words { display: flex; flex-direction: column; }
+  .hero-history { order: 1; color: var(--muted); }
   .hero-links .mobile-work { display: inline-flex; }
   .hero-links .atlas-link { display: none; }
   .hero { --art: min(50vw, max(30vh, 37vw)); --sky-room: 32px; }
@@ -185,9 +187,10 @@
 }
 
 @media (max-width: 480px) {
-  .hero-intro, .hero-result { margin-top: 12px; font-size: 16px; line-height: 1.35; }
+  .hero-intro, .hero-history, .hero-result { margin-top: 12px; font-size: 16px; line-height: 1.35; }
 }
 @media (max-width: 389px) {
+  .hero-stack { font-size: 15px; }
   .hero-links { column-gap: 12px; --size-control: 17px; }
   .hero-links .button { padding-inline: 9px; }
   .hero-links .icon { display: none; }
@@ -197,11 +200,11 @@
   .hero-words { padding-top: var(--s2); }
   .hero h1 { font-size: min(15vw, 54px); }
   .hero h1 small { font-size: clamp(22px, 7.2vw, 28px); margin-top: var(--s1); }
-  .hero-intro, .hero-result { margin-top: var(--s1); font-size: 15px; line-height: 1.26; }
+  .hero-intro, .hero-history, .hero-result { margin-top: var(--s1); font-size: 15px; line-height: 1.26; }
   .hero-links { margin-top: 12px; }
 }
 @media (max-width: 339px) and (max-height: 700px) {
-  /* Give the shortest phones enough room for both shortcuts and the billing result. */
+  /* Keep both shortcuts and the introduction visible on the shortest phones. */
   .hero { --art: min(45vw, max(20vh, 30vw)); --sky-room: 14px; }
   .hero-words { padding-top: var(--s1); }
   .hero-intro strong { display: inline; }
@@ -226,6 +229,14 @@
 #work .strengths strong { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--white); font: 700 var(--size-item)/1.07 var(--sign); margin-bottom: 12px; text-wrap: balance; }
 #work .strengths .icon { width: .56em; height: .45em; flex: none; color: var(--lamp); }
 #work .strengths a:hover strong { color: var(--lamp); }
+.atlas-story { display: grid; grid-template-columns: minmax(200px, 25%) 1fr; gap: var(--s5); margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--rule); }
+.atlas-story h3 { font-size: var(--size-item); }
+.atlas-story p { max-width: 68ch; color: var(--muted); }
+.atlas-story p + p { margin-top: var(--s1); }
+@media (max-width: 880px) {
+  .atlas-story { grid-template-columns: 1fr; gap: var(--s2); }
+}
+.secondary-projects { margin-top: var(--s3); color: var(--muted); font-size: var(--size-small); }
 .more-atlas { display: block; }
 .more-atlas p, #compass p + p { color: var(--muted); }
 .more-atlas .frame { display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: var(--s3); border: 0; padding-block: var(--s2); background: transparent; border-top: 1px solid var(--rule); }

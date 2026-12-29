@@ -19,13 +19,14 @@ function mark(link, on) {
 }
 
 /** Returns a function giving the current one of `targets`, or null. */
-function reader(targets) {
+function reader(targets, offset = Infinity) {
   const sorted = [...new Set(targets)].sort(byPosition);
   return () => {
     const foot = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
     const tops = sorted.map(target => target.getBoundingClientRect().top);
     const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    return sorted[currentAt(tops, Math.max(inset + 1, innerHeight * LINE), foot)] ?? null;
+    const line = Math.max(inset + 1, Math.min(innerHeight * LINE, inset + offset));
+    return sorted[currentAt(tops, line, foot)] ?? null;
   };
 }
 
@@ -66,7 +67,9 @@ function storySpy() {
   const line = document.querySelector('.index-line');
   const summary = line?.querySelector('summary');
   const resting = summary?.textContent;
-  const read = reader(targets);
+  // A collapsed story may be only one heading tall. Read just below the sticky
+  // navigation so a jump to one heading never highlights the next story.
+  const read = reader(targets, 48);
   const labels = new Map(links.map(link => [targetOf(link), link.textContent.trim()]));
   let shown;
   const followHash = () => revealStory(location.hash.slice(1));

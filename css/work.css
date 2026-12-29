@@ -108,6 +108,8 @@
 .chapters a { color: var(--white); text-decoration-color: var(--lamp); }
 .chapters a:hover { color: var(--lamp); }
 .chapters .sample { font-size: var(--size-small); }
+.chapters .connections { display: flex; flex-wrap: wrap; gap: 0 var(--s3); margin-top: 6px; }
+.connections a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--size-small); }
 .story:has(.margin) { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); column-gap: var(--gap); }
 .story > * { grid-column: 1; }
 .story > .margin { grid-column: 2; grid-row: 1 / span 6; align-self: start; border-top: 2px solid var(--lamp); padding-top: var(--s2); }
