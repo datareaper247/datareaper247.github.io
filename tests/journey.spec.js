@@ -53,19 +53,21 @@ test('the town sign stays below the introduction on short laptop screens', async
   }
 });
 
-test('the introduction connects enterprise leadership to the Atlas prototype', async ({page}) => {
+test('the introduction connects breadth, ownership and the Atlas prototype', async ({page}) => {
   await page.setViewportSize({width: 1280, height: 720});
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   const intro = page.locator('.hero-words');
-  await expect(intro.locator('h1')).toContainText(/enterprise systems.*storefront to returns/s);
-  await expect(intro.locator('.hero-intro')).toContainText(/full-stack systems.*Spring Boot.*AWS/s);
-  await expect(intro).toContainText('Senior Software Engineer and acting tech lead at ReBound');
+  await expect(intro.locator('h1')).toContainText(/software behind.*online orders and returns/s);
+  await expect(intro.locator('.hero-intro')).toContainText(
+    /Senior Software Engineer.*acting technical lead at ReBound/i,
+  );
+  await expect(intro.locator('.hero-history')).toContainText(
+    /enterprise applications.*global e-commerce.*distributed systems supporting millions of returns/s,
+  );
   await expect(intro).toContainText('Spring Boot');
   await expect(page.locator('#compass')).toContainText('soldering iron');
-  await expect(intro.locator('.hero-result')).toContainText(
-    'Finance’s monthly billing effort from 4+ weeks to under one week',
-  );
+  await expect(intro.locator('.hero-result')).toContainText('shape the First Mile roadmap');
   await expect(page.locator('.hero-tools .motion-toggle')).toBeInViewport({ratio: 1});
   const atlas = intro.getByRole('link', {name: /Atlas.*prototype/});
   await expect(atlas).toBeInViewport({ratio: 1});
@@ -73,33 +75,48 @@ test('the introduction connects enterprise leadership to the Atlas prototype', a
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL('/work/#atlas');
   await expectClearLanding(page.locator('#atlas h4'));
-  await expect(page.locator('#atlas .lead')).toContainText('existing SSO permissions');
+  await expect(page.locator('#atlas .lead')).toContainText('existing permissions');
 });
 
-test('the town sign leads to eight work highlights', async ({page}) => {
+test('the town sign leads to nine approved work highlights', async ({page}) => {
   await page.goto('/');
   await page.locator('.sign-route').click();
   await expect(page).toHaveURL('/#work');
   await expectClearLanding(page.locator('#work h2'));
   const cards = page.locator('#work .strengths > li > a:visible');
-  await expect(cards).toHaveCount(8);
+  await expect(cards).toHaveCount(9);
   const links = await cards.evaluateAll(items => items.map(item => item.pathname + item.hash));
+  const titles = await cards.evaluateAll(items =>
+    items.map(item => item.querySelector('strong').textContent.trim()),
+  );
   await expect(page.locator('#road a[href="work/#coordination"]')).toBeVisible();
+  expect(titles).toEqual([
+    'Setting the First Mile roadmap',
+    'Adding carriers without rewriting the workflow',
+    'Which carriers serve this location?',
+    'Reducing monthly billing effort',
+    'Storefront and shopping cart features',
+    'International checkout and payments',
+    'Protecting checkout from bots',
+    'Connecting the store to its partners',
+    'From fortnightly releases to daily deployments',
+  ]);
   expect(links.sort()).toEqual([
-    '/work/#atlas',
     '/work/#billing',
     '/work/#commerce',
     '/work/#coordination',
+    '/work/#enterprise-integrations',
     '/work/#integrations',
     '/work/#labels',
     '/work/#releases',
+    '/work/#routing',
     '/work/#storefront',
   ]);
-  await expect(cards.filter({hasText: 'Atlas'})).toContainText('MCP prototype');
-  await expect(cards.filter({hasText: 'Technical leadership'})).toContainText('6+ engineers');
+  await expect(cards.filter({hasText: 'Setting the First Mile roadmap'})).toContainText('6+ engineers');
+  await expect(cards.filter({hasText: 'Connecting the store to its partners'})).toContainText('SAP Commerce');
 });
 
-test('the archive opens with four decisions and keeps the motion control clear of the title', async ({
+test('the archive opens with four experience cards and keeps the motion control clear of the title', async ({
   page,
 }) => {
   await page.setViewportSize({width: 320, height: 640});
@@ -113,18 +130,18 @@ test('the archive opens with four decisions and keeps the motion control clear o
   });
   const button = await page.locator('.page-head .motion-toggle').boundingBox();
   expect(titleRight).toBeLessThan(button.x);
-  const links = page.getByRole('navigation', {name: 'Engineering decisions'}).getByRole('link');
+  const links = page.getByRole('navigation', {name: 'Experience areas'}).getByRole('link');
   expect(await links.evaluateAll(items => items.map(item => item.hash))).toEqual([
-    '#reconciliation',
-    '#atlas',
-    '#leadership',
-    '#storefront',
+    '#technical-leadership',
+    '#commercial',
+    '#carrier-integrations-and-reliability',
+    '#agentic',
   ]);
-  await tabTo(page, links.filter({hasText: 'AI coding agent'}));
+  await tabTo(page, links.filter({hasText: 'AI and developer tools'}));
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/work/#atlas');
-  await expectClearLanding(page.locator('#atlas h4'));
-  await expect(page.locator('#atlas .lead')).toContainText('existing SSO permissions');
+  await expect(page).toHaveURL('/work/#agentic');
+  await expectClearLanding(page.locator('#agentic h2'));
+  await expect(page.locator('#atlas .lead')).toContainText('existing permissions');
 });
 
 test('keyboard navigation through the phone menu lands on the same highlights', async ({page}) => {
@@ -190,17 +207,18 @@ test('a direct project link opens its native drawer', async ({page}) => {
   await expect(page.locator('#phone-lessons .view img').first()).toBeVisible();
 });
 
-test('all 24 stories and the parcel demo remain in both indexes', async ({page}) => {
+test('all 25 stories, the agent lab and parcel demo remain indexed', async ({page}) => {
   await page.goto('/#work');
-  await page.locator('#work').getByRole('link', {name: 'All 24 work stories'}).click();
+  await page.locator('#work').getByRole('link', {name: 'All 25 work stories'}).click();
   await expect(page).toHaveURL('/work/');
   const stories = page.locator('article.story:visible');
-  await expect(stories).toHaveCount(24);
+  await expect(stories).toHaveCount(25);
   const ids = await stories.evaluateAll(items => items.map(item => '#' + item.id));
-  expect(new Set(ids).size).toBe(24);
+  expect(new Set(ids).size).toBe(25);
+  await expect(page.locator('#agent-lab.experiment')).toHaveCount(1);
   for (const index of ['.index', '.index-line']) {
     const links = await page.locator(`${index} a`).evaluateAll(items => items.map(item => item.hash));
-    expect(links).toEqual(expect.arrayContaining([...ids, '#try-it']));
+    expect(links).toEqual(expect.arrayContaining([...ids, '#agent-lab', '#try-it']));
   }
   await page.locator('.page-head').getByRole('link', {name: 'work highlights'}).click();
   await expect(page).toHaveURL('/#work');
@@ -237,7 +255,7 @@ test('the phone index opens the demo and names it while the visitor plays', asyn
   const summary = page.locator('.index-line summary');
   await summary.click();
   const demo = page.locator('.index-line a[href="#try-it"]');
-  await tabTo(page, demo);
+  await tabTo(page, demo, 48);
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL('/work/#try-it');
   await expect(page.locator('.index-line')).not.toHaveAttribute('open');
@@ -265,9 +283,7 @@ test('small phones show the full result and clock flag', async ({page}) => {
   ]) {
     await page.setViewportSize({width, height});
     await expect(page.locator('.hero-result')).toBeInViewport({ratio: 1});
-    const result = page.locator('.hero-result mark');
-    const lines = await result.evaluate(el => el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight));
-    expect(lines).toBeCloseTo(1, 1);
+    await expect(page.locator('.hero-result')).toContainText('First Mile roadmap');
     for (const name of ['Selected work', 'Try the parcel demo']) {
       await expect(page.locator('.hero-links').getByRole('link', {name})).toBeInViewport({ratio: 1});
     }

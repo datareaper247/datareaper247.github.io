@@ -1,24 +1,25 @@
 import {expect, test} from '@playwright/test';
 
 const storyIds = [
-  'reconciliation',
-  'billing',
-  'infrastructure',
-  'performance',
-  'integrations',
-  'atlas',
-  'leadership',
   'coordination',
-  'on-call',
+  'product',
+  'leadership',
   'expert',
-  'escalation',
-  'releases',
-  'store-operations',
-  'storefront',
+  'integrations',
+  'enterprise-integrations',
   'commerce',
+  'storefront',
+  'performance',
+  'store-operations',
+  'releases',
   'labels',
   'routing',
-  'product',
+  'escalation',
+  'infrastructure',
+  'on-call',
+  'billing',
+  'reconciliation',
+  'atlas',
   'application',
   'migration',
   'business-tools',
@@ -27,12 +28,19 @@ const storyIds = [
   'intern',
 ];
 
-const pillarIds = ['architecture', 'agentic', 'technical-leadership', 'commercial'];
+const pillarIds = [
+  'technical-leadership',
+  'commercial',
+  'carrier-integrations-and-reliability',
+  'architecture',
+  'agentic',
+  'earlier-work-at-texas-instruments',
+];
 
-test('the archive opens with four pillars and keeps every story addressable', async ({page}) => {
+test('the archive opens with six pillars and keeps every story addressable', async ({page}) => {
   await page.goto('/work/');
 
-  await expect(page.locator('section.pillar')).toHaveCount(4);
+  await expect(page.locator('section.pillar')).toHaveCount(6);
   expect(
     await page.locator('section.pillar').evaluateAll(sections => sections.map(section => section.id)),
   ).toEqual(pillarIds);
@@ -43,13 +51,16 @@ test('the archive opens with four pillars and keeps every story addressable', as
   const stories = page.locator('article.story');
   await expect(stories).toHaveCount(storyIds.length);
   expect(await stories.evaluateAll(items => items.map(item => item.id))).toEqual(storyIds);
+  await expect(page.locator('article.experiment#agent-lab')).toHaveCount(1);
   await expect(page.locator('article.toy#try-it')).toHaveCount(1);
 
   for (const [pillar, firstStory] of [
-    ['architecture', 'reconciliation'],
+    ['technical-leadership', 'coordination'],
+    ['commercial', 'integrations'],
+    ['carrier-integrations-and-reliability', 'labels'],
+    ['architecture', 'billing'],
     ['agentic', 'atlas'],
-    ['technical-leadership', 'leadership'],
-    ['commercial', 'storefront'],
+    ['earlier-work-at-texas-instruments', 'application'],
   ]) {
     await expect(page.locator(`section.pillar#${pillar} article`).first()).toHaveAttribute('id', firstStory);
   }
@@ -67,10 +78,11 @@ test('desktop and phone indexes share the pillar and story order', async ({page}
     expect(hashes).toEqual(order);
     expect(hashes).toEqual(expect.arrayContaining([...pillarIds.map(id => `#${id}`), '#try-it']));
     expect(hashes.filter(hash => storyIds.includes(hash.slice(1)))).toEqual(storyIds.map(id => `#${id}`));
+    expect(hashes).toEqual(expect.arrayContaining(['#agent-lab', '#try-it', '#career']));
   }
 });
 
-test('the archive connects the production cases instead of repeating isolated claims', async ({page}) => {
+test('the archive carries production evidence instead of repeating isolated claims', async ({page}) => {
   await page.goto('/work/');
   for (const [story, links] of [
     ['billing', ['reconciliation', 'try-it', 'on-call']],
@@ -78,10 +90,20 @@ test('the archive connects the production cases instead of repeating isolated cl
   ]) {
     for (const id of links) await expect(page.locator(`#${story} a[href="#${id}"]`)).toBeVisible();
   }
+  await expect(page.locator('#coordination')).toContainText('commercial requests');
+  await expect(page.locator('#coordination')).toContainText('acceptance criteria');
+  await expect(page.locator('#billing')).toContainText('build-or-buy review');
+  await expect(page.locator('#billing')).toContainText('under one week');
+  await expect(page.locator('#reconciliation')).toContainText('EventBridge');
+  await expect(page.locator('#reconciliation')).toContainText('DynamoDB');
+  await expect(page.locator('#reconciliation a[href="#try-it"]')).toBeVisible();
+  await expect(page.locator('#try-it a[href="#reconciliation"]')).toBeVisible();
+  await expect(page.locator('#labels')).toContainText('50+ carriers');
+  await expect(page.locator('#labels')).toContainText('contract tests');
+  await expect(page.locator('#atlas .lead')).toContainText('existing permissions');
   for (const id of ['reconciliation', 'atlas', 'on-call', 'commerce']) {
     await expect(page.locator(`#skills a[href="#${id}"]`)).toBeVisible();
   }
-  await expect(page.locator('#atlas .lead')).toContainText('existing SSO permissions');
 });
 
 test('phone index labels stay concise and lead to a visible pillar', async ({page}) => {
@@ -153,7 +175,7 @@ test('printing shows all the evidence and restores just the previously open stor
   const opened = page.locator('.chapters details[open]');
   await expect(opened).toHaveCount(1);
   await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
-  await expect(opened).toHaveCount(7);
+  await expect(opened).toHaveCount(storyIds.length + 2);
   await expect(page.locator('.index-line')).not.toHaveAttribute('open');
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await expect(opened).toHaveCount(1);

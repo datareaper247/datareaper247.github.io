@@ -1,42 +1,43 @@
 # Ashwin Purohit
 
-> Senior Software Engineer and acting tech lead at ReBound. I have 8+ years building software across the commerce journey: storefronts and checkout at Texas Instruments, then logistics, fulfilment and returns. My work has covered payments, inventory, order management and carrier integrations, across customer-facing applications and Java services with Spring Boot on AWS. I lead architecture for First Mile and build tools for AI agents. Outside work, I tinker with electronics and sensors, experiment in my home lab, and explore quantum physics and ancient Indian cosmology.
+> Senior Software Engineer and acting technical lead at ReBound. Over eight years building and maintaining software across commerce, logistics and enterprise applications, from commercial requirements through architecture, delivery and production support. Current work spans Java and Spring Boot services on AWS, carrier integrations, event-driven systems, observability and mentoring across two squads. Earlier work at Texas Instruments covered SAP Commerce storefronts, shopping carts, merchant checkout, payments, partner data feeds and internal business applications. Atlas is an MCP prototype for helping engineers find service documentation within their existing SSO permissions.
 
 ## Interests and background
-- Electronics and IoT: B.Sc. in Electronics (Jain University); Arduino, Raspberry Pi, sensors, ICs, circuit boards, soldering.
+- Electronics and IoT. B.Sc. in Electronics from Jain University, Bengaluru, with Arduino, Raspberry Pi, sensors, circuit boards and soldering.
 - Physics, quantum physics and the fundamental sciences.
-- Agentic engineering and robotics: GitHub Certified: Agentic AI Developer (July 2026); built Atlas, a Model Context Protocol (MCP) prototype that helps coding agents find service docs and recovery steps. Engineering leadership asked me to lead the MVP.
-- Also holds a Master of Computer Applications (R. V. College of Engineering).
+- Agentic engineering. Built Atlas, an MCP prototype for finding service documentation and recovery procedures within each engineer’s existing SSO permissions. Engineering leadership asked me to lead its MVP. Separately evaluated AI coding tools for productivity, quality, test effectiveness and cost.
+- Master of Computer Applications from R. V. College of Engineering.
 
 ## Personal projects
-- Brahmāṇḍa, a universe you can walk through, drawn from Sanskrit texts. https://datareaper247.github.io/brahmanda/
-- Phone Lessons: an offline iPhone practice app for older adults.
-- Scam Advisor is a pre-launch tool for checking suspicious links and messages.
-- An indoor hydroponic garden: pH, temperature, nutrient and water-level sensors, a Python service and a Django dashboard.
-- A Proxmox home lab with ZFS, LXC, Docker, Kubernetes, segmented networks, n8n automations, a multi-agent setup with guardrails and Langfuse tracing, and Frigate.
-- Code: sensor-replay, settlement-diff (Java 17, Spring Boot and synthetic statements), pg-restore-check, agent-worker-recovery, vendor-link and independent-ci-verification under https://github.com/datareaper247
+- Brahmāṇḍa, an interactive atlas drawn from Sanskrit texts. https://datareaper247.github.io/brahmanda/
+- Phone Lessons, an offline iPhone practice app for older adults.
+- Scam Advisor, a pre-launch tool for checking suspicious links and messages.
+- An indoor hydroponic garden with pH, temperature, nutrient and water-level sensors, a Python service and a Django dashboard.
+- A Proxmox home lab with Docker, Kubernetes, segmented networks, n8n automations, agent tracing and isolated development experiments.
+- Public code includes sensor-replay, settlement-diff, pg-restore-check, agent-worker-recovery, vendor-link and independent-ci-verification at https://github.com/datareaper247
 
 ## Work
-- Joined ReBound in Utrecht as a Full Stack Engineer in September 2022. Now a Senior Software Engineer and acting tech lead for First Mile. I helped start the squad, shape the technical roadmap with Product and lead cross-team design reviews. The returns platform handles millions of returns a year.
-- Texas Instruments (Bengaluru), January 2018 to August 2022. Information Technology Intern, Application Developer, then SAP Hybris Developer. Built internal services in Node.js and TypeScript as an Application Developer. Worked on React front ends for business applications at Texas Instruments. Personal projects include React Native and Next.js.
-- Languages: Java 8 to 21, TypeScript, JavaScript, Python (production experience), SQL, C#, Kotlin (personal projects).
-- Java backend services, Spring Boot REST APIs, TypeScript, Node.js, AWS, event-driven systems, infrastructure as code and technical ADRs.
-- I’ve worked on near-real-time systems independently and in teams.
-- Led event-driven parcel billing. Finance’s monthly billing effort fell from 4+ weeks to under one week. Finance identified and invoiced previously missed charges. Redesigned two label services for a platform covering 50+ carriers in 30+ countries. Mentored 6+ engineers across two squads.
-- Use AI-assisted, spec-driven development with coding agents, and demoed Claude Code at the company tech forum. Wrote technical ADRs, API contracts and recovery runbooks.
-- Built Java extensions for SAP Commerce (Hybris) and Angular and Stencil.js storefront components for Texas Instruments’ global B2B and B2C semiconductor store. My work spanned search, pricing, stock, orders, Adyen and PayPal checkout, partner integrations and customer experience (CX).
-- Owned monitoring and incident response for a store with millions of daily visits. Rebuilt CI/CD and automated tests, helping the team move from fortnightly releases to daily deployments.
-- Production work includes Amazon Kinesis, direct carrier APIs and Metapack for shipment creation, label retrieval, carrier and service selection, and tracking updates.
-- Independent CI verification reports missing, skipped or stale required checks. Local Lima VMs provide isolated test jobs with no host folders mounted.
+- ReBound, Utrecht, September 2022 to present. Joined as a Full Stack Engineer and now work as a Senior Software Engineer and acting technical lead for First Mile. Helped establish the squad, shape its roadmap with Product, lead architecture reviews, write production code and mentor 6+ engineers across two squads.
+- ReBound carrier and platform work. Redesigned two label services for a platform covering 50+ carriers in 30+ countries. Built shared Java and Spring Boot APIs using GraphQL and PostGIS to find carriers by location. Designed configurable routing with a phased migration and the current engine as fallback.
+- ReBound operations and cloud. Built TypeScript and Node.js carrier and portal services, moved Spring Boot workloads from EC2 to ECS Fargate, built Kinesis streams and co-led logging, tracing and monitoring standards. Supported services through company-wide on-call shifts and led a handover of billing, routing and incident response.
+- ReBound billing. Worked with Finance, Product, Sales, BI and Operations to define billable events, led the build-or-buy review and took parcel billing from commercial brief to production. Finance’s monthly billing effort fell from 4+ weeks to under one week, and Finance identified and invoiced previously missed charges.
+- Texas Instruments, Bengaluru, January 2018 to August 2022. Information Technology Intern, Application Developer and SAP Hybris Developer.
+- Texas Instruments commerce. Built the storefront on the existing SAP Commerce (Hybris) platform with reusable Angular and Stencil.js components. Business users could edit product detail page content and configure storefront components without a release. Built Java extensions for search, pricing, inventory APIs, stock availability, carts and checkout. Contributed to parts of order management and fulfilment, including cancellations, stock allocation and split shipments.
+- Texas Instruments carts, checkout and payments. Developed and optimised shopping cart features, including Excel-to-cart for bulk orders. Integrated payment providers Adyen and PayPal for international merchant checkout covering tax, currency conversion, shipping, authorisations, partial refunds, duplicate callbacks and reconciliation.
+- Texas Instruments enterprise integrations. Connected SAP Commerce to internal systems and external partners through inbound and outbound data feeds and reporting pipelines using Dell Boomi, SAP Data Hub and Google Cloud. See the [enterprise integrations story](https://datareaper247.github.io/work/#enterprise-integrations).
+- Texas Instruments production and delivery. Protected checkout from bots with defensive application code and Akamai Bot Manager. Owned monitoring and incident response for a store with millions of daily visits, tuned Solr and caching against production baselines, rebuilt Jenkins and GitHub Actions pipelines, automated integration tests and helped the team move from fortnightly releases to daily deployments.
+- Texas Instruments earlier applications. Built Java, Spring Boot and Angular quotation and approval tools used daily by Sales, led a regional migration of live .NET applications with a global team and rebuilt an internal licensing portal in C#, ASP.NET and SQL Server.
 
 ## Links
 - Home: https://datareaper247.github.io/
 - Interactive parcel demo: https://datareaper247.github.io/work/#try-it
-- Enterprise architecture and parcel billing: https://datareaper247.github.io/work/#architecture
+- Enterprise integrations: https://datareaper247.github.io/work/#enterprise-integrations
+- Event-driven systems on AWS: https://datareaper247.github.io/work/#architecture
 - Agentic engineering and the Atlas prototype: https://datareaper247.github.io/work/#agentic
 - Technical leadership and incident response: https://datareaper247.github.io/work/#technical-leadership
-- Commercial and domain expertise in payments and retail returns: https://datareaper247.github.io/work/#commercial
-- Career and earlier work: https://datareaper247.github.io/work/#career
+- E-commerce and payments: https://datareaper247.github.io/work/#commercial
+- Earlier work at Texas Instruments: https://datareaper247.github.io/work/#earlier-work-at-texas-instruments
+- Career: https://datareaper247.github.io/work/#career
 - Technical skills and related cases: https://datareaper247.github.io/work/#skills
-- https://www.linkedin.com/in/ashwinspurohit/
-- https://github.com/datareaper247
+- LinkedIn: https://www.linkedin.com/in/ashwinspurohit/
+- GitHub: https://github.com/datareaper247

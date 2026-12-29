@@ -95,7 +95,7 @@ test('the two About me questions open the right atlas screens and keep keyboard 
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/#road');
   await expect(page.locator('#road .milestones')).toHaveAttribute('open', '');
-  await expect(page.locator('#compass')).toContainText('quantum physics');
+  await expect(page.locator('#compass')).toContainText('physics');
   for (const [name, file, position] of [
     ['Mars', 'mars', '6 / 12'],
     ['imagination', 'bare', '12 / 12'],

@@ -186,41 +186,45 @@ test('reduced motion starts paused and the drawings still answer', async ({page}
   await expect(exhibit.locator('.say')).toHaveText('The pH signal reaches the screen.');
 });
 
-test('the opening makes the end-to-end commerce and full-stack scope legible', async ({page}) => {
+test('the opening makes the breadth and technical scope legible', async ({page}) => {
   await page.goto('/');
   const hero = page.locator('.hero-words');
-  await expect(hero.locator('h1')).toContainText(/enterprise systems/i);
+  await expect(hero.locator('h1')).toContainText(/software behind.*online orders and returns/i);
   await expect(hero).toContainText(/Atlas.*AI prototype/i);
-  await expect(hero).toContainText(/Senior Software Engineer.*acting tech lead/s);
+  await expect(hero).toContainText(/Senior Software Engineer.*Acting technical lead/s);
   await expect(hero).toContainText(/8\+ years|eight years/i);
-  await expect(hero).toContainText(/storefronts, checkout, payments, logistics, fulfilment and returns/s);
-  await expect(hero).toContainText(/full-stack systems.*Java services with Spring Boot on AWS/s);
-  for (const id of ['day-rebound', 'day-ti']) {
-    await expect(page.locator('#' + id + ' + .strengths > li > a:visible')).toHaveCount(4);
-  }
+  await expect(hero).toContainText(/enterprise applications.*global e-commerce.*distributed systems/s);
+  await expect(hero).toContainText(/Java.*Spring Boot.*TypeScript.*AWS/s);
+  await expect(page.locator('#day-rebound + .strengths > li > a:visible')).toHaveCount(4);
+  await expect(page.locator('#day-ti + .strengths > li > a:visible')).toHaveCount(5);
+  await expect(page.locator('.strengths > li > a:visible')).toHaveCount(9);
   await expect(page.locator('#day-rebound')).toContainText(/ReBound.*reverse logistics/is);
   await expect(page.locator('#day-ti')).toContainText(/B2B.*B2C.*e-commerce/s);
   await expect(page.locator('#work')).toContainText(/First Mile|reverse logistics/i);
-  await expect(page.locator('#day-ti + .strengths')).toContainText(/SAP Commerce.*CX.*Hybris/s);
   await expect(page.locator('#day-ti + .strengths')).toContainText(
-    /Adyen.*PayPal.*logistics.*inventory APIs/s,
+    /tax.*currency conversion.*payment providers Adyen and PayPal/s,
+  );
+  await expect(page.locator('#day-ti + .strengths')).toContainText(
+    /fortnightly releases to daily deployments/i,
   );
 });
 
-test('the About section positions the full engineering path and timeline', async ({page}) => {
+test('the About section positions the engineering breadth and timeline', async ({page}) => {
   await page.goto('/#road');
   const about = page.locator('#road');
-  await expect(about).toContainText(/payment callback.*parcel scan/s);
+  await expect(about).toContainText(/Senior Software Engineer based in the Netherlands/i);
   await expect(about).toContainText(
-    /business rule.*following the event through the services.*what the system should do/s,
+    /enterprise applications and a global e-commerce platform.*distributed systems supporting millions of returns/s,
   );
-  await expect(about).toContainText(/production code.*design reviews.*mentor engineers/s);
+  await expect(about).toContainText(/business behind the software.*what to build.*reliable in production/s);
   await expect(about).toContainText(
-    /Arduino.*Raspberry Pi.*quantum physics.*ancient Indian cosmology.*Brahmāṇḍa/s,
+    /acting technical lead.*architecture.*product development and technical leadership/s,
   );
-  await expect(about).toContainText(/Sanskrit texts/);
+  await expect(about).toContainText(
+    /AI.*coding agents.*knowledge retrieval.*automated verification.*agent reliability/s,
+  );
+  await expect(about).toContainText(/physics.*Sanskrit texts.*Brahmāṇḍa/s);
   await expect(about).toContainText(/SAP Commerce|Hybris/i);
-  await expect(about).toContainText(/technical leadership|acting tech lead/i);
   const milestones = about.locator('.milestones');
   await expect(milestones).toHaveAttribute('open', '');
   await expect(about.locator('.journey li:visible')).toHaveCount(7);
@@ -324,7 +328,7 @@ test('the phone line names the squad and the story', async ({page}) => {
   await page.setViewportSize({width: 390, height: 800});
   await page.goto('/work/');
   await scrollToId(page, 'routing');
-  await expect(page.locator('.index-line summary')).toHaveText('First Mile squad: Carrier routing');
+  await expect(page.locator('.index-line summary')).toHaveText('ReBound: Configurable carrier rules');
 });
 
 test('the hero turns to night by the Almere clock', async ({page}) => {

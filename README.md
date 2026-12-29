@@ -37,7 +37,7 @@ Without JavaScript the image stands on its own; print leaves the pictures out.
   copy of the hero, which is scaled back up to those coordinates.
 - **Labs and the toy** are painted in code on a 310 x 220 sheet, enlarged without
   smoothing. Fixed scenery is painted once; each frame adds what moves.
-- **The homepage** shows four highlights each for ReBound and Texas Instruments.
+- **The homepage** shows four highlights for ReBound and five for Texas Instruments.
   The career timeline is open by default. The project summaries open as native
   disclosures, and a link into a project opens its enclosing disclosure. Links
   marked `data-atlas` in the biography open a matching Brahmāṇḍa screen. Their
@@ -45,10 +45,10 @@ Without JavaScript the image stands on its own; print leaves the pictures out.
 
 ## Work archive
 
-Four illustrated questions open the first case in each chapter. Both the canal
+Four illustrated shortcuts lead into six sections. Both the canal
 index and the phone menu follow the same reading order. Keep the two lists in
 sync when changing story IDs or labels. The phone control uses the short label
-and the article’s `data-context`. All 24 stories keep their original fragments.
+and the article’s `data-context`. All 24 original story links remain available alongside the new enterprise integrations story.
 The parcel model and personal agent experiment sit alongside the work stories.
 Earlier Texas Instruments roles and the full skills list use native details.
 Printing expands them temporarily. The site has no compilation step.
